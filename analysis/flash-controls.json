@@ -1,0 +1,214 @@
+[
+  {
+    "mode": "M",
+    "start": "auto",
+    "binSha256": "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06",
+    "physicalEmissionTested": false,
+    "simulatedStrobeAcknowledgements": [
+      257,
+      256
+    ],
+    "initial": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "prior": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 0,
+      "effective": 0,
+      "enabled": 1,
+      "request": 1
+    },
+    "afterOff": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "aeFlashReads": {
+      "s1": [
+        0,
+        0
+      ],
+      "s2": [
+        0,
+        0
+      ]
+    },
+    "returned": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "offMenuFrame": "58fce284b3216b8c"
+  },
+  {
+    "mode": "M",
+    "start": "fill",
+    "binSha256": "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06",
+    "physicalEmissionTested": false,
+    "simulatedStrobeAcknowledgements": [
+      257,
+      256
+    ],
+    "initial": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "prior": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 5,
+      "effective": 5,
+      "enabled": 1,
+      "request": 1
+    },
+    "afterOff": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "aeFlashReads": {
+      "s1": [
+        0,
+        0
+      ],
+      "s2": [
+        0,
+        0
+      ]
+    },
+    "returned": {
+      "mode": 6,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "offMenuFrame": "58fce284b3216b8c"
+  },
+  {
+    "mode": "P",
+    "start": "auto",
+    "binSha256": "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06",
+    "physicalEmissionTested": false,
+    "simulatedStrobeAcknowledgements": [
+      257,
+      256
+    ],
+    "initial": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "prior": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 0,
+      "effective": 0,
+      "enabled": 1,
+      "request": 1
+    },
+    "afterOff": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "aeFlashReads": {
+      "s1": [
+        0,
+        0
+      ],
+      "s2": [
+        0,
+        0
+      ]
+    },
+    "returned": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "offMenuFrame": "c72c5dc750f4bc6f"
+  },
+  {
+    "mode": "P",
+    "start": "fill",
+    "binSha256": "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06",
+    "physicalEmissionTested": false,
+    "simulatedStrobeAcknowledgements": [
+      257,
+      256
+    ],
+    "initial": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "prior": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 5,
+      "effective": 5,
+      "enabled": 1,
+      "request": 1
+    },
+    "afterOff": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "aeFlashReads": {
+      "s1": [
+        0,
+        0
+      ],
+      "s2": [
+        0,
+        0
+      ]
+    },
+    "returned": {
+      "mode": 3,
+      "iso": 200,
+      "shared": 10,
+      "effective": 10,
+      "enabled": 0,
+      "request": 0
+    },
+    "offMenuFrame": "c72c5dc750f4bc6f"
+  }
+]

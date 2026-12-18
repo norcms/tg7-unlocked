@@ -1,0 +1,183 @@
+{
+  "scope": "Isolated E145 type 2 CAM and command construction. ISO 200 f/2.8. Synthetic inputs, no flash or sensor simulated.",
+  "units": "us is nominal microseconds. commandValue includes the per-row timing offset, not a measurement.",
+  "rows": [
+    {
+      "label": "1/50",
+      "tv": 1450,
+      "results": [
+        {
+          "index": 0,
+          "clamped": 1450,
+          "us": 19721,
+          "commandValue": 19721
+        },
+        {
+          "index": 1,
+          "clamped": 1450,
+          "us": 19721,
+          "commandValue": 19721
+        },
+        {
+          "index": 2,
+          "clamped": 1450,
+          "us": 19721,
+          "commandValue": 19721
+        },
+        {
+          "index": 3,
+          "clamped": 1450,
+          "us": 19721,
+          "commandValue": 19721
+        },
+        {
+          "index": 4,
+          "clamped": 1450,
+          "us": 19721,
+          "commandValue": 19721
+        },
+        {
+          "index": 5,
+          "clamped": 1450,
+          "us": 19721,
+          "commandValue": 19721
+        },
+        {
+          "index": 6,
+          "clamped": 1450,
+          "us": 19721,
+          "commandValue": 29721
+        }
+      ]
+    },
+    {
+      "label": "1/200",
+      "tv": 1962,
+      "results": [
+        {
+          "index": 0,
+          "clamped": 1962,
+          "us": 4930,
+          "commandValue": 4930
+        },
+        {
+          "index": 1,
+          "clamped": 1962,
+          "us": 4930,
+          "commandValue": 4930
+        },
+        {
+          "index": 2,
+          "clamped": 1962,
+          "us": 4930,
+          "commandValue": 4930
+        },
+        {
+          "index": 3,
+          "clamped": 1962,
+          "us": 4930,
+          "commandValue": 4930
+        },
+        {
+          "index": 4,
+          "clamped": 1962,
+          "us": 4930,
+          "commandValue": 4930
+        },
+        {
+          "index": 5,
+          "clamped": 1962,
+          "us": 4930,
+          "commandValue": 4930
+        },
+        {
+          "index": 6,
+          "clamped": 1962,
+          "us": 4930,
+          "commandValue": 14930
+        }
+      ]
+    },
+    {
+      "label": "4s",
+      "tv": -512,
+      "results": [
+        {
+          "index": 0,
+          "clamped": 0,
+          "us": 1000000,
+          "commandValue": 1000000
+        },
+        {
+          "index": 1,
+          "clamped": 0,
+          "us": 1000000,
+          "commandValue": 1000000
+        },
+        {
+          "index": 2,
+          "clamped": 0,
+          "us": 1000000,
+          "commandValue": 1000000
+        },
+        {
+          "index": 3,
+          "clamped": 0,
+          "us": 1000000,
+          "commandValue": 1000000
+        },
+        {
+          "index": 4,
+          "clamped": -512,
+          "us": 4000000,
+          "commandValue": 4000000
+        },
+        {
+          "index": 5,
+          "clamped": 0,
+          "us": 1000000,
+          "commandValue": 1000000
+        },
+        {
+          "index": 6,
+          "clamped": -512,
+          "us": 4000000,
+          "commandValue": 4010000
+        }
+      ]
+    }
+  ],
+  "flashHypothesis": {
+    "scope": "Separate conditional branch only. Bv 1280, synthetic Sv offsets 0 and +256. No evidence that the increased gain was selected in the reported shots.",
+    "flashCases": [
+      {
+        "tv": 1450,
+        "gainDelta": 0,
+        "unclippedDelta": 616,
+        "wrote": false,
+        "resultTv": 1450
+      },
+      {
+        "tv": 1962,
+        "gainDelta": 0,
+        "unclippedDelta": 104,
+        "wrote": false,
+        "resultTv": 1962
+      },
+      {
+        "tv": 1450,
+        "gainDelta": 256,
+        "unclippedDelta": 616,
+        "wrote": true,
+        "resultTv": 2322
+      },
+      {
+        "tv": 1962,
+        "gainDelta": 256,
+        "unclippedDelta": 104,
+        "wrote": true,
+        "resultTv": 2322
+      }
+    ]
+  }
+}

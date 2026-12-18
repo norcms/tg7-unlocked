@@ -1,0 +1,268 @@
+[
+  {
+    "variant": "released",
+    "binSha256": "f2517bc12afc5d2e6dfb4fea0e2a96b7547597d1898794dfae7500ce498b3fcb",
+    "syntheticInitialFlash": true,
+    "physicalEmissionTested": false,
+    "observations": {
+      "prior": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 6,
+        "alternate": 5,
+        "effective": 6,
+        "enabled": 1,
+        "request": 1
+      },
+      "afterOff": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 6,
+        "alternate": 10,
+        "effective": 6,
+        "enabled": 1,
+        "request": 1
+      },
+      "s1": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 6,
+        "alternate": 10,
+        "effective": 6,
+        "enabled": 1,
+        "request": 1,
+        "aeFlashReads": [
+          1,
+          1
+        ],
+        "option": [
+          0,
+          0
+        ],
+        "decision": [
+          0,
+          0
+        ]
+      },
+      "s2": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 6,
+        "alternate": 10,
+        "effective": 6,
+        "enabled": 1,
+        "request": 1,
+        "aeFlashReads": [
+          1,
+          1
+        ],
+        "option": [
+          0,
+          0
+        ],
+        "decision": [
+          0,
+          0
+        ]
+      },
+      "menu": {
+        "selected": "7116326ea8a4fbff",
+        "reopened": "7116326ea8a4fbff"
+      }
+    }
+  },
+  {
+    "variant": "p-first",
+    "binSha256": "f2517bc12afc5d2e6dfb4fea0e2a96b7547597d1898794dfae7500ce498b3fcb",
+    "syntheticInitialFlash": true,
+    "physicalEmissionTested": false,
+    "observations": {
+      "prior": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 6,
+        "alternate": 5,
+        "effective": 6,
+        "enabled": 1,
+        "request": 1
+      },
+      "afterOff": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 6,
+        "alternate": 10,
+        "effective": 6,
+        "enabled": 1,
+        "request": 1
+      },
+      "afterP": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 10,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0
+      },
+      "s1": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 10,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0,
+        "aeFlashReads": [
+          0,
+          0
+        ],
+        "option": [
+          0,
+          0
+        ],
+        "decision": [
+          0,
+          0
+        ]
+      },
+      "s2": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 10,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0,
+        "aeFlashReads": [
+          0,
+          0
+        ],
+        "option": [
+          0,
+          0
+        ],
+        "decision": [
+          0,
+          0
+        ]
+      },
+      "menu": {
+        "selected": "7116326ea8a4fbff",
+        "reopened": "7116326ea8a4fbff"
+      }
+    }
+  },
+  {
+    "variant": "candidate",
+    "binSha256": "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06",
+    "syntheticInitialFlash": true,
+    "physicalEmissionTested": false,
+    "observations": {
+      "prior": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 6,
+        "alternate": 5,
+        "effective": 6,
+        "enabled": 1,
+        "request": 1
+      },
+      "afterOff": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 5,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0
+      },
+      "s1": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 5,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0,
+        "aeFlashReads": [
+          0,
+          0
+        ],
+        "option": [
+          0,
+          0
+        ],
+        "decision": [
+          0,
+          0
+        ]
+      },
+      "s2": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 5,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0,
+        "aeFlashReads": [
+          0,
+          0
+        ],
+        "option": [
+          0,
+          0
+        ],
+        "decision": [
+          0,
+          0
+        ]
+      },
+      "menu": {
+        "selected": "58fce284b3216b8c",
+        "reopened": "58fce284b3216b8c"
+      },
+      "p": {
+        "mode": 3,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 0,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0
+      },
+      "returnToM": {
+        "mode": 6,
+        "iso": 200,
+        "shared": 10,
+        "alternate": 0,
+        "effective": 10,
+        "enabled": 0,
+        "request": 0
+      }
+    }
+  },
+  {
+    "variant": "power",
+    "binSha256": "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06",
+    "syntheticInitialFlash": true,
+    "physicalEmissionTested": false,
+    "observations": {
+      "initial": {
+        "shared": 10,
+        "alternate": 10,
+        "effective": 10
+      },
+      "reduced": {
+        "shared": 13,
+        "alternate": 10,
+        "effective": 13
+      },
+      "restored": {
+        "shared": 10,
+        "alternate": 10,
+        "effective": 10
+      }
+    }
+  }
+]

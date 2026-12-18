@@ -1,0 +1,502 @@
+{
+  "test": "pair",
+  "binSha256": "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06",
+  "lab": "OM-Emu 8783d53 / TG-7 E145",
+  "language": "zh-TW",
+  "physicalCamera": false,
+  "displayCompletion": "S-ANIMATION 0x9ac9",
+  "exposureTrace": [
+    {
+      "speed": 50,
+      "key": "s1",
+      "tvWrites": [
+        1450,
+        1450
+      ],
+      "flashWrites": [
+        0,
+        0
+      ]
+    },
+    {
+      "speed": 50,
+      "key": "s2",
+      "tvWrites": [
+        1450,
+        1450
+      ],
+      "flashWrites": [
+        0,
+        0
+      ]
+    },
+    {
+      "speed": 200,
+      "key": "s1",
+      "tvWrites": [
+        1962,
+        1962
+      ],
+      "flashWrites": [
+        0,
+        0
+      ]
+    },
+    {
+      "speed": 200,
+      "key": "s2",
+      "tvWrites": [
+        1962,
+        1962
+      ],
+      "flashWrites": [
+        0,
+        0
+      ]
+    }
+  ],
+  "ok": true,
+  "standIns": [
+    "H-UIINRING",
+    "H-UIIN",
+    "S-KEYBITS",
+    "H-G4SET",
+    "H-DIALSTEP",
+    "SWITCH",
+    "H-POWER",
+    "S-HEAP",
+    "S-TAKEOVER",
+    "H-CONNECT",
+    "H-EYESTATE",
+    "H-IPIINIT",
+    "A-IPI",
+    "S-CPU2",
+    "H-AEINIT",
+    "A15",
+    "H-IRQSTUB",
+    "H-TASKPSW",
+    "S-DISPQ",
+    "H-GUIBYAPP",
+    "S-CAMAPP",
+    "S-MODACK",
+    "S-RVSTANDBY",
+    "S-TRAACK",
+    "S-RELSEQ",
+    "S-CARD",
+    "S-LENS",
+    "S-EXPOSE",
+    "S-LONGTIMER",
+    "S-DISPFRAME",
+    "S-TAKEFRAME",
+    "S-AFOSD",
+    "S-CPU3",
+    "S-RECVIEW",
+    "S-SETSAVE",
+    "H-STOREINIT",
+    "S-OUTDISP",
+    "S-THROUGH",
+    "S-PLAYSEQ",
+    "S-PLAYCOMP",
+    "S-PLAYVIEW",
+    "S-BGDRAW",
+    "H-TPINIT",
+    "H-TPSTART",
+    "S-TPREG",
+    "S-TPINT",
+    "S-GPIO-TP",
+    "H-TOUCHGAP",
+    "S-CAFWD",
+    "S-TOUCHMAP",
+    "A-USLAB",
+    "A-INSNTIME",
+    "A-TIMESLICE",
+    "H-RUNTOPAST",
+    "H-LABWAIT",
+    "H-DPCINIT",
+    "A-DPC-1",
+    "H-QUEUEBIND",
+    "H-PWRTASK",
+    "H-SIOMAP",
+    "H-STARTKEY",
+    "S-BOOTKEY",
+    "S-BOOTSTAGE",
+    "S-IICWAIT",
+    "S-DISPSYNC",
+    "H-FILEINIT",
+    "H-FILECLBK",
+    "S-SDHOST",
+    "S-SDCARD",
+    "S-FSNAND",
+    "H-EXIFINIT",
+    "H-RECINIT",
+    "H-RECFILE",
+    "S-EXIFPRM",
+    "S-RECIMAGE",
+    "S-JPEGENC",
+    "S-ANIMATION",
+    "S-SHUTTERSND"
+  ],
+  "shots": {
+    "flash-off.png": "bbc65e2a07a13a819f2f58e13ba7b0b173fe82f30a5c0be01aeeca5ff1ef9aa7",
+    "manual-1-50.png": "c6d1597e7c91d50a686479c18df9a10814b89180b5659b7a3003c337cb60dc56",
+    "manual-1-200.png": "8dc15b9b079c0a1ed9c0f286281662a35700e7d44e7873fbd95f853beea541a2"
+  },
+  "steps": 65,
+  "events": [
+    {
+      "token": "wait:1500",
+      "gui": "?",
+      "frame": "618fc6b12d07f530"
+    },
+    {
+      "token": "menu",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "f599c3fb3fd9a3ff"
+    },
+    {
+      "token": "s1",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632"
+    },
+    {
+      "token": "wait:900",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632",
+      "value": 3
+    },
+    {
+      "token": "switch:mode_dial=3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "85a9bf69bdb0e6a6"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3"
+    },
+    {
+      "token": "setting:26",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3",
+      "value": 6
+    },
+    {
+      "token": "setting:64",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3",
+      "value": 85
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3",
+      "value": 6
+    },
+    {
+      "token": "setting:4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3",
+      "value": 2048
+    },
+    {
+      "token": "setting:3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3",
+      "value": 512
+    },
+    {
+      "token": "setting:6",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3",
+      "value": 0
+    },
+    {
+      "token": "right",
+      "gui": "SS_REC/ID_ST_SETVAL",
+      "frame": "58fce284b3216b8c"
+    },
+    {
+      "token": "setting:1457",
+      "gui": "SS_REC/ID_ST_SETVAL",
+      "frame": "58fce284b3216b8c",
+      "value": 10
+    },
+    {
+      "token": "shot:flash-off.png",
+      "gui": "SS_REC/ID_ST_SETVAL",
+      "frame": "58fce284b3216b8c"
+    },
+    {
+      "token": "ok",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3"
+    },
+    {
+      "token": "up",
+      "gui": "SS_REC/ID_ST_SETVAL",
+      "frame": "1a4f71be778f9fc9"
+    },
+    {
+      "token": "right",
+      "gui": "SS_REC/ID_ST_SETVAL",
+      "frame": "8ef39218a8be78be"
+    },
+    {
+      "token": "ok",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "6a34b4b74421aa62"
+    },
+    {
+      "token": "ok",
+      "gui": "SS_MENU_LV/ID_ST_MENU_LV_CNTL",
+      "frame": "413c63a76be7c97f"
+    },
+    {
+      "token": "wait:600",
+      "gui": "SS_MENU_LV/ID_ST_MENU_LV_CNTL",
+      "frame": "413c63a76be7c97f"
+    },
+    {
+      "token": "up",
+      "gui": "SS_MENU_LV/ID_ST_MENU_LV_CNTL",
+      "frame": "dd4e8dca8298f22f"
+    },
+    {
+      "token": "right",
+      "gui": "SS_MENU_LV/ID_ST_MENU_LV_CNTL",
+      "frame": "f98488920bc03f16"
+    },
+    {
+      "token": "right",
+      "gui": "SS_MENU_LV/ID_ST_MENU_LV_CNTL",
+      "frame": "72d6b20ade18433a"
+    },
+    {
+      "token": "right",
+      "gui": "SS_MENU_LV/ID_ST_MENU_LV_CNTL",
+      "frame": "f7c7213aadd41bb6"
+    },
+    {
+      "token": "right",
+      "gui": "SS_MENU_LV/ID_ST_MENU_LV_CNTL",
+      "frame": "c968feb5974c03c7"
+    },
+    {
+      "token": "ok",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fcb0feac9856bece"
+    },
+    {
+      "token": "wait:900",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fcb0feac9856bece"
+    },
+    {
+      "token": "main_dial:-7",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b",
+      "value": 6
+    },
+    {
+      "token": "setting:4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b",
+      "value": 1450
+    },
+    {
+      "token": "setting:3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b",
+      "value": 768
+    },
+    {
+      "token": "setting:6",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b",
+      "value": 200
+    },
+    {
+      "token": "setting:16",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b",
+      "value": 10
+    },
+    {
+      "token": "setting:1515",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b",
+      "value": 0
+    },
+    {
+      "token": "setting:1581",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b",
+      "value": 0
+    },
+    {
+      "token": "shot:manual-1-50.png",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b"
+    },
+    {
+      "token": "trace:0x50404448,0x504045e9",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "da0c0ebdc738479b"
+    },
+    {
+      "token": "s1",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "2fc9bc3957a73811"
+    },
+    {
+      "token": "s2",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "2d115ee7fcd06853"
+    },
+    {
+      "token": "trace:off",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "2d115ee7fcd06853"
+    },
+    {
+      "token": "wait:950",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "67163545e31eefdc"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "67163545e31eefdc",
+      "value": 6
+    },
+    {
+      "token": "setting:4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "67163545e31eefdc",
+      "value": 1450
+    },
+    {
+      "token": "setting:3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "67163545e31eefdc",
+      "value": 768
+    },
+    {
+      "token": "setting:6",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "67163545e31eefdc",
+      "value": 200
+    },
+    {
+      "token": "main_dial:+6",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1",
+      "value": 6
+    },
+    {
+      "token": "setting:4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1",
+      "value": 1962
+    },
+    {
+      "token": "setting:3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1",
+      "value": 768
+    },
+    {
+      "token": "setting:6",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1",
+      "value": 200
+    },
+    {
+      "token": "setting:16",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1",
+      "value": 10
+    },
+    {
+      "token": "setting:1515",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1",
+      "value": 0
+    },
+    {
+      "token": "setting:1581",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1",
+      "value": 0
+    },
+    {
+      "token": "shot:manual-1-200.png",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1"
+    },
+    {
+      "token": "trace:0x50404448,0x504045e9",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dd1e5a471d5c2d1"
+    },
+    {
+      "token": "s1",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "4906559e1d54ee18"
+    },
+    {
+      "token": "s2",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "08fc7cf89593113e"
+    },
+    {
+      "token": "trace:off",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "08fc7cf89593113e"
+    },
+    {
+      "token": "wait:950",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "08fc7cf89593113e"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "08fc7cf89593113e",
+      "value": 6
+    },
+    {
+      "token": "setting:4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "08fc7cf89593113e",
+      "value": 1962
+    },
+    {
+      "token": "setting:3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "08fc7cf89593113e",
+      "value": 768
+    },
+    {
+      "token": "setting:6",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "08fc7cf89593113e",
+      "value": 200
+    }
+  ]
+}

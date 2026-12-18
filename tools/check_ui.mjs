@@ -1,5 +1,5 @@
 // Test a rebuilt BIN using flatpanda/om-emu 8783d53cc9b152bc587db4c8caedc8da89a35c22.
-// Usage: node tools/check_ui.mjs OM_EMU_DIR BIN_FILE stock|dial|iso OUTPUT_DIR
+// Usage: node tools/check_ui.mjs OM_EMU_DIR BIN_FILE stock|dial|iso|pair OUTPUT_DIR
 // The pinned emulator needs its own local, unpacked copy of the STOCK E145 firmware.
 import { pathToFileURL } from 'node:url';
 import { resolve, join } from 'node:path';
@@ -9,17 +9,18 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 const [repo, binary, test, output] = process.argv.slice(2);
-assert(repo && binary && output && ['stock', 'dial', 'iso'].includes(test));
+assert(repo && binary && output && ['stock', 'dial', 'iso', 'pair'].includes(test));
 const load = p => import(pathToFileURL(resolve(repo, p)).href);
 const digest = p => createHash('sha256').update(readFileSync(p)).digest('hex');
 const binSha256 = digest(binary);
 const stock = test === 'stock';
 assert.equal(binSha256, stock ? '61cb79cd7f5106484a5eee41c36fb6934ebfe2f3a25d3400aa5e7f37ea212994'
-  : 'f2517bc12afc5d2e6dfb4fea0e2a96b7547597d1898794dfae7500ce498b3fcb');
+  : '17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06');
 const out = mkdtempSync(join(tmpdir(), 'tg7-check-'));
 const dest = resolve(output);
 mkdirSync(dest, { recursive: true });
-if (test === 'iso') {
+const liveControl = test === 'iso' || test === 'pair';
+if (liveControl) {
   // Both stock and modified E145 stall on the Live Control animation without
   // this simulated display completion. Do not modify firmware or set ISO here.
   const { MODELS } = await load('emu/src/fw/models.mjs');
@@ -30,6 +31,7 @@ const s = await openSession({ model: 'E145', main: stock ? undefined : resolve(b
   out, lang: 'zh-TW', osdErrors: 'fail', nvram: 'off' });
 const events = [];
 const shots = {};
+const exposureTrace = [];
 function step(token) {
   const r = s.step(token);
   assert(r.ok, token + ': ' + (r.error ?? 'failed'));
@@ -121,6 +123,34 @@ if (stock) {
     exposure(2304, 768);
     shot('recall-M.png');
     assert.equal(shots['recall-M.png'], shots['dial-M.png']);
+  } else if (test === 'pair') {
+    // Check the reported short speeds with ordinary inputs and the blank
+    // emulated camera's existing Off setting. Never inject exposure values.
+    step('right');
+    check(1457, 10);
+    shot('flash-off.png');
+    step('ok');
+    for (const t of ['up','right','ok','ok','wait:600','up','right','right','right','right','ok','wait:900']) step(t);
+    for (const [n, tv, speed] of [[-7, 1450, 50], [6, 1962, 200]]) {
+      dial(n);
+      exposure(tv, 768, 200);
+      check(16, 10);
+      check(1515, 0);
+      check(1581, 0);
+      shot('manual-1-' + speed + '.png');
+      step('trace:0x50404448,0x504045e9');
+      for (const key of ['s1','s2']) {
+        const r = step(key);
+        const args = pc => r.hits.filter(h => h.pc === pc).map(h => Number(h.regs.a1));
+        const tvWrites = args('0x50404448'), flashWrites = args('0x504045e9');
+        assert(tvWrites.length && tvWrites.every(v => v === tv));
+        assert(flashWrites.length && flashWrites.every(v => v === 0));
+        exposureTrace.push({ speed, key, tvWrites, flashWrites });
+      }
+      step('trace:off');
+      step('wait:950');
+      exposure(tv, 768, 200);
+    }
   } else {
     dial(3);
     for (const t of ['up', 'right', 'ok']) step(t);
@@ -177,7 +207,8 @@ assert.equal(summary.harness_inputs.length, 0);
 assert.equal(summary.calls.length, 0);
 for (const name of Object.keys(shots)) copyFileSync(join(out, name), join(dest, name));
 const report = { test, binSha256, lab: 'OM-Emu 8783d53 / TG-7 E145', language: 'zh-TW',
-  physicalCamera: false, displayCompletion: test === 'iso' ? 'S-ANIMATION 0x9ac9' : null,
+  physicalCamera: false, displayCompletion: liveControl ? 'S-ANIMATION 0x9ac9' : null,
+  ...(exposureTrace.length ? { exposureTrace } : {}),
   ok: summary.ok, standIns: summary.stand_ins, shots, steps: events.length, events };
 writeFileSync(join(dest, test + '.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(test, events.length, 'steps passed. No debug writes or setting injections.');

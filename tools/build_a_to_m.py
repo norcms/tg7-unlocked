@@ -17,14 +17,37 @@ MAIN_END = 0x1380000
 RES_END = 0x2840000
 MAIN_SHA = "e52660cc0aad6057831d15f721c5d4bd159fc728cdbf78772a35ec11c33e8c47"
 RESOURCE_SHA = "0efdcef8fe20560400f8506b2f77da042896288969197a2691a4a3fda6a00103"
-TESTED_BIN_SHA = "f2517bc12afc5d2e6dfb4fea0e2a96b7547597d1898794dfae7500ce498b3fcb"
+TESTED_BIN_SHA = "17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06"
 REMAP = (0x197834, struct.pack("<I", 2), struct.pack("<I", 4))
 DIAL_UP = 0x292563
 DIAL_DOWN = 0x292587
 HANDLER_END = 0x2925ab
 HANDLER_SHA = "3a622ccd53ccd8f20ed87d5e01093566c37ddb2c3e7e7bf4680c0d9d77f97126"
 DIST = oe.ROOT / "dist"
-NAME = "TG7-E145-1.1-A-to-M-4s-experimental"
+NAME = "TG7-E145-1.1-A-to-M-4s-experimental-flash-menu"
+
+
+def flash_selectors(main):
+    """Route the M UI to the same flash choices that the E145 capture rules read.
+
+    Exposure mode 6 has key 2 in each of these four lookup tables. The
+    original UI routes it to settings 1458/1466, but the rules for M read
+    1457/1465 (as in P/A). Reuse each table's existing default destination.
+    Never change a shared handler or a different mode's dispatch slot.
+    """
+    edits = []
+    for row, old, target in (
+        (0x10b4088, 0xd2c053, 0xd2c08c),  # flash mode, display
+        (0x10b4108, 0xd2c32e, 0xd2c396),  # flash mode, edit
+        (0x10b4188, 0xd2c43d, 0xd2c464),  # manual flash power, display
+        (0x10b4208, 0xd2c713, 0xd2c756),  # manual flash power, edit
+    ):
+        oe.require(struct.unpack_from("<II", main, row) == (2, oe.BASE + old),
+                   f"Unexpected M flash selector at {row:#x}")
+        fallback = struct.unpack_from("<II", main, row + 0x28)
+        oe.require(fallback == (0, oe.BASE + target), f"Unexpected fallback at {row:#x}")
+        edits.append((row + 4, struct.pack("<I", oe.BASE + old), struct.pack("<I", fallback[1])))
+    return edits
 
 
 def shutter_callbacks(main):
@@ -107,7 +130,7 @@ def build(source=oe.ZIP):
     oe.require(res_meta["kind"] == "0101" and res_meta["sha256"] == RESOURCE_SHA
                and len(resource) + 64 == RES_END - MAIN_END, "Unexpected resources")
     icons, art = mode_icon.changes(main, resource)
-    update(image, 0, MAIN_END, main, [REMAP, shutter_callbacks(main), *icons])
+    update(image, 0, MAIN_END, main, [REMAP, shutter_callbacks(main), *flash_selectors(main), *icons])
     update(image, MAIN_END, RES_END, resource, art)
 
     # Re-read all five components of the encoded output, including OE checks.

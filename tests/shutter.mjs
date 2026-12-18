@@ -8,7 +8,7 @@ import * as mem from '../tools/vendor/om-emu/src/core/mem.mjs';
 
 const main = readFileSync(0);
 assert.equal(createHash('sha256').update(main).digest('hex'),
-  'e9063100f3a64e759066a6a6a21e9afdc9889dcfbd5ec7c8f38636d63a0e14da');
+  '3906b609f17fc20a088517e587f64d3543a9a2169b2c1be7749df95d79588904');
 const base = 0x60021020;
 const stack = 0x60018000;
 mem.initMemory(0x2000000);

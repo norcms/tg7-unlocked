@@ -38,7 +38,9 @@ class TestBuilder(unittest.TestCase):
         # Header, trailer metadata and every byte outside the declared edits
         # must match. Restore the changed ranges and verify against stock hashes.
         for start, end, edits, original_sha in (
-            (0, 0x1380000, [(0x197834, 4), (0x292563, 71), (0x10ee910, 8)], builder.MAIN_SHA),
+            (0, 0x1380000, [(0x197834, 4), (0x292563, 71), (0x10ee910, 8),
+                            (0x10b408c, 1), (0x10b410c, 1), (0x10b418c, 1), (0x10b420c, 1)],
+             builder.MAIN_SHA),
             (0x1380000, 0x2840000, [(0x2e7208, 1020), (0x2f3338, 4), (0x2f454c, 4)],
              builder.RESOURCE_SHA),
         ):
@@ -63,6 +65,28 @@ class TestBuilder(unittest.TestCase):
                 self.assertTrue(raw[region] != old[region])
                 raw[region] = old[region]
             self.assertEqual(hashlib.sha256(raw).hexdigest(), original_sha)
+
+    def test_m_flash_tables(self):
+        main = decode(self.image[32:builder.MAIN_END-32])
+        for row, pointer in ((0x10b4088, 0x60d4d0ac), (0x10b4108, 0x60d4d3b6),
+                             (0x10b4188, 0x60d4d484), (0x10b4208, 0x60d4d776)):
+            self.assertEqual(struct.unpack_from("<II", main, row), (2, pointer))
+            self.assertEqual(struct.unpack_from("<II", main, row + 0x28), (0, pointer))
+            self.assertNotEqual(struct.unpack_from("<I", main, row - 4)[0], pointer)
+        # Byte-for-byte reproducibility of the previous 4s BIN after reversing
+        # just four table bytes and its additive checksum.
+        prior = bytearray(self.image)
+        for pos, value in ((0x10b408c, 0x73), (0x10b410c, 0x4e),
+                           (0x10b418c, 0x5d), (0x10b420c, 0x33)):
+            prior[pos + 33] = value ^ 0xff  # decoded lane 12 maps to lane 13
+        prior[0x137fffc:0x1380000] = bytes.fromhex("28 f0 37 5a")
+        self.assertEqual(oe.sha(prior), "f2517bc12afc5d2e6dfb4fea0e2a96b7547597d1898794dfae7500ce498b3fcb")
+        for pos in (0x10b4088, 0x10b4108, 0x10b4188, 0x10b4208):
+            for field in (0, 4, 0x2c):
+                main[pos+field] ^= 1
+                with self.assertRaises(ValueError):
+                    builder.flash_selectors(main)
+                main[pos+field] ^= 1
 
     def test_release(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,8 +1,44 @@
 # TG‑7 1.1 實驗版韌體｜轉盤 A 檔改為 M，最慢 4 秒
 
-**已建置並通過離線介面測試，未經實機驗證。** 這個版本只適用於所提供的 TG‑7 E145、主程式 build `1103`。轉到機身印有 A 的位置後，拍攝畫面顯示 M，可分別選擇快門、光圈和 ISO。A 檔原本的光圈先決入口會由 M 取代。
+**閃燈選單修正版已通過模擬測試，未經實機驗證。** 這個版本只適用於所提供的 TG‑7 E145、主程式 build `1103`。轉到機身印有 A 的位置後，拍攝畫面顯示 M，可分別選擇快門、光圈和 ISO。A 檔原本的光圈先決入口會由 M 取代。
 
-[4 秒實驗版 ZIP](dist/TG7-E145-1.1-A-to-M-4s-experimental-f2517bc12afc.zip) 包含修改過的 `DCOLYMP/E1459999.BIN`。**請勿直接刷入相機。** 尚未驗證相機接受更新、開機、實際曝光或失敗後可否復原。刷入有機會令相機無法啟動，保留原廠 ZIP 也不保證能復原。本專案沒有對相機或 SD 卡進行任何寫入。
+[4 秒版閃燈選單修正 ZIP](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip) 內含 `DCOLYMP/E1459999.BIN`。**P 和 M 共用閃燈模式和手動功率，首次使用及切換模式後必須重新確認。** 相機可能拒絕同版本更新。實際放電、曝光時間及更新失敗後能否復原均未確認。
+
+## 關閉閃燈後仍有閃光
+
+先前的 4 秒版（BIN 指紋 `f2517bc12afc`）有實機回報，全按時有明顯白光，重新開啟選單仍顯示「關閉閃燈」。其 M 選單讀寫設定 1458，拍攝邏輯卻依設定 1457 更新有效閃燈模式 16。同樣地，手動閃光功率選單讀寫 1466，拍攝程式用 1465 更新有效功率 104。
+
+新版只將主程式 0100 的四個 M 模式查表項目改用原廠 P/A 的對應處理程序。相對先前的 4 秒版，只有 `0x10B408C`、`0x10B410C`、`0x10B418C` 和 `0x10B420C` 四個位元組及相應的主程式校驗值不同。沒有更改快門、感光元件、閃光輸出驅動或其他模式的查表項目。這次的修正已在打包的 BIN 生效，測試毋須在執行期間重寫這些項目。
+
+| [預設閃燈狀態的對照測試](analysis/flash-off.json) | 半按時的閃燈設定 | 全按時的閃燈設定 |
+|---|---|---|
+| 先前 4 秒版，只在 M 關閃 | 開 | 開 |
+| 先前 4 秒版，切至原先已關閃的 P 確認，再回 M | 關 | 關 |
+| 本次修正版，直接在 M 選擇關閉 | 關 | 關 |
+
+- [狀態重現測試](tests/flash_off.mjs) 以模擬器設定起始閃燈狀態，再用方向鍵關閉閃燈。新版的有效模式變為 10，設定 1515 和 1581 均變為 0。另以模擬的手動閃光狀態，確認透過 INFO 及方向鍵調整功率時，設定 1465 和 104 同時由 10 變成 13，再回到 10。這只驗證設定值。
+- [按鍵測試](tests/flash_controls.mjs) 在 P 和 M 分別從自動或強制閃光切換至關閉，使用實際選單操作，沒有注入閃燈設定值。[四組結果](analysis/flash-controls.json) 均維持關閉。模擬器需代替實體閃燈模組確認啟用和停用訊息，亦需模擬 ISO 選單動畫完成。這些模擬行為沒有寫進韌體，無法驗證閃燈充電或放電。
+- [短快門對照](analysis/ui-flash-menu/pair.json) 以單張、廣角 f/2.8、固定 ISO 200、關閉閃燈的模擬狀態測試。半按及全按時，1/50 和 1/200 秒分別寫出 Tv 1450 和 1962，閃光要求值均為 0。拍攝實際積光時間仍待量度。固定 ISO 的 M 模式下，EV 刻度仍顯示測光偏差。
+
+**請勿在禁閃場合依賴本版。** 切換模式後要重新檢查設定。若關閉後仍閃光，應停止測試。防紅眼、慢速同步、水底、RC 等選項未完成實機驗證。
+
+## 快門時間調查
+
+先前 4 秒版的實機使用者回報，選擇 4 秒後相機約 4 秒才完成拍攝，但 1/50 與 1/200 秒的成相效果看似相近，遮住閃光燈時也一樣。機身完成拍攝的時間、畫面及 EXIF 都無法獨立證實感光元件的積光時間。遮擋閃光燈也無法停用內部閃光測光流程。[原廠手冊第 251 頁](https://download.omsystem.com/pages/inst/tg7/manual_tg7_CHT.pdf#page=251)明確警告不要用手遮住閃光燈。
+
+[時間換算測試](tests/still_timing.mjs) 把準備拍攝時的 Tv、Sv、Av 傳入獨立模擬的 CAM 類型 2 時間計算，再檢查計時指令的欄位。[測試結果](analysis/still-timing.json) 涵蓋七組韌體參數和兩個旗標狀態。測試用固定 ISO 200、廣角 f/2.8，並假設機械延遲為零。這些是測試輸入，並非從實機照片讀取的資料。
+
+| 畫面設定 | 原廠時間換算程式的模擬結果 |
+|---|---|
+| 1/50 秒 | 七組均為 19.721 毫秒 |
+| 1/200 秒 | 七組均為 4.930 毫秒 |
+| 4 秒 | 第 4、6 組可算出 4 秒，另外五組限制在 1 秒。組別從 0 起算，實機當時使用哪組未知 |
+
+兩個短快門的計算結果相差約 4 倍，計時指令亦保留差異。此測試未連續執行全按時的閃光測光、感光元件設定和硬件曝光，不能判定實機故障位置。
+
+**閃光測光的條件測試。** 另一個獨立測試從閃燈程式決定內部增益之後的指令開始。在同一個模擬亮度下，當增益不變，程式保留兩個 Tv 值 1450 和 1962。當測試刻意把閃光增益設為高 1 EV，兩者在該分支均被改寫為 2322。這只證實特定輸入下有這個可能。未證實固定 ISO 時實機會選擇此增益，也未證實該值最後寫入感光元件。原始結果見 `flashHypothesis`。
+
+分析原相時應核對閃光狀態、焦距、光圈、ISO 及快門，並比較非飽和區域的亮度和移動物件的拖影。JPEG 經過色調處理，像素值不一定相差 4 倍。
 
 ## 操作方式
 
@@ -17,7 +53,7 @@
 
 ![實驗版的模擬拍攝畫面，M、4 秒、f/2.8、ISO 200](analysis/ui-4s/manual-4s-1280x720.png)
 
-畫面上的 **4″** 表示 4 秒，沒有秒號的 **4** 表示 1/4 秒。上圖是 TG‑7 韌體在 OM‑Emu 繪製的拍攝畫面。黑色背景是模擬的取景環境。[原廠 A 畫面](analysis/ui-4s/original-A.png) · [繁中提示](analysis/ui-4s/manual-help.png) · [ISO 選單](analysis/ui-4s/select-iso.png) · [f/8 設定](analysis/ui-4s/nd.png)
+畫面上的 **4″** 表示 4 秒，沒有秒號的 **4** 表示 1/4 秒。上圖是 TG‑7 韌體在 OM‑Emu 繪製的拍攝畫面。黑色背景是模擬的取景環境。[原廠 A 畫面](analysis/ui-flash-menu/original-A.png) · [繁中提示](analysis/ui-flash-menu/manual-help.png) · [ISO 選單](analysis/ui-flash-menu/select-iso.png) · [f/8 設定](analysis/ui-flash-menu/nd.png)
 
 ## 修改和驗證
 
@@ -29,20 +65,20 @@
 
 | 測試 | 結果 |
 |---|---|
-| [原廠對照](analysis/ui-4s/stock.json) | 17 步。A 檔主撥輪改變光圈，快門設定保持不變 |
-| [修改版轉盤和按鍵](analysis/ui-4s/dial.json) | 245 步。來回走過 40 檔快門，核對兩端限位、光圈三檔、方向鍵、P 補償和 M 召回。返回 P 的截圖與原廠 P 一致 |
-| [修改版固定 ISO](analysis/ui-4s/iso.json) | 118 步。先驗證 1/500 秒，再經 1 秒、2 秒調到 4 秒。模擬半按和全按，再從 P [返回 M](analysis/ui-4s/recall-4s.png)，仍是 4 秒、f/2.8、ISO 200 |
+| [原廠對照](analysis/ui-flash-menu/stock.json) | 17 步。A 檔主撥輪改變光圈，快門設定保持不變 |
+| [修改版轉盤和按鍵](analysis/ui-flash-menu/dial.json) | 245 步。來回走過 40 檔快門，核對兩端限位、光圈三檔、方向鍵、P 補償和 M 召回。返回 P 的截圖與原廠 P 一致 |
+| [修改版固定 ISO](analysis/ui-flash-menu/iso.json) | 118 步。先驗證 1/500 秒，再經 1 秒、2 秒調到 4 秒。模擬半按和全按，再從 P [返回 M](analysis/ui-flash-menu/recall-4s.png)，仍是 4 秒、f/2.8、ISO 200 |
 | [快門函式測試](tests/shutter.mjs) | 742 組。涵蓋八個模式值、40 個快門值、兩個方向、慢快門的有符號與無符號讀值、特殊代碼，檢查邊界、非 M 模式不寫入及暫存器和堆疊還原 |
 | [慢快門曝光計算](analysis/ui-4s/slow-times.json) | 243 組。模擬九個慢快門檔位、三個廣角光圈、三個固定 ISO 及三個亮度。4 秒的 Tv 為 −512，原廠程式換算為 4,000,000 微秒。這是程式計算值，未量度實際曝光 |
-| [封裝測試](tests/test_builder.py) | 4 項。獨立解碼、核對更動範圍及校驗、ZIP 讀回、拒絕錯版或覆寫其他檔案 |
+| [封裝測試](tests/test_builder.py) | 5 項。獨立解碼、核對更動範圍及校驗、ZIP 讀回、拒絕錯版或覆寫其他檔案 |
 
 **模擬器限制**
 介面測試以重建後整份 BIN 作輸入，OM‑Emu 載入所需的主程式和資源部分，模擬鏡頭、取景、曝光和拍攝事件。測試透過按鍵和轉盤輸入，沒有直接寫入設定。原版和修改版在模擬器的 ISO 選單都會等待動畫結束，所以 ISO 測試在模擬器補送 `EVT_END_ANIMATION` 事件。這項補償不在韌體內。[早期對照測試](analysis/ui/auto-comparison.json)發現，模擬器進入 iAUTO 後可能無法切回 P，原廠韌體也有這個情況。這個版本的模擬器亦未支援 TG‑7 的關機儲存驗證。沒有驗證其他拍攝模式的完整功能，不能由模擬截圖推斷真實感光元件收到的曝光時間。
 
 **檔案 SHA‑256**
 
-- 實驗版 BIN `f2517bc12afc5d2e6dfb4fea0e2a96b7547597d1898794dfae7500ce498b3fcb`
-- 本次交付的 ZIP `6a21159d0cfbaf34fc219dc0e6620c85d60011c120d942d4d35af1dc68f2f606`
+- 實驗版 BIN `17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06`
+- 本次交付的 ZIP `93aeecb42f7286c9ff939c4a22bb88493e67c6204c04822b7fdbcb5a20973ff4`
 
 ## 初期分析與分段測試
 
@@ -169,6 +205,7 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/build_a_to_m.py
 python3 -B -c 'from tools import analyze as a, build_a_to_m as b; import sys; sys.stdout.buffer.write(next(a.components(b.build()))[1])' | node tests/shutter.mjs
 node tests/slow_exposure.mjs
+node tests/still_timing.mjs
 ```
 
 完整畫面測試需另備 [OM‑Emu 指定版本](https://github.com/flatpanda/om-emu/tree/8783d53cc9b152bc587db4c8caedc8da89a35c22)，將下方的 `OM` 設為其根目錄。下列命令只使用本機檔案及虛擬記憶卡。測試過的 Node.js 版本為 24.14.0。
@@ -176,9 +213,19 @@ node tests/slow_exposure.mjs
 ```sh
 work=$(mktemp -d)
 unzip -p TG7-firmware-1.1-SD.zip DCOLYMP/E1459999.BIN > "$work/stock.BIN"
-unzip -p dist/TG7-E145-1.1-A-to-M-4s-experimental-f2517bc12afc.zip DCOLYMP/E1459999.BIN > "$work/manual.BIN"
+unzip -p dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip DCOLYMP/E1459999.BIN > "$work/manual.BIN"
 node "$OM/emu/bin/fetch-fw.mjs" --model E145 --bin "$work/stock.BIN"
 node tools/check_ui.mjs "$OM" "$work/stock.BIN" stock "$work/screens"
 node tools/check_ui.mjs "$OM" "$work/manual.BIN" dial "$work/screens"
 node tools/check_ui.mjs "$OM" "$work/manual.BIN" iso "$work/screens"
+node tools/check_ui.mjs "$OM" "$work/manual.BIN" pair "$work/screens"
+node tests/flash_off.mjs "$OM" "$work/manual.BIN" candidate
+node tests/flash_off.mjs "$OM" "$work/manual.BIN" power
+for mode in M P; do
+  for start in auto fill; do
+    node tests/flash_controls.mjs "$OM" "$work/manual.BIN" "$mode" "$start"
+  done
+done
 ```
+
+先前版本的對照測試可將 `tests/flash_off.mjs` 的第二個引數改為先前的 BIN（指紋 `f2517bc12afc`），第三個引數使用 `released` 或 `p-first`。測試只在模擬器中執行。
