@@ -10,14 +10,17 @@
 
 如只想更新原廠韌體，優先使用 [TG‑7 繁中說明書第 177 頁](https://download.omsystem.com/pages/inst/tg7/manual_tg7_CHT.pdf#page=177)列明的 **OM Workspace**。另見 [原廠 1.1 更新說明](https://dl01.om-digitalsolutions.net/compact/1450/v1100/ENU/index01a.html)。
 
-## 選擇原廠版或 M 模式閃燈選單修正版
+## 選擇韌體版本
 
-兩個 ZIP 解壓後的檔名及路徑完全相同。**請分開解壓，每次只選一個版本。** 建議在電腦保留未改動的原廠 ZIP，避免被同名檔覆蓋。
+以下 ZIP 解壓後的檔名及路徑完全相同。**請分開解壓，每次只選一個版本。** 建議在電腦保留未改動的原廠 ZIP，避免被同名檔覆蓋。
 
 | 本專案檔案 | 轉盤 A 檔 | 解壓後 BIN 的 SHA‑256 前 12 位 |
 |---|---|---|
 | [原廠 1.1](TG7-firmware-1.1-SD.zip) | 光圈先決 | `61cb79cd7f51` |
 | [M 模式 4 秒版，閃燈選單修正](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip) | 手動曝光，最慢 4 秒 | `17b695d542db` |
+| [Norris Ver. Manta 標誌實驗版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-7080aa5b4a62.zip) | 同上，另換 11 份標誌圖片 | `7080aa5b4a62` |
+
+Manta 版沿用閃燈選單修正版的拍攝程式。已確認關機流程會選用替換的圖片，開機時實際讀取哪一份仍待確認。**開機和關機畫面均未經實機驗證。** 詳見[圖片預覽及檢查記錄](artwork/tg7-norris/boot/README.md)。
 
 在 macOS 可於解壓後、包含 `DCOLYMP` 的目錄執行下列指令，核對輸出開頭與上表是否一致。若不符，請停止使用該檔案。
 

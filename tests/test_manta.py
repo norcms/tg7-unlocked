@@ -1,0 +1,63 @@
+"""Regression tests for the separate E145 Manta archive."""
+
+import struct
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from tools import analyze as oe
+from tools import build_a_to_m as base
+from tools import build_manta as manta
+
+
+class TestManta(unittest.TestCase):
+    def test_release(self):
+        image = manta.build()
+        with tempfile.TemporaryDirectory() as temp:
+            path = manta.package(image, temp)
+            with zipfile.ZipFile(path) as archive:
+                self.assertEqual(archive.namelist(), ["DCOLYMP/", oe.MEMBER])
+                self.assertTrue(archive.read(oe.MEMBER) == image)
+        prior = base.DIST / f"{base.NAME}-{base.TESTED_BIN_SHA[:12]}.zip"
+        with zipfile.ZipFile(prior) as archive:
+            original = archive.read(oe.MEMBER)
+        self.assertEqual(oe.sha(original), base.TESTED_BIN_SHA)
+        self.assertEqual(len(image), len(original))
+        self.assertEqual(oe.sha(image), manta.BIN_SHA)
+
+        # Use fixed positions independent of the builder's resource directory.
+        # Restore only the 11 allowed ranges and the checksum in the encoded BIN.
+        (_, raw), = oe.components(image[0x5760000:])
+        for width, length, offsets in (
+            (640, 13312, (0x65de0, 0x6c7e0, 0x6fbe0, 0x57c3e0, 0x57f7e0, 0x647be0, 0x64afe0)),
+            (720, 13824, (0x691e0, 0x72fe0, 0x582be0, 0x64e3e0)),
+        ):
+            jpeg = (manta.ART / f"manta-{width}x480.jpg").read_bytes()
+            self.assertEqual(jpeg[:6], bytes.fromhex("ffd8 ffdb 0084"))
+            self.assertEqual(jpeg[136:155], bytes.fromhex("ffc0 0011 08")
+                             + struct.pack(">HH", 480, width)
+                             + bytes.fromhex("03 012100 021101 031101"))
+            self.assertEqual(jpeg[-2:], b"\xff\xd9")
+            for pos in offsets:
+                self.assertTrue(raw[pos:pos+length] == jpeg.ljust(length, b"\0"))
+                start = 0x5760020 + pos
+                slot = slice(start, start + length)
+                self.assertNotEqual(image[slot], original[slot])
+                image[slot] = original[slot]
+        image[-4:] = original[-4:]
+        self.assertTrue(image == original)
+
+    def test_reject_unverified_input(self):
+        with tempfile.TemporaryDirectory() as temp:
+            wrong = Path(temp) / "manta-640x480.jpg"
+            wrong.write_bytes((manta.ART / "manta-720x480.jpg").read_bytes())
+            with self.assertRaisesRegex(ValueError, "640x480"):
+                manta.changes(b"", Path(temp))
+            with self.assertRaisesRegex(ValueError, "Manta BIN"):
+                manta.package(b"truncated", temp)
+            self.assertEqual(list(Path(temp).iterdir()), [wrong])
+
+
+if __name__ == "__main__":
+    unittest.main()
