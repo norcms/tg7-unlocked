@@ -10,18 +10,22 @@
 
 如只想更新原廠韌體，優先使用 [TG‑7 繁中說明書第 177 頁](https://download.omsystem.com/pages/inst/tg7/manual_tg7_CHT.pdf#page=177)列明的 **OM Workspace**。另見 [原廠 1.1 更新說明](https://dl01.om-digitalsolutions.net/compact/1450/v1100/ENU/index01a.html)。
 
-## 選擇韌體版本
+## 還原原廠開關機畫面，保留 M 模式
+
+**預設使用 [M 模式 4 秒閃燈選單修正版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip)（BIN 指紋 `17b695d542db`）。** 這是加入 Manta 插畫前的版本。已核對整個 `0102` 圖片區段，包括 11 份 OM SYSTEM 標誌，與原廠 1.1 逐位元組相同。與 Manta 版相比，拍攝程式、4 秒快門及閃燈選單修正均保持不變。
+
+已安裝 Manta 的相機須成功重刷才會套用。相機是否接受同版本更新及重刷後的顯示效果仍待實機確認。自行重建請使用 `python3 -B tools/build_a_to_m.py`。
+
+### 選擇韌體版本
 
 以下 ZIP 解壓後的檔名及路徑完全相同。**請分開解壓，每次只選一個版本。** 建議在電腦保留未改動的原廠 ZIP，避免被同名檔覆蓋。
 
 | 本專案檔案 | 轉盤 A 檔 | 解壓後 BIN 的 SHA‑256 前 12 位 |
 |---|---|---|
-| [原廠 1.1](TG7-firmware-1.1-SD.zip) | 光圈先決 | `61cb79cd7f51` |
-| [M 模式 4 秒版，閃燈選單修正](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip) | 手動曝光，最慢 4 秒 | `17b695d542db` |
-| [Norris Ver. Manta 標誌實驗版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-7080aa5b4a62.zip) | 同上，另換 11 份標誌圖片 | `7080aa5b4a62` |
-| [Manta 開機圖片相容性測試版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-boot-test-df1b3ce75b58.zip) | 保留原 Manta 關機圖，另測試 8 個圖位 | `df1b3ce75b58` |
+| [M 模式，原廠開關機畫面](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip) | 手動曝光，最慢 4 秒 | `17b695d542db` |
+| [完整原廠 1.1](TG7-firmware-1.1-SD.zip) | 恢復光圈先決，移除 M 模式 | `61cb79cd7f51` |
 
-兩個 Manta 版本均沿用閃燈選單修正版的拍攝程式。**首版實機回報顯示關機有 Manta，開機則黑屏片刻後直接進入拍攝畫面。** 相容性測試版尚未經實機驗證，未確認能恢復開機畫面。詳見[圖片預覽及檢查記錄](artwork/tg7-norris/boot/README.md)。
+Manta 首版及 V2 都只在關機時顯示插畫，開機短暫黑屏後進入拍攝畫面。相關版本僅作[實驗記錄](artwork/tg7-norris/boot/README.md)保留。
 
 在 macOS 可於解壓後、包含 `DCOLYMP` 的目錄執行下列指令，核對輸出開頭與上表是否一致。若不符，請停止使用該檔案。
 

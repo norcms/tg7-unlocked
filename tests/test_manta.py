@@ -12,6 +12,37 @@ from tools import build_manta as manta
 
 
 class TestManta(unittest.TestCase):
+    def test_slot22_only_against_pre_manta_build(self):
+        with self.assertRaisesRegex(ValueError, "one diagnostic"):
+            manta.build(boot_test=True, slot22_only=True)
+        image = manta.build(slot22_only=True)
+        with tempfile.TemporaryDirectory() as temp:
+            for test in (False, True):
+                with self.assertRaisesRegex(ValueError, "Manta BIN"):
+                    manta.package(image, temp, boot_test=test)
+            path = manta.package(image, temp, slot22_only=True)
+            self.assertTrue(path.name.endswith("-slot22-only-0933954edc97.zip"))
+            with zipfile.ZipFile(path) as z:
+                self.assertEqual(z.namelist(), ["DCOLYMP/", oe.MEMBER])
+                self.assertTrue(z.read(oe.MEMBER) == image)
+        with zipfile.ZipFile(base.DIST / f"{base.NAME}-{base.TESTED_BIN_SHA[:12]}.zip") as z:
+            prior = z.read(oe.MEMBER)
+        self.assertEqual(oe.sha(prior), base.TESTED_BIN_SHA)
+        (_, original), = oe.components(prior[0x5760000:])
+        (_, raw), = oe.components(image[0x5760000:])
+        # This ID shares its factory contents with 667 and 687, not its location.
+        pos, size = 0x6c7e0, 13312
+        self.assertEqual(struct.unpack_from("<4I", raw, 22 * 16),
+                         (0x467a0020 + pos, size, 0, 0))
+        jpeg = (manta.ART / "compat" / "profile-22.jpg").read_bytes()
+        self.assertEqual(len(jpeg), 12943)
+        self.assertTrue(raw[pos:pos+size] == jpeg.ljust(size, b"\0"))
+        self.assertTrue(raw[:pos+589] == original[:pos+589])
+        self.assertTrue(raw[pos+len(jpeg)-2:] == original[pos+len(jpeg)-2:])
+        start = 0x5760020 + pos
+        self.assertTrue(image[:start] == prior[:start])
+        self.assertTrue(image[start+size:-4] == prior[start+size:-4])
+
     def test_boot_test_preserves_shutdown_and_stock_profiles(self):
         image = manta.build(boot_test=True)
         with tempfile.TemporaryDirectory() as temp:
