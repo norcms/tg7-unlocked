@@ -1,5 +1,6 @@
 """Build the TG-7 Norris Ver. Manta logo experiment locally. No camera I/O."""
 
+import argparse
 import io
 import struct
 import zipfile
@@ -15,12 +16,21 @@ else:
 ART = oe.ROOT / "artwork" / "tg7-norris" / "boot"
 NAME = base.NAME + "-manta"
 BIN_SHA = "7080aa5b4a621131b8e9debbabca2b8565261097e3f0a1df8cb542c07f736ad7"
+BOOT_TEST_SHA = "df1b3ce75b5856208799ef34c32f1a8e14cc25099bd78320c7409009cbe87f87"
 START = 0x5760000
 PAYLOAD_ADDRESS = 0x467a0020
 PAYLOAD_SHA = "d07b0e0b07a623ed42738219990636f718b78dbbd382289536d17f774425c5ea"
 ART_SHA = {
     640: "16142b9102f1045a8ab96c51e899246e36185ff60709e6e9a783e4406e998d19",
     720: "2282a606c82cec78458e10cc0f684ac2ebe48514024992c663324019a30f79c1",
+}
+# The first ID in each group identifies the stock JPEG encoding and length.
+# Keep all three confirmed shutdown slots on the original Manta artwork.
+SHUTDOWN = {22, 23, 24}
+PROFILE_SHA = {
+    20: "ffe08f2e822ed981f880eca033cc637d09816f1e572dfa4eeed498b780c83d49",
+    21: "9b48bbc20616da156b94e60c3dabf6580045b17cdfd55f3fe153bda3978d4d75",
+    22: "0b265ce37b9916c5ff0a8ff6c6d7933658f3a7a017a35c62a0e9c3b61c64c1ff",
 }
 
 # IDs, width, SHA-256 of the complete original slot including zero padding.
@@ -32,7 +42,7 @@ LOGOS = (
 )
 
 
-def changes(raw, directory=ART):
+def changes(raw, directory=ART, *, boot_test=False):
     """Keep the original index, dimensions, Huffman tables and slot sizes."""
     artwork = {}
     for width, digest in ART_SHA.items():
@@ -42,7 +52,10 @@ def changes(raw, directory=ART):
 
     edits = []
     for ids, width, digest in LOGOS:
-        jpeg = artwork[width]
+        if boot_test:
+            profile = ids[0]
+            candidate = (directory / "compat" / f"profile-{profile}.jpg").read_bytes()
+            oe.require(oe.sha(candidate) == PROFILE_SHA[profile], f"Unexpected profile {profile}")
         for idx in ids:
             address, size, r1, r2 = struct.unpack_from("<4I", raw, 16 * idx)
             pos = address - PAYLOAD_ADDRESS
@@ -50,7 +63,13 @@ def changes(raw, directory=ART):
                        f"Invalid JPEG record {idx}")
             old = bytes(raw[pos:pos+size])
             oe.require(oe.sha(old) == digest, f"Unexpected original logo {idx}")
-            # DQT values and scan data differ. SOF0 through SOS must be identical.
+            jpeg = artwork[width]
+            if boot_test and idx not in SHUTDOWN:
+                jpeg = candidate
+                # Only the entropy-coded scan may change relative to stock.
+                oe.require(jpeg[:589] == old[:589] and len(jpeg) == len(old.rstrip(b"\0")),
+                           f"Stock JPEG header or length mismatch for {idx}")
+            # The first Manta build changes DQT values. Both preserve SOF0 through SOS.
             oe.require(jpeg[:7] == old[:7] and jpeg[136:589] == old[136:589]
                        and jpeg.endswith(b"\xff\xd9") and len(jpeg) <= len(old.rstrip(b"\0")),
                        f"Incompatible replacement for {idx}")
@@ -58,14 +77,14 @@ def changes(raw, directory=ART):
     return edits
 
 
-def build():
+def build(*, boot_test=False):
     image = base.build()
     oe.require(oe.sha(image) == base.TESTED_BIN_SHA, "Unexpected M mode base")
     (meta, raw), = oe.components(image[START:])
     oe.require(meta["kind"] == "0102" and meta["sha256"] == PAYLOAD_SHA
                and int(meta["header_address"], 16) + 32 == PAYLOAD_ADDRESS,
                "Unexpected 0102 payload")
-    base.update(image, START, len(image), raw, changes(raw))
+    base.update(image, START, len(image), raw, changes(raw, boot_test=boot_test))
     # Independently re-read the entire encoded BIN, including every OE checksum.
     kinds = []
     for meta, decoded in oe.components(image):
@@ -73,12 +92,14 @@ def build():
         if meta["kind"] == "0102":
             oe.require(decoded == raw, "0102 round-trip failed")
     oe.require(kinds == ["0100", "0101", "0106", "0103", "0102"], "Wrong OE layout")
-    oe.require(oe.sha(image) == BIN_SHA, "Unexpected Manta BIN")
+    oe.require(oe.sha(image) == (BOOT_TEST_SHA if boot_test else BIN_SHA), "Unexpected Manta BIN")
     return image
 
 
-def package(image, directory=base.DIST):
-    oe.require(oe.sha(image) == BIN_SHA, "Not the verified Manta BIN")
+def package(image, directory=base.DIST, *, boot_test=False):
+    digest = BOOT_TEST_SHA if boot_test else BIN_SHA
+    name = NAME + "-boot-test" if boot_test else NAME
+    oe.require(oe.sha(image) == digest, "Not the verified Manta BIN")
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as archive:
         archive.writestr(zipfile.ZipInfo("DCOLYMP/"), b"")
@@ -87,11 +108,15 @@ def package(image, directory=base.DIST):
         oe.require(archive.read(oe.MEMBER) == image, "ZIP verification failed")
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    return base.save_exact(directory / f"{NAME}-{BIN_SHA[:12]}.zip", buf.getvalue())
+    return base.save_exact(directory / f"{name}-{digest[:12]}.zip", buf.getvalue())
 
 
 if __name__ == "__main__":
-    release = package(build())
-    print(f"Experimental logo replacement. No physical camera validation.\n{release}")
-    print("BIN SHA256", BIN_SHA)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--boot-test", action="store_true",
+                        help="Keep shutdown artwork and match stock JPEG profiles elsewhere")
+    test = parser.parse_args().boot_test
+    release = package(build(boot_test=test), boot_test=test)
+    print(f"Experimental. Power-on logo unverified.\n{release}")
+    print("BIN SHA256", BOOT_TEST_SHA if test else BIN_SHA)
     print("ZIP SHA256", oe.sha(release.read_bytes()))

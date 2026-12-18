@@ -19,8 +19,9 @@
 | [原廠 1.1](TG7-firmware-1.1-SD.zip) | 光圈先決 | `61cb79cd7f51` |
 | [M 模式 4 秒版，閃燈選單修正](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip) | 手動曝光，最慢 4 秒 | `17b695d542db` |
 | [Norris Ver. Manta 標誌實驗版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-7080aa5b4a62.zip) | 同上，另換 11 份標誌圖片 | `7080aa5b4a62` |
+| [Manta 開機圖片相容性測試版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-boot-test-df1b3ce75b58.zip) | 保留原 Manta 關機圖，另測試 8 個圖位 | `df1b3ce75b58` |
 
-Manta 版沿用閃燈選單修正版的拍攝程式。已確認關機流程會選用替換的圖片，開機時實際讀取哪一份仍待確認。**開機和關機畫面均未經實機驗證。** 詳見[圖片預覽及檢查記錄](artwork/tg7-norris/boot/README.md)。
+兩個 Manta 版本均沿用閃燈選單修正版的拍攝程式。**首版實機回報顯示關機有 Manta，開機則黑屏片刻後直接進入拍攝畫面。** 相容性測試版尚未經實機驗證，未確認能恢復開機畫面。詳見[圖片預覽及檢查記錄](artwork/tg7-norris/boot/README.md)。
 
 在 macOS 可於解壓後、包含 `DCOLYMP` 的目錄執行下列指令，核對輸出開頭與上表是否一致。若不符，請停止使用該檔案。
 

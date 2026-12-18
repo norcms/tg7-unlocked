@@ -12,6 +12,45 @@ from tools import build_manta as manta
 
 
 class TestManta(unittest.TestCase):
+    def test_boot_test_preserves_shutdown_and_stock_profiles(self):
+        image = manta.build(boot_test=True)
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "Manta BIN"):
+                manta.package(image, temp)
+            path = manta.package(image, temp, boot_test=True)
+            self.assertTrue(path.name.endswith("-boot-test-df1b3ce75b58.zip"))
+            with zipfile.ZipFile(path) as archive:
+                self.assertEqual(archive.namelist(), ["DCOLYMP/", oe.MEMBER])
+                self.assertTrue(archive.read(oe.MEMBER) == image)
+
+        with zipfile.ZipFile(base.DIST / f"{manta.NAME}-{manta.BIN_SHA[:12]}.zip") as z:
+            prior = z.read(oe.MEMBER)
+        self.assertEqual(oe.sha(prior), manta.BIN_SHA)
+        with zipfile.ZipFile(oe.ZIP) as z:
+            stock = z.read(oe.MEMBER)
+        self.assertEqual(oe.sha(stock), oe.BIN_SHA)
+        (_, orig), = oe.components(stock[0x5760000:])
+        (_, raw), = oe.components(image[0x5760000:])
+        self.assertTrue(raw[:0x2fe0] == orig[:0x2fe0])
+        # Restoring the eight candidate slots and the checksum must recover
+        # the exact tested Manta build, including its working shutdown artwork.
+        for idx in (20, 21, 666, 667, 668, 686, 687, 688):
+            addr, size = struct.unpack_from("<II", orig, idx * 16)
+            pos = addr - 0x467a0020
+            old = orig[pos:pos+size]
+            new = raw[pos:pos+size]
+            eoi = old.index(b"\xff\xd9", 589)
+            self.assertEqual(old[:589], new[:589])
+            self.assertEqual(new.index(b"\xff\xd9", 589), eoi)
+            self.assertEqual(old[eoi:], new[eoi:])
+            self.assertNotEqual(old[589:eoi], new[589:eoi])
+            start = 0x5760020 + pos
+            slot = slice(start, start + size)
+            self.assertNotEqual(image[slot], prior[slot])
+            image[slot] = prior[slot]
+        image[-4:] = prior[-4:]
+        self.assertTrue(image == prior)
+
     def test_release(self):
         image = manta.build()
         with tempfile.TemporaryDirectory() as temp:
