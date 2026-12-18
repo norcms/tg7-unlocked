@@ -1,0 +1,565 @@
+{
+  "scope": "Selected E145 1103 MN10300 code paths with synthetic inputs. No camera or complete boot.",
+  "units": "APEX x 256. Sv=0 requests Auto ISO. timeValue matches microseconds. No EXIF measured.",
+  "fixedTrials": 81,
+  "brightness": [
+    768,
+    1280,
+    1792
+  ],
+  "grid": [
+    {
+      "tv": 1792,
+      "sv": 1280,
+      "av": 512,
+      "readyTvSvAv": [
+        1792,
+        1280,
+        530
+      ],
+      "timeValue": 7812,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -274,
+        238,
+        512
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1280,
+      "av": 768,
+      "readyTvSvAv": [
+        1792,
+        1280,
+        750
+      ],
+      "timeValue": 7812,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -494,
+        18,
+        512
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1280,
+      "av": 1536,
+      "readyTvSvAv": [
+        1792,
+        1280,
+        1518
+      ],
+      "timeValue": 7812,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -512,
+        -238
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1536,
+      "av": 512,
+      "readyTvSvAv": [
+        1792,
+        1536,
+        530
+      ],
+      "timeValue": 7812,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -18,
+        494,
+        512
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1536,
+      "av": 768,
+      "readyTvSvAv": [
+        1792,
+        1536,
+        750
+      ],
+      "timeValue": 7812,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -238,
+        274,
+        512
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1536,
+      "av": 1536,
+      "readyTvSvAv": [
+        1792,
+        1536,
+        1518
+      ],
+      "timeValue": 7812,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -494,
+        18
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1792,
+      "av": 512,
+      "readyTvSvAv": [
+        1792,
+        1792,
+        530
+      ],
+      "timeValue": 7812,
+      "lensFlag": 0,
+      "deltaByBv": [
+        238,
+        512,
+        512
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1792,
+      "av": 768,
+      "readyTvSvAv": [
+        1792,
+        1792,
+        750
+      ],
+      "timeValue": 7812,
+      "lensFlag": 0,
+      "deltaByBv": [
+        18,
+        512,
+        512
+      ]
+    },
+    {
+      "tv": 1792,
+      "sv": 1792,
+      "av": 1536,
+      "readyTvSvAv": [
+        1792,
+        1792,
+        1518
+      ],
+      "timeValue": 7812,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -238,
+        274
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1280,
+      "av": 512,
+      "readyTvSvAv": [
+        2048,
+        1280,
+        530
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -512,
+        -18,
+        494
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1280,
+      "av": 768,
+      "readyTvSvAv": [
+        2048,
+        1280,
+        750
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -512,
+        -238,
+        274
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1280,
+      "av": 1536,
+      "readyTvSvAv": [
+        2048,
+        1280,
+        1518
+      ],
+      "timeValue": 3906,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -512,
+        -494
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1536,
+      "av": 512,
+      "readyTvSvAv": [
+        2048,
+        1536,
+        530
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -274,
+        238,
+        512
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1536,
+      "av": 768,
+      "readyTvSvAv": [
+        2048,
+        1536,
+        750
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -494,
+        18,
+        512
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1536,
+      "av": 1536,
+      "readyTvSvAv": [
+        2048,
+        1536,
+        1518
+      ],
+      "timeValue": 3906,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -512,
+        -238
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1792,
+      "av": 512,
+      "readyTvSvAv": [
+        2048,
+        1792,
+        530
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -18,
+        494,
+        512
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1792,
+      "av": 768,
+      "readyTvSvAv": [
+        2048,
+        1792,
+        750
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -238,
+        274,
+        512
+      ]
+    },
+    {
+      "tv": 2048,
+      "sv": 1792,
+      "av": 1536,
+      "readyTvSvAv": [
+        2048,
+        1792,
+        1518
+      ],
+      "timeValue": 3906,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -494,
+        18
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1280,
+      "av": 512,
+      "readyTvSvAv": [
+        2304,
+        1280,
+        530
+      ],
+      "timeValue": 1953,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -512,
+        -274,
+        238
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1280,
+      "av": 768,
+      "readyTvSvAv": [
+        2304,
+        1280,
+        750
+      ],
+      "timeValue": 1953,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -512,
+        -494,
+        18
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1280,
+      "av": 1536,
+      "readyTvSvAv": [
+        2304,
+        1280,
+        1518
+      ],
+      "timeValue": 1953,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -512,
+        -512
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1536,
+      "av": 512,
+      "readyTvSvAv": [
+        2304,
+        1536,
+        530
+      ],
+      "timeValue": 1953,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -512,
+        -18,
+        494
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1536,
+      "av": 768,
+      "readyTvSvAv": [
+        2304,
+        1536,
+        750
+      ],
+      "timeValue": 1953,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -512,
+        -238,
+        274
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1536,
+      "av": 1536,
+      "readyTvSvAv": [
+        2304,
+        1536,
+        1518
+      ],
+      "timeValue": 1953,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -512,
+        -494
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1792,
+      "av": 512,
+      "readyTvSvAv": [
+        2304,
+        1792,
+        530
+      ],
+      "timeValue": 1953,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -274,
+        238,
+        512
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1792,
+      "av": 768,
+      "readyTvSvAv": [
+        2304,
+        1792,
+        750
+      ],
+      "timeValue": 1953,
+      "lensFlag": 0,
+      "deltaByBv": [
+        -494,
+        18,
+        512
+      ]
+    },
+    {
+      "tv": 2304,
+      "sv": 1792,
+      "av": 1536,
+      "readyTvSvAv": [
+        2304,
+        1792,
+        1518
+      ],
+      "timeValue": 1953,
+      "lensFlag": 1,
+      "deltaByBv": [
+        -512,
+        -512,
+        -238
+      ]
+    }
+  ],
+  "autoISO": [
+    {
+      "mode": 6,
+      "manual": true,
+      "input": {
+        "tv": 2048,
+        "sv": 0,
+        "av": 768,
+        "bv": 768
+      },
+      "calibratedAv": 750,
+      "output": {
+        "tv": 2048,
+        "sv": 2030,
+        "av": 750
+      },
+      "ready": [
+        2048,
+        2030,
+        750
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "delta": 0,
+      "unclippedDelta": 0
+    },
+    {
+      "mode": 6,
+      "manual": true,
+      "input": {
+        "tv": 2048,
+        "sv": 0,
+        "av": 768,
+        "bv": 1280
+      },
+      "calibratedAv": 750,
+      "output": {
+        "tv": 2048,
+        "sv": 1518,
+        "av": 750
+      },
+      "ready": [
+        2048,
+        1518,
+        750
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "delta": 0,
+      "unclippedDelta": 0
+    },
+    {
+      "mode": 6,
+      "manual": true,
+      "input": {
+        "tv": 2048,
+        "sv": 0,
+        "av": 768,
+        "bv": 1792
+      },
+      "calibratedAv": 750,
+      "output": {
+        "tv": 2048,
+        "sv": 1280,
+        "av": 750
+      },
+      "ready": [
+        2048,
+        1280,
+        750
+      ],
+      "timeValue": 3906,
+      "lensFlag": 0,
+      "delta": 274,
+      "unclippedDelta": 274
+    }
+  ],
+  "controls": [
+    {
+      "mode": 3,
+      "manual": false,
+      "stop": "0x3e53cf"
+    },
+    {
+      "mode": 4,
+      "manual": false,
+      "stop": "0x3e53cf"
+    },
+    {
+      "mode": 5,
+      "manual": false,
+      "stop": "0x3e53cf"
+    }
+  ]
+}

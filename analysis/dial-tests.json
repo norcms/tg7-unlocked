@@ -1,0 +1,164 @@
+{
+  "scope": "Emulator-only A to M remap. Separate input, API, settings staging and AE tests. No GUI or hardware.",
+  "positions": [
+    "Movie",
+    "C2",
+    "C1",
+    "A",
+    "P",
+    "Auto",
+    "Scene",
+    "Microscope",
+    "Underwater"
+  ],
+  "stock": {
+    "codes": [
+      10,
+      54,
+      53,
+      2,
+      1,
+      49,
+      42,
+      29,
+      60
+    ],
+    "physical": 2,
+    "api": 10,
+    "logical": 2,
+    "mode": 4,
+    "reverse": 2,
+    "avSlot": 1,
+    "tvSlot": 0,
+    "settings": {
+      "3": 768,
+      "4": 2048,
+      "6": 1536,
+      "24": 4,
+      "26": 4,
+      "43": 4
+    },
+    "exposure": [
+      {
+        "mode": 4,
+        "manual": false,
+        "stop": "0x3e53cf"
+      },
+      {
+        "mode": 4,
+        "manual": false,
+        "stop": "0x3e53cf"
+      },
+      {
+        "mode": 4,
+        "manual": false,
+        "stop": "0x3e53cf"
+      }
+    ]
+  },
+  "virtual": {
+    "codes": [
+      10,
+      54,
+      53,
+      4,
+      1,
+      49,
+      42,
+      29,
+      60
+    ],
+    "physical": 4,
+    "api": 12,
+    "logical": 4,
+    "mode": 6,
+    "reverse": 4,
+    "avSlot": 1,
+    "tvSlot": 1,
+    "settings": {
+      "3": 768,
+      "4": 2048,
+      "6": 1536,
+      "24": 6,
+      "26": 6,
+      "43": 6
+    },
+    "exposure": [
+      {
+        "mode": 6,
+        "manual": true,
+        "input": {
+          "tv": 2048,
+          "sv": 1536,
+          "av": 768,
+          "bv": 768
+        },
+        "calibratedAv": 750,
+        "output": {
+          "tv": 2048,
+          "sv": 1536,
+          "av": 750
+        },
+        "ready": [
+          2048,
+          1536,
+          750
+        ],
+        "timeValue": 3906,
+        "lensFlag": 0,
+        "delta": -494,
+        "unclippedDelta": -494
+      },
+      {
+        "mode": 6,
+        "manual": true,
+        "input": {
+          "tv": 2048,
+          "sv": 1536,
+          "av": 768,
+          "bv": 1280
+        },
+        "calibratedAv": 750,
+        "output": {
+          "tv": 2048,
+          "sv": 1536,
+          "av": 750
+        },
+        "ready": [
+          2048,
+          1536,
+          750
+        ],
+        "timeValue": 3906,
+        "lensFlag": 0,
+        "delta": 18,
+        "unclippedDelta": 18
+      },
+      {
+        "mode": 6,
+        "manual": true,
+        "input": {
+          "tv": 2048,
+          "sv": 1536,
+          "av": 768,
+          "bv": 1792
+        },
+        "calibratedAv": 750,
+        "output": {
+          "tv": 2048,
+          "sv": 1536,
+          "av": 750
+        },
+        "ready": [
+          2048,
+          1536,
+          750
+        ],
+        "timeValue": 3906,
+        "lensFlag": 0,
+        "delta": 512,
+        "unclippedDelta": 530
+      }
+    ]
+  }
+}

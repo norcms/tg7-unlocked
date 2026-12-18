@@ -1,0 +1,50 @@
+{
+  "scope": "Simulated TG-7 exposure calculations and still-ready packet. No sensor timing measured.",
+  "rows": [
+    {
+      "tv": 170,
+      "trials": 27,
+      "computedMicroseconds": 631124
+    },
+    {
+      "tv": 85,
+      "trials": 27,
+      "computedMicroseconds": 794568
+    },
+    {
+      "tv": 0,
+      "trials": 27,
+      "computedMicroseconds": 1000000
+    },
+    {
+      "tv": -85,
+      "trials": 27,
+      "computedMicroseconds": 1258784
+    },
+    {
+      "tv": -170,
+      "trials": 27,
+      "computedMicroseconds": 1584544
+    },
+    {
+      "tv": -256,
+      "trials": 27,
+      "computedMicroseconds": 2000000
+    },
+    {
+      "tv": -341,
+      "trials": 27,
+      "computedMicroseconds": 2517568
+    },
+    {
+      "tv": -426,
+      "trials": 27,
+      "computedMicroseconds": 3169088
+    },
+    {
+      "tv": -512,
+      "trials": 27,
+      "computedMicroseconds": 4000000
+    }
+  ]
+}

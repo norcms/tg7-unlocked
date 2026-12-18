@@ -1,0 +1,248 @@
+{
+  "test": "E145 C2/C1/iAUTO comparison",
+  "known_limitation": "On both images the lab reports mode 7 after iAUTO, even after switching back to P and the A position. No conclusion for physical hardware.",
+  "stock": [
+    {
+      "token": "switch:mode_dial=3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "f80352c6baee904e"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "f36e3b42b3afcb56"
+    },
+    {
+      "token": "switch:mode_dial=1",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "219b48c3a5d861f5"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0630051ecf9dae15"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 3,
+        "hex": "0x00000003"
+      },
+      "frame": "0630051ecf9dae15"
+    },
+    {
+      "token": "switch:mode_dial=2",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "a7cdf1ace4766ec6"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 3,
+        "hex": "0x00000003"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "switch:mode_dial=5",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 7,
+        "hex": "0x00000007"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "switch:mode_dial=4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 7,
+        "hex": "0x00000007"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "switch:mode_dial=3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 7,
+        "hex": "0x00000007"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "shot:last.png",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    }
+  ],
+  "modified": [
+    {
+      "token": "switch:mode_dial=3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "a4c1d50a056566fd"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "fa367367721162d3"
+    },
+    {
+      "token": "switch:mode_dial=1",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "219b48c3a5d861f5"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0630051ecf9dae15"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 3,
+        "hex": "0x00000003"
+      },
+      "frame": "0630051ecf9dae15"
+    },
+    {
+      "token": "switch:mode_dial=2",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "a7cdf1ace4766ec6"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 3,
+        "hex": "0x00000003"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "switch:mode_dial=5",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 7,
+        "hex": "0x00000007"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "switch:mode_dial=4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 7,
+        "hex": "0x00000007"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "switch:mode_dial=3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "setting": {
+        "id": 24,
+        "name": null,
+        "value": 7,
+        "hex": "0x00000007"
+      },
+      "frame": "0dc06c8eac51bd17"
+    },
+    {
+      "token": "shot:last.png",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "0dc06c8eac51bd17"
+    }
+  ]
+}

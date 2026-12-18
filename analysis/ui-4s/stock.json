@@ -1,0 +1,185 @@
+{
+  "test": "stock",
+  "binSha256": "61cb79cd7f5106484a5eee41c36fb6934ebfe2f3a25d3400aa5e7f37ea212994",
+  "lab": "OM-Emu 8783d53 / TG-7 E145",
+  "language": "zh-TW",
+  "physicalCamera": false,
+  "displayCompletion": null,
+  "ok": true,
+  "standIns": [
+    "H-UIINRING",
+    "H-UIIN",
+    "S-KEYBITS",
+    "H-G4SET",
+    "H-DIALSTEP",
+    "SWITCH",
+    "H-POWER",
+    "S-HEAP",
+    "S-TAKEOVER",
+    "H-CONNECT",
+    "H-EYESTATE",
+    "H-IPIINIT",
+    "A-IPI",
+    "S-CPU2",
+    "H-AEINIT",
+    "A15",
+    "H-IRQSTUB",
+    "H-TASKPSW",
+    "S-DISPQ",
+    "H-GUIBYAPP",
+    "S-CAMAPP",
+    "S-MODACK",
+    "S-RVSTANDBY",
+    "S-TRAACK",
+    "S-RELSEQ",
+    "S-CARD",
+    "S-LENS",
+    "S-EXPOSE",
+    "S-LONGTIMER",
+    "S-DISPFRAME",
+    "S-TAKEFRAME",
+    "S-AFOSD",
+    "S-CPU3",
+    "S-RECVIEW",
+    "S-SETSAVE",
+    "H-STOREINIT",
+    "S-OUTDISP",
+    "S-THROUGH",
+    "S-PLAYSEQ",
+    "S-PLAYCOMP",
+    "S-PLAYVIEW",
+    "S-BGDRAW",
+    "H-TPINIT",
+    "H-TPSTART",
+    "S-TPREG",
+    "S-TPINT",
+    "S-GPIO-TP",
+    "H-TOUCHGAP",
+    "S-CAFWD",
+    "S-TOUCHMAP",
+    "A-USLAB",
+    "A-INSNTIME",
+    "A-TIMESLICE",
+    "H-RUNTOPAST",
+    "H-LABWAIT",
+    "H-DPCINIT",
+    "A-DPC-1",
+    "H-QUEUEBIND",
+    "H-PWRTASK",
+    "H-SIOMAP",
+    "H-STARTKEY",
+    "S-BOOTKEY",
+    "S-BOOTSTAGE",
+    "S-IICWAIT",
+    "S-DISPSYNC",
+    "H-FILEINIT",
+    "H-FILECLBK",
+    "S-SDHOST",
+    "S-SDCARD",
+    "S-FSNAND",
+    "H-EXIFINIT",
+    "H-RECINIT",
+    "H-RECFILE",
+    "S-EXIFPRM",
+    "S-RECIMAGE",
+    "S-JPEGENC"
+  ],
+  "shots": {
+    "original-A.png": "4f115c18d859412a40d17b0efbfd24135cbd0816e879f95069e70e290b54c80a",
+    "original-P.png": "d1d7284f535b88e5ff9b3d64dc6fde5fed64a9def692e01d0054d365f8d060bd"
+  },
+  "steps": 17,
+  "events": [
+    {
+      "token": "wait:1500",
+      "gui": "?",
+      "frame": "618fc6b12d07f530"
+    },
+    {
+      "token": "menu",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "f599c3fb3fd9a3ff"
+    },
+    {
+      "token": "s1",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632"
+    },
+    {
+      "token": "wait:900",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632",
+      "value": 3
+    },
+    {
+      "token": "switch:mode_dial=3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "a472039f32a347cb"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "f36e3b42b3afcb56"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "f36e3b42b3afcb56",
+      "value": 4
+    },
+    {
+      "token": "setting:3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "f36e3b42b3afcb56",
+      "value": 512
+    },
+    {
+      "token": "shot:original-A.png",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "f36e3b42b3afcb56"
+    },
+    {
+      "token": "main_dial:+1",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "b0a13093e44d247a"
+    },
+    {
+      "token": "setting:3",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "b0a13093e44d247a",
+      "value": 768
+    },
+    {
+      "token": "setting:4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "b0a13093e44d247a",
+      "value": 2048
+    },
+    {
+      "token": "switch:mode_dial=4",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP_RES",
+      "frame": "b8487e8cb4bceec8"
+    },
+    {
+      "token": "wait:3400",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632"
+    },
+    {
+      "token": "setting:24",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632",
+      "value": 3
+    },
+    {
+      "token": "shot:original-P.png",
+      "gui": "SS_COMMON/ID_ST_CA_REQ_DISP",
+      "frame": "effebbf81f397632"
+    }
+  ]
+}
