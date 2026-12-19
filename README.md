@@ -7,7 +7,7 @@
 專為 **OM SYSTEM Tough TG‑7** 而設的非官方韌體。轉盤上的 **A 檔改為 M 模式**，可手動設定光圈、快門（4 秒至 1/2000 秒）及 ISO。
 
 > [!WARNING]
-> 本版只經模擬測試，尚未在真機驗證。更新中斷可能令相機無法開機，請先充滿電池並備份相片及重要設定。
+> 刷入非官方韌體有風險。若更新失敗，相機可能無法開機（變磚），需要送修。
 
 ## SD 卡安裝教學
 
@@ -46,5 +46,3 @@
 ![M 模式模擬畫面，快門和光圈上方顯示黃色方向箭嘴](analysis/ui-arrows/candidate-f2-8.png)
 
 關機時可查看 Norris 版號，機內選單仍顯示原廠 `1.1`。關機後請刪除卡上的 `DCOLYMP/E1459999.BIN`，避免再次觸發更新。
-
-*相機示意圖由 AI 參考 [OM SYSTEM 官方實機相](https://jp.omsystem.com/product/compact/tg7/design.html)製作。拍攝畫面取自 OM‑Emu。*
