@@ -2,9 +2,9 @@
   <img src="artwork/tg7-norris/norris-ver-manta.png" width="540" alt="Norris Ver.｜貓和四隻海蛞蝓坐在紫藍色 Manta 上">
 </p>
 
-# TG‑7 Norris Ver.
+# TG-7 Unlocked
 
-專為 **OM SYSTEM Tough TG‑7** 而設的非官方韌體。轉盤上的 **A 檔改為 M 模式**，可手動設定光圈、快門（4 秒至 1/2000 秒）及 ISO。
+**Norris Ver.** 是專為 OM SYSTEM Tough TG‑7 而設的非官方韌體。轉盤上的 **A 檔改為 M 模式**，可手動設定光圈、快門（4 秒至 1/2000 秒）及 ISO。
 
 > [!WARNING]
 > 刷入非官方韌體有風險。若更新失敗，相機可能無法開機（變磚），需要送修。
