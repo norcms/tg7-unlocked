@@ -12,6 +12,7 @@ const [repo, binary, output, variant = 'candidate'] = process.argv.slice(2);
 assert(repo && binary && output && ['candidate', 'stock', 'baseline'].includes(variant));
 const binSha256 = createHash('sha256').update(readFileSync(binary)).digest('hex');
 const stock = variant === 'stock';
+const releases = JSON.parse(readFileSync(new URL('../norris.json', import.meta.url))).bin_sha256;
 const builds = {
   stock: ['61cb79cd7f5106484a5eee41c36fb6934ebfe2f3a25d3400aa5e7f37ea212994'],
   baseline: [
@@ -19,6 +20,7 @@ const builds = {
     '7080aa5b4a621131b8e9debbabca2b8565261097e3f0a1df8cb542c07f736ad7',
   ],
   candidate: [
+    releases.om, releases.manta,
     '0683d2cccea3d6587aa513537fc5fe316333e7b01f3c48364290b5ca18514597',
     '67222f9f8635ecd1663e91425eeda82db5cb8b01e565c163ede92915c6f2b1a8',
   ],

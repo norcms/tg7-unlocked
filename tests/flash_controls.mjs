@@ -12,7 +12,9 @@ const [repo, binary, mode, start] = process.argv.slice(2);
 assert(repo && binary && ['M', 'P'].includes(mode) && ['auto', 'fill'].includes(start));
 const sha = () => createHash('sha256').update(readFileSync(binary)).digest('hex');
 const binSha256 = sha();
+const releases = JSON.parse(readFileSync(new URL('../norris.json', import.meta.url))).bin_sha256;
 assert([
+  releases.om, releases.manta,
   '17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06',
   '0683d2cccea3d6587aa513537fc5fe316333e7b01f3c48364290b5ca18514597',
   '67222f9f8635ecd1663e91425eeda82db5cb8b01e565c163ede92915c6f2b1a8',

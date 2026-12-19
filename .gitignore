@@ -12,3 +12,4 @@ __pycache__/
 # Track only the current experimental archive in dist.
 /dist/*
 !/dist/TG7-E145-1.1-A-to-M-4s-experimental-*.zip
+!/dist/TG7-E145-Norris-*-experimental-*.zip
