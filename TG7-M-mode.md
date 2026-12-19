@@ -4,6 +4,42 @@
 
 [4 秒版閃燈選單修正 ZIP](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip) 內含 `DCOLYMP/E1459999.BIN`。**P 和 M 共用閃燈模式和手動功率，首次使用及切換模式後必須重新確認。** 相機可能拒絕同版本更新。實際放電、曝光時間及更新失敗後能否復原均未確認。
 
+## 方向箭嘴測試版
+
+選用 [Manta V1 箭嘴版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-v1-arrows-67222f9f8635.zip)（`67222f9f8635`）或[原廠圖片箭嘴版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-arrows-0683d2cccea3.zip)（`0683d2cccea3`）。兩者的 M 模式操作相同。按 ↑ 進入調整後，快門與光圈數字變黃，箭嘴會提示可調整的方向。按 OK 或半按快門返回取景，箭嘴隨即隱藏。
+
+![模擬畫面，快門 1/250 秒及光圈 F2.8 均可雙向調整](analysis/ui-arrows/candidate-f2-8.png)
+
+| 調整項目 | 按鍵 | 到達端點時 |
+|---|---|---|
+| 快門 | ↑ 加快，↓ 減慢 | [4 秒](analysis/ui-arrows/candidate-4s.png)只顯示 ▲，[1/2000 秒](analysis/ui-arrows/candidate-1-2000.png)只顯示 ▼ |
+| 光圈（廣角端） | ← 降低 F 值，→ 提高 F 值 | F2.0 只顯示 ▶，[F8.0](analysis/ui-arrows/candidate-f8.png)只顯示 ◀ |
+
+### 改動及限制
+
+Manta 箭嘴版與 [V1 原版](artwork/tg7-norris/boot/README.md)（`7080aa5b4a62`）相比，原廠圖片箭嘴版與 `17b695d542db` 相比，都只有 `0100` 的繪圖程式中 43 個位元組及該區段校驗值不同。各自的圖像資源及拍攝設定邏輯保持不變。程式沿用相機介面第 39 號資料中的方向旗標，顯示原有的快門元件 79／80 和光圈元件 83／84。快門繪圖段 `0xce108c–0xce10b3` 會同時判斷數值和時間單位，避免把 [1/4 秒](analysis/ui-arrows/candidate-1-4.png)當成 4 秒。光圈繪圖段在 `0xce146c` 和 `0xce147b` 取消強制隱藏。
+
+[模擬器測試](tests/arrow_controls.mjs)使用 E145、廣角端、繁中介面。[逐幀對照](analysis/ui-arrows/comparison.json)涵蓋 40 檔快門、三檔光圈、P 模式曝光補償、[按 OK 退出](analysis/ui-arrows/candidate-ok.png)及半按快門。新舊版各 63 張，54 張只在箭嘴區域有所不同，9 張完全相同。截圖以 720 × 480 顯示，測試直接讀取模擬器的 1440 × 480 輸出。未驗證實機、長焦端或其他顯示配置。
+
+Manta V1 加入箭嘴前後的 63 組畫面也逐一核對過，與上述對照記錄的畫面指紋相符。關機選圖程式在模擬器選取 V1 的第 22 號圖片，實際顯示效果仍待真機驗證。
+
+在專案根目錄執行 `python3 -B tools/build_manta.py --arrows` 可重建 Manta V1 箭嘴版。下列指令重建及測試原廠圖片箭嘴版，若要測試 Manta 版本，請改用對應的 ZIP。最後一項需另備 OM‑Emu `8783d53` 及 E145 原廠資料，`OM` 指向模擬器專案根目錄。
+
+```sh
+python3 -B tools/build_a_to_m.py --arrows
+python3 -B -m unittest discover -s tests -v
+work=$(mktemp -d)
+unzip -p dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-arrows-0683d2cccea3.zip DCOLYMP/E1459999.BIN > "$work/arrows.BIN"
+node tests/arrow_controls.mjs "$OM" "$work/arrows.BIN" "$work/frames"
+```
+
+| 檔案 | SHA‑256 |
+|---|---|
+| Manta V1 箭嘴版 BIN | `67222f9f8635ecd1663e91425eeda82db5cb8b01e565c163ede92915c6f2b1a8` |
+| Manta V1 箭嘴版 ZIP | `c91ed28784480b77d1a76b915190f18ba837379888938d633bd428e427e14805` |
+| 原廠圖片箭嘴版 BIN | `0683d2cccea3d6587aa513537fc5fe316333e7b01f3c48364290b5ca18514597` |
+| 原廠圖片箭嘴版 ZIP | `713eadc7862beb7066eb704d2435c14eea6664f4b5002015c4ccc161ba3b572b` |
+
 ## 關閉閃燈後仍有閃光
 
 先前的 4 秒版（BIN 指紋 `f2517bc12afc`）有實機回報，全按時有明顯白光，重新開啟選單仍顯示「關閉閃燈」。其 M 選單讀寫設定 1458，拍攝邏輯卻依設定 1457 更新有效閃燈模式 16。同樣地，手動閃光功率選單讀寫 1466，拍攝程式用 1465 更新有效功率 104。

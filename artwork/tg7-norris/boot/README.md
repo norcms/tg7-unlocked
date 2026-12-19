@@ -1,6 +1,6 @@
 # TG‑7 Norris Ver. Manta 實驗記錄
 
-> **已停用自訂開關機畫面。** 要恢復原廠 OM SYSTEM 標誌並保留 M 模式、4 秒快門及閃燈選單修正，請選用 [`17b695d542db` 版](../../../dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip)。以下 Manta 版本僅供查閱實驗記錄。
+**[Manta V1 方向箭嘴測試版](../../../dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-v1-arrows-67222f9f8635.zip)** 在 V1 上加入[快門及光圈方向提示](../../../TG7-M-mode.md#方向箭嘴測試版)。整個 `0102` 圖片區段與 V1 逐位元組相同，沒有套用 V2 或第 22 號圖對照版的黑邊圖片。未改動開關機流程，仍待實機驗證。
 
 [實驗版 ZIP](../../../dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-7080aa5b4a62.zip) 使用[第一張紫藍色 Manta 原圖](../norris-ver-manta.png)。下圖是從成品 BIN 核對過的 640 × 480 JPEG。上下留邊以保留原圖比例和兩邊翼尖。另有 [720 × 480 JPEG](manta-720x480.jpg)。
 
@@ -12,7 +12,7 @@
 
 | 版本 | 開機 | 關機 |
 |---|---|---|
-| 閃燈選單修正版 `17b695d542db` | 白色 OM SYSTEM 標誌 | 原廠標誌 |
+| 閃燈選單修正版 `17b695d542db` | 早期回報曾見白字，還原後未見標誌 | 原廠標誌 |
 | Manta 首版 `7080aa5b4a62` | 短暫黑屏後進入拍攝畫面 | Manta |
 | Manta V2 `df1b3ce75b58` | 同首版 | 同首版 |
 
@@ -67,6 +67,7 @@ JPEG 沿用原廠 8-bit baseline、4:2:2 取樣及 Huffman 表，結尾以零填
 
 ```sh
 python3 -B tools/build_manta.py
+python3 -B tools/build_manta.py --arrows
 python3 -B tools/build_manta.py --boot-test
 python3 -B tools/build_manta.py --slot22-only
 python3 -B -m unittest discover -s tests -v
@@ -80,6 +81,8 @@ node tests/logo_path.mjs "$OM" "$BIN"
 
 | 檔案 | SHA‑256 |
 |---|---|
+| V1 箭嘴版 BIN | `67222f9f8635ecd1663e91425eeda82db5cb8b01e565c163ede92915c6f2b1a8` |
+| V1 箭嘴版 ZIP | `c91ed28784480b77d1a76b915190f18ba837379888938d633bd428e427e14805` |
 | 首版 BIN | `7080aa5b4a621131b8e9debbabca2b8565261097e3f0a1df8cb542c07f736ad7` |
 | 首版 ZIP | `9d44376361631b25fa30f35ecf9fd8249437dd463096da81bd491817f61d8c7c` |
 | 相容性測試版 BIN | `df1b3ce75b5856208799ef34c32f1a8e14cc25099bd78320c7409009cbe87f87` |

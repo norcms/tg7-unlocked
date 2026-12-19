@@ -16,6 +16,7 @@ else:
 ART = oe.ROOT / "artwork" / "tg7-norris" / "boot"
 NAME = base.NAME + "-manta"
 BIN_SHA = "7080aa5b4a621131b8e9debbabca2b8565261097e3f0a1df8cb542c07f736ad7"
+V1_ARROWS_SHA = "67222f9f8635ecd1663e91425eeda82db5cb8b01e565c163ede92915c6f2b1a8"
 BOOT_TEST_SHA = "df1b3ce75b5856208799ef34c32f1a8e14cc25099bd78320c7409009cbe87f87"
 SLOT22_SHA = "0933954edc97713caf790589f232e9e1fbe7d28a53943dde547dc8cbe6b8b70c"
 START = 0x5760000
@@ -43,8 +44,10 @@ LOGOS = (
 )
 
 
-def variant(boot_test, slot22_only):
-    oe.require(not (boot_test and slot22_only), "Choose only one diagnostic")
+def variant(boot_test, slot22_only, arrows=False):
+    oe.require(sum((boot_test, slot22_only, arrows)) <= 1, "Choose only one diagnostic or V1 arrows")
+    if arrows:
+        return NAME + "-v1-arrows", V1_ARROWS_SHA
     if slot22_only:
         return NAME + "-slot22-only", SLOT22_SHA
     if boot_test:
@@ -90,10 +93,12 @@ def changes(raw, directory=ART, *, boot_test=False, slot22_only=False):
     return edits
 
 
-def build(*, boot_test=False, slot22_only=False):
-    _, digest = variant(boot_test, slot22_only)
-    image = base.build()
-    oe.require(oe.sha(image) == base.TESTED_BIN_SHA, "Unexpected M mode base")
+def build(*, boot_test=False, slot22_only=False, arrows=False):
+    _, digest = variant(boot_test, slot22_only, arrows)
+    # Arrows affect only 0100. Keep the original V1 artwork path for all 11 slots.
+    image = base.build(arrows=arrows)
+    expected = base.ARROWS_BIN_SHA if arrows else base.TESTED_BIN_SHA
+    oe.require(oe.sha(image) == expected, "Unexpected M mode base")
     (meta, raw), = oe.components(image[START:])
     oe.require(meta["kind"] == "0102" and meta["sha256"] == PAYLOAD_SHA
                and int(meta["header_address"], 16) + 32 == PAYLOAD_ADDRESS,
@@ -111,8 +116,8 @@ def build(*, boot_test=False, slot22_only=False):
     return image
 
 
-def package(image, directory=base.DIST, *, boot_test=False, slot22_only=False):
-    name, digest = variant(boot_test, slot22_only)
+def package(image, directory=base.DIST, *, boot_test=False, slot22_only=False, arrows=False):
+    name, digest = variant(boot_test, slot22_only, arrows)
     oe.require(oe.sha(image) == digest, "Not the verified Manta BIN")
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as archive:
@@ -128,6 +133,8 @@ def package(image, directory=base.DIST, *, boot_test=False, slot22_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--arrows", action="store_true",
+                       help="Keep Manta V1 artwork and add M-mode adjustment arrows")
     group.add_argument("--boot-test", action="store_true",
                        help="Reproduce V2, which did not restore the power-on logo")
     group.add_argument("--slot22-only", action="store_true",

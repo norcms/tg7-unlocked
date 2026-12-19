@@ -88,6 +88,40 @@ class TestBuilder(unittest.TestCase):
                     builder.flash_selectors(main)
                 main[pos+field] ^= 1
 
+    def test_adjustment_arrows(self):
+        image = builder.build(arrows=True)
+        self.assertEqual(oe.sha(image), builder.ARROWS_BIN_SHA)
+        end = builder.MAIN_END
+        self.assertTrue(image[:32] == self.image[:32])
+        self.assertTrue(image[end-32:end-4] == self.image[end-32:end-4])
+        self.assertTrue(image[end:] == self.image[end:])  # all resources, including both logos
+        orig = decode(self.image[32:end-32])
+        raw = decode(image[32:end-32])
+        self.assertEqual(oe.sha(raw), "8be6a5327890264cbdbf00d1e33022204b940527842883770d5bf2e052770a0e")
+        # The Tv code is shorter than the original, leaving room to check
+        # the seconds unit in place. Its relocated call must still reach
+        # the same native visibility setter with the same register mask.
+        self.assertEqual(raw[0xce1095], 0xdd)
+        self.assertEqual(0xce1095 + struct.unpack_from("<i", raw, 0xce1096)[0], 0xdcb7c8)
+        self.assertEqual(raw[0xce109a:0xce109c], orig[0xce10a6:0xce10a8])
+        for pos, length in ((0xce108c, 40), (0xce146c, 1), (0xce147b, 4)):
+            region = slice(pos, pos + length)
+            self.assertNotEqual(raw[region], orig[region])
+            raw[region] = orig[region]
+        self.assertTrue(raw == orig)
+        orig[0xce10f5] ^= 1  # reject a changed hide path outside the edits
+        with self.assertRaisesRegex(ValueError, "display code"):
+            builder.exposure_arrows(orig)
+        with tempfile.TemporaryDirectory() as directory:
+            for other, arrows in ((self.image, True), (image, False)):
+                with self.assertRaisesRegex(ValueError, "tested"):
+                    builder.package(other, directory, arrows=arrows)
+            path = builder.package(image, directory, arrows=True)
+            self.assertTrue(path.name.endswith("-arrows-0683d2cccea3.zip"))
+            with zipfile.ZipFile(path) as z:
+                self.assertEqual(z.namelist(), ["DCOLYMP/", oe.MEMBER])
+                self.assertTrue(z.read(oe.MEMBER) == image)
+
     def test_release(self):
         with tempfile.TemporaryDirectory() as directory:
             path = builder.package(self.image, directory)

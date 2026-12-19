@@ -12,9 +12,11 @@ const [repo, binary] = process.argv.slice(2);
 assert(repo && binary, 'node tests/logo_path.mjs OM_EMU_DIR EXTRACTED_BIN');
 const bytes = readFileSync(binary);
 const sha = b => createHash('sha256').update(b).digest('hex');
-// All four M-mode builds have the same code and GUI resource components.
-assert.equal(sha(bytes.subarray(0, 0x5760020)),
-  'c9520f26aa8bfebf621aed58241a8551bea6697fddfaf179a34490fc396817c4');
+// Both verified code variants have the same shutdown selector.
+assert([
+  'c9520f26aa8bfebf621aed58241a8551bea6697fddfaf179a34490fc396817c4',
+  '86fe356597d8cf937467342eeca234294f0e59194de81132909871d07b9a8d3d',
+].includes(sha(bytes.subarray(0, 0x5760020))), 'Unexpected E145 code or GUI resources');
 process.env.OM_EMU_MODEL = 'E145';
 const load = p => import(pathToFileURL(resolve(repo, 'emu', p)).href);
 const { openSession } = await load('host/session.mjs');

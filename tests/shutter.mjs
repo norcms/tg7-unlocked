@@ -7,8 +7,10 @@ import { R, PC, SP, D0, A0, resetCpu, step } from '../tools/vendor/om-emu/src/co
 import * as mem from '../tools/vendor/om-emu/src/core/mem.mjs';
 
 const main = readFileSync(0);
-assert.equal(createHash('sha256').update(main).digest('hex'),
-  '3906b609f17fc20a088517e587f64d3543a9a2169b2c1be7749df95d79588904');
+assert([
+  '3906b609f17fc20a088517e587f64d3543a9a2169b2c1be7749df95d79588904', // flash menu
+  '8be6a5327890264cbdbf00d1e33022204b940527842883770d5bf2e052770a0e', // arrows
+].includes(createHash('sha256').update(main).digest('hex')), 'Unexpected 0100 block');
 const base = 0x60021020;
 const stack = 0x60018000;
 mem.initMemory(0x2000000);

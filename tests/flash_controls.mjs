@@ -12,7 +12,11 @@ const [repo, binary, mode, start] = process.argv.slice(2);
 assert(repo && binary && ['M', 'P'].includes(mode) && ['auto', 'fill'].includes(start));
 const sha = () => createHash('sha256').update(readFileSync(binary)).digest('hex');
 const binSha256 = sha();
-assert.equal(binSha256, '17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06');
+assert([
+  '17b695d542dbebd30e989e9135815ef54f268e518533c628c078acd2dc190b06',
+  '0683d2cccea3d6587aa513537fc5fe316333e7b01f3c48364290b5ca18514597',
+  '67222f9f8635ecd1663e91425eeda82db5cb8b01e565c163ede92915c6f2b1a8',
+].includes(binSha256), 'Unexpected M-mode build');
 const load = path => import(pathToFileURL(resolve(repo, path)).href);
 const { MODELS } = await load('emu/src/fw/models.mjs');
 MODELS.E145.animation_end = 0x9ac9; // Live Control completion for ISO selection

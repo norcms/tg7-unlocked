@@ -2,6 +2,10 @@
 
 本專案以 OM SYSTEM Tough TG‑7 原廠韌體 1.1 為基礎，將轉盤上的 **A 檔改為 M 模式**。4 秒版可用主撥輪選擇 4 秒至 1/2000 秒快門，每格 1/3 EV。原本的光圈先決入口會由 M 取代。
 
+**使用 Manta V1（`7080aa5b4a62`）並希望保留全畫面關機插畫，請選 [Manta V1 方向箭嘴測試版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-v1-arrows-67222f9f8635.zip)。** 新版保留 V1 全部 11 份圖片、4 秒快門及閃燈選單修正。另有[原廠圖片箭嘴版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-arrows-0683d2cccea3.zip)。
+
+按 ↑ 進入調整後，快門上方的 ▲▼ 和光圈上方的 ◀▶ 會提示可用方向。到達極限時只顯示仍可調整的方向。按 OK 或半按快門後，箭嘴會消失。兩款箭嘴版均只經[模擬測試](TG7-M-mode.md#方向箭嘴測試版)，尚未實機驗證。
+
 > **閃燈選單修正版，僅通過離線測試。** 先前的 4 秒版（BIN 指紋 `f2517bc12afc`）有實機回報，關閉閃燈後仍會閃光。新版修正選單與拍攝程式的設定錯位，未確認實機閃燈是否完全停止放電。請勿在禁閃場合使用，亦不要遮住閃光燈。詳見[關閃測試](TG7-M-mode.md#關閉閃燈後仍有閃光)。
 >
 > **實際曝光時間仍待確認。** 先前版本的實機回報指 1/50 和 1/200 秒成相效果接近。新版未改動快門計時程式。40 個檔位已通過介面測試，尚未量度感光元件的曝光時間。詳見[快門時間調查](TG7-M-mode.md#快門時間調查)。
@@ -10,22 +14,19 @@
 
 如只想更新原廠韌體，優先使用 [TG‑7 繁中說明書第 177 頁](https://download.omsystem.com/pages/inst/tg7/manual_tg7_CHT.pdf#page=177)列明的 **OM Workspace**。另見 [原廠 1.1 更新說明](https://dl01.om-digitalsolutions.net/compact/1450/v1100/ENU/index01a.html)。
 
-## 還原原廠開關機畫面，保留 M 模式
-
-**預設使用 [M 模式 4 秒閃燈選單修正版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip)（BIN 指紋 `17b695d542db`）。** 這是加入 Manta 插畫前的版本。已核對整個 `0102` 圖片區段，包括 11 份 OM SYSTEM 標誌，與原廠 1.1 逐位元組相同。與 Manta 版相比，拍攝程式、4 秒快門及閃燈選單修正均保持不變。
-
-已安裝 Manta 的相機須成功重刷才會套用。相機是否接受同版本更新及重刷後的顯示效果仍待實機確認。自行重建請使用 `python3 -B tools/build_a_to_m.py`。
-
-### 選擇韌體版本
+## 選擇韌體版本
 
 以下 ZIP 解壓後的檔名及路徑完全相同。**請分開解壓，每次只選一個版本。** 建議在電腦保留未改動的原廠 ZIP，避免被同名檔覆蓋。
 
 | 本專案檔案 | 轉盤 A 檔 | 解壓後 BIN 的 SHA‑256 前 12 位 |
 |---|---|---|
+| [Manta V1 方向箭嘴測試版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-v1-arrows-67222f9f8635.zip) | 手動曝光，最慢 4 秒，調整時顯示箭嘴 | `67222f9f8635` |
+| [Manta V1 原版](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-7080aa5b4a62.zip) | 手動曝光，最慢 4 秒 | `7080aa5b4a62` |
+| [M 模式方向箭嘴測試版，原廠開關機畫面](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-arrows-0683d2cccea3.zip) | 手動曝光，最慢 4 秒，調整時顯示箭嘴 | `0683d2cccea3` |
 | [M 模式，原廠開關機畫面](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-17b695d542db.zip) | 手動曝光，最慢 4 秒 | `17b695d542db` |
 | [完整原廠 1.1](TG7-firmware-1.1-SD.zip) | 恢復光圈先決，移除 M 模式 | `61cb79cd7f51` |
 
-Manta 首版及 V2 都只在關機時顯示插畫，開機短暫黑屏後進入拍攝畫面。相關版本僅作[實驗記錄](artwork/tg7-norris/boot/README.md)保留。
+Manta V1 的實機回報為關機顯示插畫，開機短暫黑屏後進入拍攝畫面。箭嘴版沿用同一組圖片，沒有新增開機顯示功能。要恢復原廠圖片並保留 M 模式，可選上表使用原廠圖片的版本。詳見[Manta 版本記錄](artwork/tg7-norris/boot/README.md)。
 
 在 macOS 可於解壓後、包含 `DCOLYMP` 的目錄執行下列指令，核對輸出開頭與上表是否一致。若不符，請停止使用該檔案。
 

@@ -12,6 +12,33 @@ from tools import build_manta as manta
 
 
 class TestManta(unittest.TestCase):
+    def test_v1_arrows(self):
+        for diagnostic in ("boot_test", "slot22_only"):
+            with self.assertRaisesRegex(ValueError, "one diagnostic"):
+                manta.build(arrows=True, **{diagnostic: True})
+        image = manta.build(arrows=True)
+        self.assertEqual(oe.sha(image), manta.V1_ARROWS_SHA)
+        # The entire main component must match the tested arrow build.
+        # Everything else, including all 11 logo slots, must match archived V1.
+        with zipfile.ZipFile(base.DIST / f"{manta.NAME}-{manta.BIN_SHA[:12]}.zip") as z:
+            v1 = z.read(oe.MEMBER)
+        self.assertEqual(oe.sha(v1), manta.BIN_SHA)
+        self.assertTrue(image[base.MAIN_END:] == v1[base.MAIN_END:])
+        with zipfile.ZipFile(oe.ZIP) as z:
+            stock = z.read(oe.MEMBER)
+        self.assertEqual(oe.sha(stock), oe.BIN_SHA)
+        # Recover the non-Manta arrow build by swapping only the JPEG section.
+        self.assertEqual(oe.sha(image[:manta.START] + stock[manta.START:]), base.ARROWS_BIN_SHA)
+        with tempfile.TemporaryDirectory() as temp:
+            for other, arrows in ((v1, True), (image, False)):
+                with self.assertRaisesRegex(ValueError, "Manta BIN"):
+                    manta.package(other, temp, arrows=arrows)
+            path = manta.package(image, temp, arrows=True)
+            self.assertTrue(path.name.endswith("-manta-v1-arrows-67222f9f8635.zip"))
+            with zipfile.ZipFile(path) as z:
+                self.assertEqual(z.namelist(), ["DCOLYMP/", oe.MEMBER])
+                self.assertTrue(z.read(oe.MEMBER) == image)
+
     def test_slot22_only_against_pre_manta_build(self):
         with self.assertRaisesRegex(ValueError, "one diagnostic"):
             manta.build(boot_test=True, slot22_only=True)
