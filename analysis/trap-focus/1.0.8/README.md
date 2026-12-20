@@ -8,7 +8,7 @@ TG‑7 E145 1103 · Norris 1.0.8 · OM‑Emu 8783d53
 
 ## 怎樣試
 
-保留平常的閃燈設定。選 TF，用穩定光源照着有細字的測試卡。按[原有步驟](../../../AGENTS.md#trap-focus-合焦自動拍攝)鎖焦，放開快門看到 `AFL`，再半按並保持，暫時不要移動相機。
+保留平常的閃燈設定。選 TF，用穩定光源照着有細字的測試卡。按[原有步驟](https://github.com/norcms/tg7-unlocked/blob/0e910290189ee9f1e34ee752746d88279183a5c3/AGENTS.md#trap-focus-合焦自動拍攝)鎖焦，放開快門看到 `AFL`，再半按並保持，暫時不要移動相機。
 
 - 見到 **REF** 才前後移動，讓字先模糊再清晰。`TF+` 表示正在等候再次清晰，`TF*` 表示已嘗試送出快門請求。請用回放確認。
 - 若顯示 **E 加數字**，記下首次代碼和有沒有見過 `REF`，然後放手。無須反覆刷機。若只有手動拍攝需要，選回「單張」即可停用 TF。
@@ -41,7 +41,7 @@ TG‑7 E145 1103 · Norris 1.0.8 · OM‑Emu 8783d53
 
 ## 重現和限制
 
-[測試步驟](../../../AGENTS.md#雙版本建置與驗證)涵蓋兩款韌體、四種閃燈設定、普通及超微距 AF 和 MF。[取樣測試](../../../tests/trap_focus.mjs)驗證失敗時沒有提交自動快門事件。[鎖焦測試](../../../tests/trap_af_lock.mjs)額外檢查初段異常後恢復、改用第二或第三格、換區取消及失鎖。[顯示測試](../../../tests/trap_badges.mjs)從截圖讀取 E0 至 E9 和 REF 的字形。
+[測試步驟](https://github.com/norcms/tg7-unlocked/blob/0e910290189ee9f1e34ee752746d88279183a5c3/AGENTS.md#雙版本建置與驗證)涵蓋兩款韌體、四種閃燈設定、普通及超微距 AF 和 MF。[取樣測試](https://github.com/norcms/tg7-unlocked/blob/0e910290189ee9f1e34ee752746d88279183a5c3/tests/trap_focus.mjs)驗證失敗時沒有提交自動快門事件。[鎖焦測試](https://github.com/norcms/tg7-unlocked/blob/0e910290189ee9f1e34ee752746d88279183a5c3/tests/trap_af_lock.mjs)額外檢查初段異常後恢復、改用第二或第三格、換區取消及失鎖。[顯示測試](https://github.com/norcms/tg7-unlocked/blob/0e910290189ee9f1e34ee752746d88279183a5c3/tests/trap_badges.mjs)從截圖讀取 E0 至 E9 和 REF 的字形。
 
 | 版本 | 手動閃燈及 AF 鎖焦 | MF 及診斷代碼 |
 |---|---|---|

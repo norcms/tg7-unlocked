@@ -12,14 +12,14 @@ TG‑7 E145 1103 · Norris 1.0.6 · OM‑Emu 8783d53
 
 ## 拍攝與驗證
 
-沿用 [MF、超微距 MF 及閃燈控制](../../../AGENTS.md#trap-focus-合焦自動拍攝)。確認 TF 後仍須選擇手動對焦才會等候合焦。要每張都補光，請選強制閃光或手動閃光，先等閃燈回電。
+沿用 [MF、超微距 MF 及閃燈控制](https://github.com/norcms/tg7-unlocked/blob/21a2c668e26cee542175740046065c8e8aa43db3/AGENTS.md#trap-focus-合焦自動拍攝)。確認 TF 後仍須選擇手動對焦才會等候合焦。要每張都補光，請選強制閃光或手動閃光，先等閃燈回電。
 
-[選單測試](../../../tests/drive_menu.mjs)用正常按鍵和撥輪操作，核對八個位置、圖示、標題、循環、取消、重開及切回 P 模式。兩款的繁中介面各記錄 28 個位置，見 [OM](om-menu.json) 及 [Manta V1](manta-menu.json)。開關預設關閉，退出 M 會關閉。按 ↑ 不再切換 TF。
+[選單測試](https://github.com/norcms/tg7-unlocked/blob/21a2c668e26cee542175740046065c8e8aa43db3/tests/drive_menu.mjs)用正常按鍵和撥輪操作，核對八個位置、圖示、標題、循環、取消、重開及切回 P 模式。兩款的繁中介面各記錄 28 個位置，見 [OM](om-menu.json) 及 [Manta V1](manta-menu.json)。開關預設關閉，退出 M 會關閉。按 ↑ 不再切換 TF。
 
-[Trap Focus 測試](../../../tests/trap_focus.mjs)用合成清晰度數據檢查單次觸發、放手取消及開閃時的設定保留。模擬器只驗證收到快門事件，真機取景數據、曝光、寫卡及閃燈同步仍待實測。實際時序及誤觸限制見 [1.0.5 閃燈測試](../1.0.5/README.md)。
+[Trap Focus 測試](https://github.com/norcms/tg7-unlocked/blob/21a2c668e26cee542175740046065c8e8aa43db3/tests/trap_focus.mjs)用合成清晰度數據檢查單次觸發、放手取消及開閃時的設定保留。模擬器只驗證收到快門事件，真機取景數據、曝光、寫卡及閃燈同步仍待實測。實際時序及誤觸限制見 [1.0.5 閃燈測試](../1.0.5/README.md)。
 
 ## 維護記錄
 
-- [組合語言](../../../tools/trap_focus/trap.s)只在 M 模式過片編輯器識別到原有七項清單時擴充。建立清單前，先為狀態和數值陣列各多分配一個元素。原生選單負責移動、捲動和釋放記憶體。
+- [組合語言](https://github.com/norcms/tg7-unlocked/blob/21a2c668e26cee542175740046065c8e8aa43db3/tools/trap_focus/trap.s)只在 M 模式過片編輯器識別到原有七項清單時擴充。建立清單前，先為狀態和數值陣列各多分配一個元素。原生選單負責移動、捲動和釋放記憶體。
 - 「單張」與 TF 使用不同的游標位置，底層都使用原廠單次曝光值 0。依游標位置區分高亮及標題，確認時才更新 TF 狀態，避免寫入未知過片值。標題以相機字體繪製。拍攝端的合焦判斷和快門流程維持 1.0.5。
-- [建置工具](../../../tools/trap_focus/__init__.py)保留以前的選單程式以重建 1.0.4 和 1.0.5。重現現行版本見[維護指令](../../../AGENTS.md#雙版本建置與驗證)。
+- [建置工具](https://github.com/norcms/tg7-unlocked/blob/21a2c668e26cee542175740046065c8e8aa43db3/tools/trap_focus/__init__.py)保留以前的選單程式以重建 1.0.4 和 1.0.5。重現現行版本見[維護指令](https://github.com/norcms/tg7-unlocked/blob/21a2c668e26cee542175740046065c8e8aa43db3/AGENTS.md#雙版本建置與驗證)。

@@ -1,5 +1,7 @@
 # TG‑7 Trap Focus 合焦自動拍攝研究
 
+> **歷史存檔**　Norris 1.0.11 已移除 Trap Focus。下列操作及重現指令只適用於舊版，程式及測試見[移除前的版本](https://github.com/norcms/tg7-unlocked/tree/636bbf0c7e2df903b85e41f5091f8a2a407bdc8e)。
+
 [1.0.10 加入原廠顯示用的五個影像緩衝區](1.0.10/README.md)。1.0.9 實機出現 AFL，再半按直接顯示 L2，未見 REF。已在模擬器重現這種情況，仍待實機確認新路徑。
 
 [1.0.9 在 AF 鎖焦後嘗試從取景畫面量度清晰度](1.0.9/README.md)。1.0.8 實機只試了 AF 鎖焦，首次出現 E0，後來亦見過 E1，沒有自動拍攝。這兩個代碼都表示等候期間沒有收到指定的對焦資料回呼。
@@ -48,7 +50,7 @@
 
 ## 離線原型結果
 
-[測試程式](../../tools/probe_trap_focus.mjs) · [OM 結果](om.json) · [Manta V1 結果](manta.json)
+[測試程式](https://github.com/norcms/tg7-unlocked/blob/21a2c668e26cee542175740046065c8e8aa43db3/tools/probe_trap_focus.mjs) · [OM 結果](om.json) · [Manta V1 結果](manta.json)
 
 主機以合成參考值進行測試。先按亮度調整三個數值並取相對參考值的中位數，連續兩筆低於 60% 才開始等候，再連續兩筆達 90% 便觸發一次。計數不連續、目標位置改變、亮度偏離參考超過 25% 或樣本缺失會取消。這些數字只供測試，尚未以真機校準。
 

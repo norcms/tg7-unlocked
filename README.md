@@ -8,8 +8,6 @@
 
 使用 **MF 或超微距 MF** 拍照時，可在「輔助手動對焦」將「峰值」設為開、「放大」設為關，讓峰值輪廓在取景時常駐。
 
-**[Trap Focus 合焦自動拍攝（實驗功能）](AGENTS.md#trap-focus-合焦自動拍攝)** 在 M 模式的過片選單有獨立的 **TF** 選項，位於「單張」右邊。可用 MF，或先用 AF 鎖焦再等候拍攝。兩種方式均支援超微距，沿用所選閃燈模式及功率。AF 鎖焦後請將主體置中，見到 `REF` 才前後移動相機。自動拍攝仍待實機驗證。
-
 > [!WARNING]
 > 刷入非官方韌體有風險。若更新失敗，相機可能無法開機（變磚），需要送修。
 
@@ -17,11 +15,11 @@
 
 ### 1. 下載韌體
 
-目前版本為 **Norris 1.0.10**（[查看更新記錄](#版本更新記錄)）。兩款功能相同，按喜歡的關機畫面選一款即可。
+目前版本為 **Norris 1.0.11**（[查看更新記錄](#版本更新記錄)）。兩款功能相同，按喜歡的關機畫面選一款即可。
 
-| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-dad11aa53438.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-04c9c8a60fcd.zip) |
+| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-f0903d6615bf.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-93074041271e.zip) |
 |:---:|:---:|
-| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-dad11aa53438-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-04c9c8a60fcd-22.jpg) |
+| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-f0903d6615bf-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-93074041271e-22.jpg) |
 
 ### 2. 複製更新檔
 
@@ -55,7 +53,8 @@
 
 | Norris 版本 | 新功能與改動 |
 |---|---|
-| **1.0.10** | 針對 AF 鎖焦後的 `L2`，Trap Focus 新增另一種取景影像讀取方式及 [`L5` 至 `L7` 診斷代碼](analysis/trap-focus/1.0.10/README.md)。 |
+| **1.0.11** | 移除 Trap Focus，拍攝功能及選單回復至 1.0.3，保留 M 模式、閃燈控制及手動對焦常駐峰值。 |
+| 1.0.10 | 針對 AF 鎖焦後的 `L2`，Trap Focus 新增另一種取景影像讀取方式及 [`L5` 至 `L7` 診斷代碼](analysis/trap-focus/1.0.10/README.md)。 |
 | 1.0.9 | Trap Focus 在 AF 鎖焦後收不到對焦數據時，會嘗試用取景畫面中央的清晰度判斷合焦，並新增 [`L1` 至 `L4` 診斷代碼](analysis/trap-focus/1.0.9/README.md)。 |
 | 1.0.8 | Trap Focus 改按對焦區域取樣，初次取樣失敗會重試，並新增 `E0` 至 `E9` 診斷代碼。 |
 | 1.0.7 | Trap Focus 支援先用 AF 或超微距 AF 鎖焦，再半按快門等候拍攝。 |
