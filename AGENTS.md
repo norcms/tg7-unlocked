@@ -40,6 +40,7 @@ for edition in om manta; do
     test "$(shasum -a 256 "$work/$edition.BIN" | cut -d ' ' -f 1)" = "$sha"
     node tests/arrow_controls.mjs "$OM" "$work/$edition.BIN" "$work/$edition"
     node tests/logo_path.mjs "$OM" "$work/$edition.BIN"
+    node tests/mf_peaking.mjs "$OM" "$work/$edition.BIN"
 done
 ```
 
@@ -52,7 +53,9 @@ done
 
 ## M 模式操作與已知限制
 
-使用者已回報 Norris Ver. 通過 TG‑7 實機測試。README 的警告只需說明刷機風險及變磚後果。兩款各 63 個畫面的測試記錄屬於 OM‑Emu 模擬結果。
+接續[持續預對及常駐峰值研究](analysis/focus/README.md)時，先區分原廠超微距 AF 的指令選擇、普通 AF 的模擬擴展和峰值顯示請求。鏡頭動作與實際輪廓顯示仍待真機確認。
+
+使用者已回報先前版本的 M 模式通過 TG‑7 實機測試。1.0.3 新增的常駐峰值尚未實機驗證。README 的警告只需說明刷機風險及變磚後果。兩款各 63 個畫面的測試記錄屬於 OM‑Emu 模擬結果。
 
 | 操作 | 預期效果 |
 |---|---|
@@ -65,6 +68,14 @@ done
 - 介面的 `4″` 表示 4 秒，`4` 表示 1/4 秒。廣角端可選 F2.0、F2.8、F8.0。固定 ISO 下的 EV 刻度表示測光偏差。詳見[操作及測試記錄](TG7-M-mode.md#操作方式)。
 - **閃燈。** 早期 4 秒版 `f2517bc12afc` 有使用者回報關閃後仍然放電。新版修正選單與拍攝邏輯讀寫不同設定的問題。P 和 M 共用閃燈模式和手動功率，首次使用及切換後應按 →，明確選「關閉閃燈」，按 OK 再重開選單核對。實機測試請在容許閃光的環境進行，避免對人或動物拍攝。不要遮住閃光燈。若仍有閃光，停止測試。見[關閃調查](TG7-M-mode.md#關閉閃燈後仍有閃光)。
 - **快門。** 早期實機回報指 1/50 和 1/200 秒的照片效果接近。先確認閃燈沒有實際放電，再固定光源、構圖、焦距、光圈與 ISO，比較未壓縮轉傳的原相。畫面、EXIF 和模擬計時都不能單獨確認曝光時間。見[快門調查](TG7-M-mode.md#快門時間調查)。
+
+### 手動對焦常駐峰值
+
+Norris 1.0.3 的 OM（`3a9465b8df20`）和 Manta V1（`62567818fb5a`）共用[同一份程式修改](tools/mf_peaking.py)。在自定選單 A → 輔助手動對焦，將「峰值」設為開、「放大」設為關。用 MF 或超微距 MF 拍照時沿用「峰值色彩」，無須再按 INFO。半按快門或進入選單暫停顯示，完全放手或退出選單返回 MF 取景時再啟動。開啟「放大」時保留原廠限時輔助，避免畫面一直放大。沒有加入 Full-time AF 或修改 LED 快捷鍵。
+
+- `0100` 內的 `0xC00B1B` 同時控制峰值的啟動和更新時間。只有設定 25 為 2 或 12、44 為 0、568 為 1、284 為 0 時，原來 2000 毫秒的請求才改用 0。原有獨立峰值類型 2 仍然使用 0。保留原廠放大及影片專用流程。
+- 取景、MF 操作及放開快門共用原廠監看控制。新增的啟動判斷會檢查現有輔助狀態、原廠動作 30 的許可及半按鍵狀態。只在適用時呼叫原廠獨立峰值，不逐幀重送。六段原位修改共用重複的監看操作，省去兩處診斷記錄。程式沒有使用額外的持久設定。
+- [峰值測試](tests/mf_peaking.mjs)以 OM‑Emu `8783d53` 操作對焦選單，從模擬器設定原廠開關及色彩，記錄啟動及更新請求。鏡頭移動後的回呼用獨立呼叫測試。模擬器由 S-TRAACK 代答，不能證實畫面有顯示輪廓。實機確認時，可對準有細字的目標，調焦後停 10 秒，再檢查半按放手、拍攝、進出選單及關閉峰值。
 
 ## 更新訊號與異常處理
 
@@ -93,8 +104,10 @@ TG‑7 使用者回報，過往成功使用 SD 卡更新時，機身前方 LED �
 | [第 22 號圖對照](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-slot22-only-0933954edc97.zip) | 只替換第 22 號圖，未經實機驗證 | `0933954edc97` |
 | [方向箭嘴及原廠圖片](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-arrows-0683d2cccea3.zip) | 保留 M 模式及原廠圖片 | `0683d2cccea3` |
 | [方向箭嘴及 Manta V1](dist/TG7-E145-1.1-A-to-M-4s-experimental-flash-menu-manta-v1-arrows-67222f9f8635.zip) | 保留 M 模式及全畫面關機插畫 | `67222f9f8635` |
-| [OM 深海版](dist/TG7-E145-Norris-OM-experimental-e8158c037725.zip) | 上一版潛水圖案 | `e8158c037725` |
-| [上一版 Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-aba6bfdaedc8.zip) | 上一版關機插畫 | `aba6bfdaedc8` |
+| [OM 深海版](dist/TG7-E145-Norris-OM-experimental-e8158c037725.zip) | 舊版潛水圖案 | `e8158c037725` |
+| [早期 Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-aba6bfdaedc8.zip) | 舊版關機插畫 | `aba6bfdaedc8` |
+| [1.0.2 OM](dist/TG7-E145-Norris-OM-experimental-8d33638e3c5b.zip) | 兩行純文字，原廠峰值計時 | `8d33638e3c5b` |
+| [1.0.2 Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-0be8881e7ae2.zip) | Manta 插畫，原廠峰值計時 | `0be8881e7ae2` |
 
 ### 還原原廠韌體
 

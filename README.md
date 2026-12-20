@@ -6,6 +6,8 @@
 
 **Norris Ver.** 是專為 OM SYSTEM Tough TG‑7 而設的非官方韌體。轉盤上的 **A 檔改為 M 模式**，可手動設定光圈、快門（4 秒至 1/2000 秒）及 ISO。
 
+使用 **MF 或超微距 MF** 拍照時，可在「輔助手動對焦」將「峰值」設為開、「放大」設為關，讓峰值輪廓在取景時常駐。
+
 > [!WARNING]
 > 刷入非官方韌體有風險。若更新失敗，相機可能無法開機（變磚），需要送修。
 
@@ -15,9 +17,9 @@
 
 兩款功能相同，按喜歡的關機畫面選一款即可。
 
-| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-8d33638e3c5b.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-0be8881e7ae2.zip) |
+| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-3a9465b8df20.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-62567818fb5a.zip) |
 |:---:|:---:|
-| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-8d33638e3c5b-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-0be8881e7ae2-22.jpg) |
+| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-3a9465b8df20-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-62567818fb5a-22.jpg) |
 
 ### 2. 複製更新檔
 

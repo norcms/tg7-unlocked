@@ -1,4 +1,4 @@
-"""Publish the two TG-7 arrow editions with a shared shutdown-only counter."""
+"""Build paired TG-7 releases with a shared shutdown-only counter."""
 
 import argparse
 import io
@@ -11,11 +11,12 @@ import zipfile
 from pathlib import Path
 
 if __package__:
-    from . import analyze as oe, build_a_to_m as base, build_manta as manta
+    from . import analyze as oe, build_a_to_m as base, build_manta as manta, mf_peaking
 else:
     import analyze as oe
     import build_a_to_m as base
     import build_manta as manta
+    import mf_peaking
 
 
 MANIFEST = oe.ROOT / "norris.json"
@@ -88,7 +89,7 @@ def stamp(image, edition, version):
 
 
 def build_pair(version):
-    version_parts(version)
+    parts = version_parts(version)
     original = base.build(arrows=True)
     # Derive V1 from the very same code image, with its eight other
     # image slots still on V1 and no compatibility-test artwork.
@@ -96,6 +97,14 @@ def build_pair(version):
     (_, raw), = oe.components(v1[manta.START:])
     base.update(v1, manta.START, len(v1), raw, manta.changes(raw))
     pair = {"om": stamp(original, "om", version), "manta": stamp(v1, "manta", version)}
+    if parts >= (1, 0, 3):
+        # Stamp first so both exact historical input hashes remain checked.
+        for image, _ in pair.values():
+            (meta, main), = oe.components(image[:base.MAIN_END])
+            oe.require(meta["kind"] == "0100" and meta["build"] == "1103", "Wrong E145 code")
+            base.update(image, 0, base.MAIN_END, main, mf_peaking.changes(main))
+            (_, decoded), = oe.components(image[:base.MAIN_END])
+            oe.require(decoded == main, "MF code round-trip failed")
     oe.require(pair["om"][0][:manta.START] == pair["manta"][0][:manta.START],
                "Edition code or settings do not match")
     return pair

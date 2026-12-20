@@ -1,7 +1,7 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "bin_sha256": {
-    "om": "8d33638e3c5bf44c54e1bc8f2b04cd8b28a549be9898b45b14faa3f25bb2defc",
-    "manta": "0be8881e7ae2e55d6ca41fab9b34a7eae29b6ac58731c30a7e741f6d5b8772e7"
+    "om": "3a9465b8df20390392fbf7ffd381d81d8cfdd1966abf6c3995395e8cd63d492a",
+    "manta": "62567818fb5a86dac0005b338897f785ba42c1a1e2630a25a5ac76f1b9ef0b88"
   }
 }

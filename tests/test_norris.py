@@ -12,6 +12,7 @@ from tools import analyze as oe
 from tools import build_a_to_m as base
 from tools import build_manta as manta
 from tools import build_norris as norris
+from tools import mf_peaking
 
 
 def read_bin(path):
@@ -35,9 +36,18 @@ class TestNorris(unittest.TestCase):
                 image, pictures = pair[key]
                 self.assertEqual(len(image), len(oem))
                 self.assertEqual(set(pictures), {22, 23, 24})
-                # Independently check encoded boundaries, including every
-                # executable byte and the eight non-shutdown logo copies.
-                self.assertTrue(before[:0x57cc800] == image[:0x57cc800])
+                # The original code must be identical outside the six MF
+                # fragments. All non-shutdown artwork and settings stay put.
+                (_, old_code), = oe.components(before[:base.MAIN_END])
+                (_, code), = oe.components(image[:base.MAIN_END])
+                self.assertEqual(oe.sha(old_code), mf_peaking.BASE_MAIN)
+                self.assertEqual(oe.sha(code),
+                    "05bad496f402daa8f5d7914d17928b87f9fc0c4b09e133403403e14b7fbf4f40")
+                for start, end in mf_peaking.SPANS.items():
+                    self.assertNotEqual(code[start:end], old_code[start:end])
+                    code[start:end] = old_code[start:end]
+                self.assertTrue(code == old_code)
+                self.assertTrue(before[base.MAIN_END:0x57cc800] == image[base.MAIN_END:0x57cc800])
                 self.assertTrue(before[0x57d6600:-4] == image[0x57d6600:-4])
                 for start, end in zip((0, 0x1380000, 0x2840000, 0x5140000, 0x5760000),
                                       (0x1380000, 0x2840000, 0x5140000, 0x5760000, len(oem))):
