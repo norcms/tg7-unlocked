@@ -1,6 +1,7 @@
 /* E145 1103. Existing copied sections, unchanged load boundaries. */
 key_return = 0x60021020 + 0x10911b;
 sensor_return = 0x60021020 + 0x5b083b;
+live_resume = 0x60021020 + 0x1eeaea;
 drive_return = 0x60021020 + 0xdbc10c;
 draw_return = 0x60021020 + 0xc4aa5c;
 refresh_return = 0x60021020 + 0xd9367c;

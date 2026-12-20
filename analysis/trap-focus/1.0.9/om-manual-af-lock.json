@@ -1,0 +1,1253 @@
+{
+  "sha256": "3c835aab0c3e58dbda05e3558e9b94ad381704edb18c5681bb9e5bcb03209243",
+  "scope": "E145 OM-Emu. Native OK handler called directly. Simulated lock status, FCS and strobe replies. Synthetic live-view pixels and OEM request builder. S2 queue only.",
+  "checks": [
+    {
+      "name": "manual-af-plain-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "512ea041008aba39",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-af-rejected",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "512ea041008aba39",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-af-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "512ea041008aba39",
+      "lock": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-af-still-first-press",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "4473a7dea3dc887e",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-locked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "8a2034bfbb560393",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-prearm-only",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "0d930fc44d803c02",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 1,
+      "ticks": 12
+    },
+    {
+      "name": "manual-af-silent",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "193ebb0a748199b8",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 0,
+      "ticks": 12
+    },
+    {
+      "name": "manual-af-recovered-ref",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "bbe26b070b9ab98c",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-recovered-request",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "2a13bbdcbe49df1e",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-changed-area",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "94fb12e7a191512a",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 9,
+      "ticks": 1
+    },
+    {
+      "name": "manual-af-settled-light",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "bbe26b070b9ab98c",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-lv-reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "bbe26b070b9ab98c",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "metrics": [
+        3464,
+        3133,
+        3608,
+        34686
+      ]
+    },
+    {
+      "name": "manual-af-lv-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "365d09229895ecef",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "metrics": [
+        1113,
+        1115,
+        1147,
+        34629
+      ]
+    },
+    {
+      "name": "manual-af-lv-one-high",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "365d09229895ecef",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "metrics": [
+        3447,
+        3531,
+        3994,
+        35186
+      ]
+    },
+    {
+      "name": "manual-af-lv-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "2a13bbdcbe49df1e",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-lv-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "2a13bbdcbe49df1e",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-lv-lock-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "c9533f8e2d29cdd4",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-af-lv-illumination",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "8aebd019b0170fd4",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 7
+    },
+    {
+      "name": "manual-af-lv-format",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "30f27f0358e64c44",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 10
+    },
+    {
+      "name": "manual-af-lv-range",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "5b3a85b58bf1c5ba",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 11
+    },
+    {
+      "name": "manual-af-lv-crop",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "071e24a43a1816c8",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 12
+    },
+    {
+      "name": "manual-af-lv-flat",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "d6d692fc673f32c8",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 13
+    },
+    {
+      "name": "manual-af-lv-stale",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "3e27fc05de865821",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "reason": 2
+    },
+    {
+      "name": "manual-af-lv-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "e562211a7a5711ae",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-wrong-type",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "164504cf5add6351",
+      "lock": [
+        1,
+        2,
+        8192,
+        0
+      ]
+    },
+    {
+      "name": "manual-af-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "c9533f8e2d29cdd4",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-af-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "823a854a2b33eadd",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "54a8ac57c3791b3a",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "flashSettings": [
+        28,
+        28,
+        13,
+        13,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "54a8ac57c3791b3a",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-release-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "a3865e546782cde6",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-late-loss",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "c9533f8e2d29cdd4",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-af-no-rearm-while-held",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "983f9650638f1011",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-unlock-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "9c8d251517f8e724",
+      "lock": [
+        0,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "manual-af-unlocked-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "c9533f8e2d29cdd4",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-plain-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "ea53aed0340ac8aa",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-rejected",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "ea53aed0340ac8aa",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "ea53aed0340ac8aa",
+      "lock": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-still-first-press",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "865d078c0b838f8d",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-locked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "05f889d7e286322f",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-prearm-only",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "dcbb9c2a19302cc0",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "reason": 1,
+      "ticks": 12
+    },
+    {
+      "name": "manual-super-af-silent",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "80b7019b81df60f6",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "reason": 0,
+      "ticks": 12
+    },
+    {
+      "name": "manual-super-af-recovered-ref",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "157dfe5d7a691f34",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-recovered-request",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "87fb5895a8f5a51b",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-changed-area",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "3c6e7f2976f9b9a9",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "reason": 9,
+      "ticks": 2
+    },
+    {
+      "name": "manual-super-af-settled-light",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "157dfe5d7a691f34",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-lv-reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "157dfe5d7a691f34",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "metrics": [
+        3464,
+        3133,
+        3608,
+        34686
+      ]
+    },
+    {
+      "name": "manual-super-af-lv-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "93aeeb4988ca96db",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "metrics": [
+        1113,
+        1115,
+        1147,
+        34629
+      ]
+    },
+    {
+      "name": "manual-super-af-lv-one-high",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "93aeeb4988ca96db",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "metrics": [
+        3447,
+        3531,
+        3994,
+        35186
+      ]
+    },
+    {
+      "name": "manual-super-af-lv-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "87fb5895a8f5a51b",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-lv-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "87fb5895a8f5a51b",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-lv-lock-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "cb3eacd4606cf243",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-wrong-type",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "b43d3c31b96fe33e",
+      "lock": [
+        1,
+        2,
+        536870912,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "2ec6e0809ef23960",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "a39bbf57f2734497",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "e5c01d2eff51af77",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "flashSettings": [
+        28,
+        28,
+        13,
+        13,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "e5c01d2eff51af77",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-release-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "438ddf972852ef8c",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-late-loss",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "2ec6e0809ef23960",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "manual-super-af-no-rearm-while-held",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0ee6db7c6a728a5d",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-unlock-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0ee6db7c6a728a5d",
+      "lock": [
+        0,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "manual-super-af-unlocked-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "2ec6e0809ef23960",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

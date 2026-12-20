@@ -29,6 +29,8 @@
 .equ PREARM,   108
 .equ AREA,     112
 .equ FIRST_TICK, 116
+.equ USE_LV,   120
+.equ LV_CROP,  124
 .equ REF_LIMIT, 12  # GUI polls, not frames or seconds
 
 .section .keys,"ax"
@@ -69,6 +71,7 @@ half_down:
     mov d1,(STREAK,a0)
     mov d1,(MISSED,a0)
     mov d1,(LAST1,a0)
+    mov d1,(USE_LV,a0)
     # Distinguish a silent FCS path from callbacks seen only before S1.
     # PREARM never provides an optical sample for the new press.
     mov (PREARM,a0),d1
@@ -103,12 +106,18 @@ sensor_entry:
     mov d0,(PREARM,a0)
     bra sensor_done
 armed_sample:
+    mov (USE_LV,a0),d0
+    cmp 0,d0
+    bne sensor_done
     mov (20,sp),a1
     movhu (36,sp),d0
     mov (LASTVD,a0),d1
     cmp d0,d1
     beq sensor_done
     mov d0,(LASTVD,a0)
+    mov (USE_LV,a0),d1
+    cmp 0,d1
+    bne sensor_done
     # OEM 5af5c8 copies three words per band. 5af690 selects a word
     # by workspace+22104. The callback base is workspace+18648. Never
     # index the inline block as a grid or mix different areas in one hold.
@@ -132,6 +141,19 @@ set_area:
     mov (840,a1),d3
     mov (864,a1),a2
     mov (888,a1),a3
+    call assess,[],0
+    bra sensor_done
+wrong_area:
+    mov 9,d1
+    call invalid,[],0
+sensor_done:
+    mov (20,sp),a2
+    add 1025,a2
+    jmp sensor_return
+
+# FCS and live view share one decision path. Each native caller already
+# has an outgoing slot at (sp). Leaf calls require no additional stack.
+assess:
     mov 3,d1
     cmp 64,d2
     bcs invalid
@@ -162,7 +184,7 @@ set_area:
     bne fresh
     mov (LASTB,a0),d0
     cmp a3,d0
-    beq sensor_done
+    beq assessed
 fresh:
     mov d2,(LAST1,a0)
     mov d3,(LAST2,a0)
@@ -275,10 +297,7 @@ publish:
     mov (SERIAL,a0),d0
     inc d0
     mov d0,(SERIAL,a0)
-    bra sensor_done
-wrong_area:
-    mov 9,d1
-    bra invalid
+    bra assessed
 light_changed:
     mov (PHASE,a0),d1
     cmp 2,d1
@@ -296,16 +315,14 @@ invalid:
     bcc abort_sensor
     clr d0
     mov d0,(PHASE,a0)
-    bra sensor_done
+    bra assessed
 abort_sensor:
     clr d0
     mov d0,(ARM,a0)
     mov 5,d0
     mov d0,(PHASE,a0)
-sensor_done:
-    mov (20,sp),a2
-    add 1025,a2
-    jmp sensor_return
+assessed:
+    retf [],0
 
 .section .gui,"ax"
 .global drive_entry,draw_entry,refresh_entry
@@ -610,7 +627,15 @@ failed_icon:
     mov 0xa337fa28,a1
     mov (S+REASON),d2
     cmp 9,d2
+    bls fcs_icon
+    cmp 13,d2
     bhi draw_done
+    add -10,d2
+    asl 10,d2
+    mov 0xa3382a28,a1
+    add d2,a1
+    bra draw_done
+fcs_icon:
     asl 12,d2
     mov 0xa3379228,a1
     add d2,a1
@@ -711,6 +736,29 @@ remember_focus:
     mov (TICKS,a2),d0
     inc d0
     mov d0,(TICKS,a2)
+    # Only AF lock can switch. An FCS callback, even an invalid one,
+    # claims the press. Never mix the two scales or reuse an AF scan.
+    cmp 3,d0
+    bne deadline
+    cmp 0,d2
+    beq try_live
+    cmp 11,d2
+    bne deadline
+try_live:
+    # State 2 closes the producer gate while checking for an in-flight
+    # first FCS notification. A finished FCS sample keeps its source.
+    mov 2,d1
+    mov d1,(USE_LV,a2)
+    mov (LASTVD,a2),d1
+    cmp -1,d1
+    beq choose_live
+    clr d1
+    bra set_source
+choose_live:
+    mov 1,d1
+set_source:
+    mov d1,(USE_LV,a2)
+deadline:
     cmp 60,d0
     bcc expired
     cmp REF_LIMIT,d0
@@ -833,3 +881,199 @@ af_locked:
 no_af_lock:
     clr d0
     retf [],0
+
+# E145 display_update_through_image, after the request addresses are
+# copied and before any crop adjustment. No IO, no retained pointers
+# to the request, no writes to display buffers or peripheral registers.
+# In this 64-byte frame (sp)..(24,sp) are unused outgoing arguments.
+.global live_entry
+live_entry:
+    mov (S+ARM),d0
+    cmp 1,d0
+    bne live_return
+    mov (S+USE_LV),d0
+    cmp 1,d0
+    bne live_return
+    mov (32,sp),d0
+    cmp 0,d0
+    bne live_return
+    mov d2,(24,sp)
+    mov d2,a0
+    mov (12,a0),d0
+    cmp 1,d0
+    bne bad_format
+    mov (44,a0),d0
+    cmp 0x04380780,d0
+    bne bad_format
+    # Pool 0x0700, OEM constructor 3c5886..3c58ae. Four blocks in
+    # directly accessible DRAM. Require a whole 1920x1080 YC422 frame
+    # inside a single block. No DMA window mapping or arbitrary pointer.
+    mov (44,sp),d0
+    btst 3,d0
+    bne bad_buffer
+    sub 0xac869340,d0
+    cmp 0x023cb000,d0
+    bcc bad_buffer
+block_offset:
+    cmp 0x8f2c00,d0
+    bcs in_block
+    sub 0x8f2c00,d0
+    bra block_offset
+in_block:
+    cmp 0x4fe400,d0
+    bhi bad_buffer
+    # Validate offset and extent before computing the centre of the
+    # visible crop. The two-pixel differences fit inside 128 x 96.
+    movhu (48,a0),d0
+    cmp 128,d0
+    bcs bad_crop
+    movhu (40,a0),d1
+    add d0,d1
+    cmp 1920,d1
+    bhi bad_crop
+    lsr 1,d0
+    sub d0,d1
+    add d1,d1
+    mov d1,a2
+    movhu (50,a0),d0
+    cmp 96,d0
+    bcs bad_crop
+    movhu (42,a0),d1
+    add d0,d1
+    cmp 1080,d1
+    bhi bad_crop
+    lsr 1,d0
+    sub d0,d1
+    asl 8,d1
+    mov d1,d0
+    asl 4,d0
+    sub d1,d0
+    add d0,a2
+    mov (S+PHASE),d0
+    cmp 0,d0
+    beq live_first
+    mov (S+AREA),d0
+    mov (48,a0),d1
+    cmp d0,d1
+    bne bad_crop
+    mov (S+LV_CROP),d0
+    mov (40,a0),d1
+    cmp d0,d1
+    bne bad_crop
+    bra check_bank
+live_first:
+    mov (48,a0),d0
+    mov d0,(S+AREA)
+    mov (40,a0),d0
+    mov d0,(S+LV_CROP)
+check_bank:
+    mov (44,sp),d0
+    mov (S+LASTVD),d1
+    cmp d1,d0
+    beq live_restore
+    mov d0,(S+LASTVD)
+    add d0,a2
+    mov (S+SERIAL),d0
+    mov d0,(20,sp)
+    # Twelve rows, 24 points per row. Sum absolute luma differences
+    # across two pixels on both axes. Interleave rows into three groups.
+    # a2 starts one row above (-46,-33). Row stride is 3840 bytes.
+    add -130652,a2
+    clr d3
+    mov d3,(4,sp)
+    mov d3,(8,sp)
+    mov d3,(12,sp)
+    mov 12,a0
+live_row:
+    mov 24,a3
+    mov (4,sp),d2
+live_point:
+    movbu (3838,a2),d0
+    movbu (3842,a2),d1
+    sub d1,d0
+    bge live_dx
+    not d0
+    inc d0
+live_dx:
+    add d0,d2
+    movbu (a2),d0
+    movbu (7680,a2),d1
+    sub d1,d0
+    bge live_dy
+    not d0
+    inc d0
+live_dy:
+    add d0,d2
+    movbu (3840,a2),d0
+    add d0,d3
+    add 8,a2
+    add -1,a3
+    cmp 0,a3
+    bne live_point
+    mov (8,sp),d0
+    mov d0,(4,sp)
+    mov (12,sp),d0
+    mov d0,(8,sp)
+    mov d2,(12,sp)
+    add 22848,a2
+    add -1,a0
+    cmp 0,a0
+    bne live_row
+    mov S,a0
+    mov (ARM,a0),d0
+    cmp 1,d0
+    bne live_restore
+    mov (USE_LV,a0),d0
+    cmp 1,d0
+    bne live_restore
+    mov (20,sp),d0
+    mov (SERIAL,a0),d1
+    cmp d0,d1
+    bne live_restore
+    cmp 4608,d3
+    bcs bad_light
+    cmp 69984,d3
+    bhi bad_light
+    mov d3,a3
+    mov (4,sp),d2
+    mov (8,sp),d3
+    mov (12,sp),a2
+    mov (PHASE,a0),d0
+    cmp 2,d0
+    bcc live_compare
+    # Reference needs texture in all three groups. A returning subject
+    # must still pass the existing two-low and two-high checks.
+    cmp 768,d2
+    bcs bad_texture
+    cmp 768,d3
+    bcs bad_texture
+    cmp 768,a2
+    bcs bad_texture
+live_compare:
+    call assess,[],0
+    bra live_restore
+bad_format:
+    mov 10,d1
+    bra reject_live
+bad_buffer:
+    mov 11,d1
+    bra reject_live
+bad_crop:
+    mov 12,d1
+    bra reject_live
+bad_texture:
+    mov 13,d1
+    bra reject_live
+bad_light:
+    mov 4,d1
+reject_live:
+    mov S,a0
+    call invalid,[],0
+live_restore:
+    mov (24,sp),d2
+live_return:
+    mov d2,a0
+    clr d0
+    mov d0,(36,sp)
+    mov (28,sp),d0
+    jmp live_resume

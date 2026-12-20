@@ -5,11 +5,11 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [repo, mf, af] = process.argv.slice(2);
+const [repo, mf, af, variant] = process.argv.slice(2);
 assert(repo && mf && af, 'node tests/trap_badges.mjs OM_EMU_DIR OFF_STANDARD_DIR MANUAL_AF_LOCK_DIR');
 const { png_rgb } = await import(pathToFileURL(resolve(repo, 'emu/checks/lib/playhttp.mjs')));
 const glyphs = {
-  E:'74647', R:'65655', F:'74644',
+  E:'74647', R:'65655', F:'74644', L:'44447', T:'72222', '+':'02720', '*':'05250',
   0:'75557', 1:'26227', 2:'71747', 3:'71717', 4:'55711',
   5:'74717', 6:'74757', 7:'71222', 8:'75757', 9:'75717',
 };
@@ -41,4 +41,13 @@ for (const focus of ['manual-af-', 'manual-super-af-']) {
   check(af, focus + 'prearm-only', 'E1');
   check(af, focus + 'recovered-ref', 'REF');
   check(af, focus + 'changed-area', 'E9');
+  if (variant === 'live') {
+    check(af, focus + 'lv-reference', 'REF');
+    check(af, focus + 'lv-waiting', 'TF+');
+    check(af, focus + 'lv-requested', 'TF*');
+  }
+}
+if (variant === 'live') {
+  for (const [i,name] of ['format','range','crop','flat'].entries())
+    check(af, 'manual-af-lv-' + name, 'L' + (i+1));
 }

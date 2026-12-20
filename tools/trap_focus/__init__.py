@@ -104,12 +104,13 @@ def bitmap(resource, label, slot):
     return bytes(out)
 
 
-def changes(main, resource, digest, *, version=(1, 0, 8)):
+def changes(main, resource, digest, *, version=(1, 0, 9)):
     if digest(main) != MAIN or digest(resource) != RES:
         raise ValueError('Expected a Norris 1.0.3 executable and resources')
-    current = version >= (1, 0, 8)
-    image = json.loads((HERE / ('code.json' if current else 'code-1.0.7.json')).read_text())
-    if current and image['sources'] != sources():
+    live = version >= (1, 0, 9)
+    previous_code = 'code-1.0.8.json' if version >= (1, 0, 8) else 'code-1.0.7.json'
+    image = json.loads((HERE / ('code.json' if live else previous_code)).read_text())
+    if live and image['sources'] != sources():
         raise ValueError('Reassemble the Trap Focus code first')
     # Earlier releases have fixed section addresses and archived controller
     # bytes. 1.0.5 and 1.0.6 shared a controller but had different drive UIs.
@@ -121,6 +122,13 @@ def changes(main, resource, digest, *, version=(1, 0, 8)):
         image['code']['gui'] = previous['gui']
         image['symbols'] = previous['symbols']
     sites = SITES.copy()
+    if live:
+        # display_update_through_image after the two address copies.
+        sites['live_entry'] = (0x1eeae5, '004224581c')
+        # Check the through-image pool count, base and block size.
+        if (main[0x3c5886:0x3c588a] != bytes.fromhex('80044204')
+                or main[0x3c5899:0x3c58ae] != bytes.fromhex('fcdccc01f08ffccc409386acfccd002c8f00250007')):
+            raise ValueError('Unexpected E145 live view buffer pool')
     if version < (1, 0, 6):
         menu_labels = ('OFF', 'ON')
     else:
@@ -146,15 +154,18 @@ def changes(main, resource, digest, *, version=(1, 0, 8)):
     labels = (*menu_labels, 'TF-', 'TF', '...', 'REF', 'TF+', 'TF?', 'TF*')
     if version >= (1, 0, 7):
         labels += ('AFL',)
-    def add_badge(offset, label, slot):
+    def add_badge(offset, label, slot, capacity=2048):
         badge = bitmap(resource, label, slot)
-        if len(badge) > 2048 or offset + len(badge) > 0x2e7208 + 0xc120:
+        if len(badge) > capacity or offset + len(badge) > 0x2e7208 + 0xc120:
             raise ValueError('TF badge too big')
         art.append((offset, bytes(resource[offset:offset+len(badge)]), badge))
     for i, label in enumerate(labels):
         offset = ART + 4096*i
         add_badge(offset, label, i)
-        if current:
+        if version >= (1, 0, 8):
             # Second half of each slot, M badge format for all ten reasons.
             add_badge(offset + 2048, f'E{i}', 7)
+    if live:
+        for i in range(4):
+            add_badge(ART + 0xa000 + i*1024, f'L{i+1}', 7, 1024)
     return edits, art

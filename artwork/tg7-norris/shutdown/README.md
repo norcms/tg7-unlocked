@@ -4,12 +4,12 @@
 
 | 版本 | 內置螢幕 | 其他輸出圖位 | BIN 指紋 |
 |---|---|---|---|
-| [OM SYSTEM 兩行純文字版](../../../dist/TG7-E145-Norris-OM-experimental-f3dfd071ff1a.zip) | [22](../../../analysis/shutdown/om-f3dfd071ff1a-22.jpg) | [23](../../../analysis/shutdown/om-f3dfd071ff1a-23.jpg)、[24](../../../analysis/shutdown/om-f3dfd071ff1a-24.jpg) | `f3dfd071ff1a` |
-| [Manta V1](../../../dist/TG7-E145-Norris-Manta-V1-experimental-43df3c755d17.zip) | [22](../../../analysis/shutdown/manta-43df3c755d17-22.jpg) | [23](../../../analysis/shutdown/manta-43df3c755d17-23.jpg)、[24](../../../analysis/shutdown/manta-43df3c755d17-24.jpg) | `43df3c755d17` |
+| [OM SYSTEM 兩行純文字版](../../../dist/TG7-E145-Norris-OM-experimental-3c835aab0c3e.zip) | [22](../../../analysis/shutdown/om-3c835aab0c3e-22.jpg) | [23](../../../analysis/shutdown/om-3c835aab0c3e-23.jpg)、[24](../../../analysis/shutdown/om-3c835aab0c3e-24.jpg) | `3c835aab0c3e` |
+| [Manta V1](../../../dist/TG7-E145-Norris-Manta-V1-experimental-ee0bc9eeb981.zip) | [22](../../../analysis/shutdown/manta-ee0bc9eeb981-22.jpg) | [23](../../../analysis/shutdown/manta-ee0bc9eeb981-23.jpg)、[24](../../../analysis/shutdown/manta-ee0bc9eeb981-24.jpg) | `ee0bc9eeb981` |
 
 ## 保留範圍
 
-以 [OM 圖片箭嘴版及 Manta V1 箭嘴版](../../../TG7-M-mode.md#方向箭嘴測試版)各自為基準。`0102` 只換關機流程選用的 22、23、24 號 JPEG，並更新加總校驗值。兩款共用 [MF 常駐峰值](../../../AGENTS.md#手動對焦常駐峰值)及 [Trap Focus](../../../analysis/trap-focus/1.0.8/README.md) 的主程式和拍攝圖示。關機圖片目錄、其他八份標誌、開機流程和原廠版本欄位維持原樣。模擬器只能檢查關機選圖，未能重現真機開關機畫面。
+以 [OM 圖片箭嘴版及 Manta V1 箭嘴版](../../../TG7-M-mode.md#方向箭嘴測試版)各自為基準。`0102` 只換關機流程選用的 22、23、24 號 JPEG，並更新加總校驗值。兩款共用 [MF 常駐峰值](../../../AGENTS.md#手動對焦常駐峰值)及 [Trap Focus](../../../analysis/trap-focus/1.0.9/README.md) 的主程式和拍攝圖示。關機圖片目錄、其他八份標誌、開機流程和原廠版本欄位維持原樣。模擬器只能檢查關機選圖，未能重現真機開關機畫面。
 
 OM 版保留白色標誌的原有位置及比例。第二行為淺藍色手寫「Norris Ver.」及灰色版號，按實際字寬一起置中。Manta V1 沿用原有「Norris Ver.」字樣，只在下方留白更新版號。兩款均使用原廠 baseline JPEG 4:2:2 格式及 Huffman 表，檔案只佔原有圖位。
 
@@ -26,6 +26,8 @@ python3 -B -m unittest discover -s tests -v
 每次發佈新功能時，執行一次 `python3 -B tools/build_norris.py --next`。兩款一起遞增末位，兩份 ZIP 與六張預覽全部寫好後才更新 `norris.json`。重建同一版不用加此選項。舊版 ZIP 以各自的指紋保留。不要把自訂版號寫進原廠版本欄位。
 
 ## 舊版存檔
+
+[1.0.8 OM（f3dfd071ff1a）](../../../dist/TG7-E145-Norris-OM-experimental-f3dfd071ff1a.zip) · [1.0.8 Manta V1（43df3c755d17）](../../../dist/TG7-E145-Norris-Manta-V1-experimental-43df3c755d17.zip)
 
 [1.0.7 OM（fed54581ec37）](../../../dist/TG7-E145-Norris-OM-experimental-fed54581ec37.zip) · [1.0.7 Manta V1（04dab2288809）](../../../dist/TG7-E145-Norris-Manta-V1-experimental-04dab2288809.zip)
 
