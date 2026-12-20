@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export function testAfLock({ lab, out, run, step, state, check, get, arm, release,
-  samples, crossing, sample, diagnostic, liveView, flash, flashSettings, expected, down, up }) {
+  samples, crossing, sample, diagnostic, liveView, videoPool, flash, flashSettings, expected, down, up }) {
   const accepted = 0x61a3d068, type = 0x61a33c94, live = 0x61cd4f64;
   const initial = lab.sim.u32(live);
   const mask = 0x20002000;
@@ -34,8 +34,9 @@ export function testAfLock({ lab, out, run, step, state, check, get, arm, releas
   let dropAtCheck = false;
   // Final physical S2 query in poll. Simulate losing the lock between
   // eligibility and release to verify the second check in the compiled BIN.
+  const image = videoPool ? 'code.json' : liveView ? 'code-1.0.9.json' : 'code-1.0.8.json';
   const finalS2 = diagnostic
-    ? JSON.parse(readFileSync(new URL(liveView ? '../tools/trap_focus/code.json' : '../tools/trap_focus/code-1.0.8.json', import.meta.url)))
+    ? JSON.parse(readFileSync(new URL('../tools/trap_focus/' + image, import.meta.url)))
         .symbols.final_s2_entry - 0x60021020 + 0x50000000
     : 0x50ac42d1;
   lab.observe(finalS2, () => {
@@ -53,7 +54,7 @@ export function testAfLock({ lab, out, run, step, state, check, get, arm, releas
     const name = flash + (focus ? '-super-af-' : '-af-');
     const capture = (label, values, pic=false) => {
       const item = check(name+label, values, pic);
-      assert.deepEqual(item.s2, ['requested','recovered-request','lv-requested'].includes(label) ? [down,up] : [], label);
+      assert.deepEqual(item.s2, ['requested','recovered-request','lv-requested','video-requested'].includes(label) ? [down,up] : [], label);
       item.lock = [lab.sim.u32(accepted),lab.sim.u32(type),lab.sim.u32(live) & mask,isLocked()];
       assert.deepEqual(flashSettings(),expected);
       assert.equal(get(25),focus);
@@ -129,7 +130,7 @@ export function testAfLock({ lab, out, run, step, state, check, get, arm, releas
       capture('settled-light',[1,1,1,2,1,0]);
       release();
     }
-    if (liveView) testLiveView({arm,step,state,capture,release,sample,flash,focus,status,bit,out});
+    if (liveView) testLiveView({arm,step,state,capture,release,sample,flash,focus,status,bit,out,lab,videoPool});
     // The original getter can report either bit, but needs the right type.
     write(type,2);
     step('wait:400');

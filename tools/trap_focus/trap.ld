@@ -2,6 +2,10 @@
 key_return = 0x60021020 + 0x10911b;
 sensor_return = 0x60021020 + 0x5b083b;
 live_resume = 0x60021020 + 0x1eeaea;
+in_interrupt = 0x60021020 + 0x177e8;
+window_mode = 0x60021020 + 0x46a21;
+video_acquire = 0x60021020 + 0x3c54d6;
+video_release = 0x60021020 + 0x3c5605;
 drive_return = 0x60021020 + 0xdbc10c;
 draw_return = 0x60021020 + 0xc4aa5c;
 refresh_return = 0x60021020 + 0xd9367c;

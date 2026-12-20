@@ -14,7 +14,8 @@ assert(repo && file && ['standard','af-lock'].includes(variant) && ['off','fill'
 const hash = b => createHash('sha256').update(b).digest('hex');
 const bin = readFileSync(file);
 const prefix = hash(bin.subarray(0, 0x5760020));
-const liveView = prefix === '5672e1c9f76f2b3d0ad5716962627a7e1f2d935ad27cca867ab614fa05b79709';
+const videoPool = prefix === '691111e4a2a0d65f27faaee20e9eabae130a64183b6267dc3bd51e887c4d0c92';
+const liveView = videoPool || prefix === '5672e1c9f76f2b3d0ad5716962627a7e1f2d935ad27cca867ab614fa05b79709';
 const diagnostic = liveView || prefix === 'b701beae74811b4c434d5d2d12db391ee4688e8ea3fed1981e4bb01883572986';
 const hasAfLock = diagnostic || prefix === 'd9abdc75acd16101fac45bed5bf9f0bc8c3c1c60b91f47779ddb74ed1e289c37';
 assert(variant !== 'af-lock' || hasAfLock, 'AF lock requires Norris 1.0.7 or later');
@@ -107,7 +108,7 @@ if (flash !== 'off') {
 }
 if (variant === 'af-lock') {
   const { testAfLock } = await import('./trap_af_lock.mjs');
-  testAfLock({ lab, out, run, step, state, check, get, arm, release, samples, crossing, sample, diagnostic, liveView,
+  testAfLock({ lab, out, run, step, state, check, get, arm, release, samples, crossing, sample, diagnostic, liveView, videoPool,
     flash, flashSettings, expected, down, up });
   assert.equal(camapp.release, 0);
 } else if (flash !== 'off') {
@@ -301,6 +302,8 @@ if (variant === 'af-lock') {
 assert(s.close().ok);
 const scope = variant === 'af-lock'
   ? 'E145 OM-Emu. Native OK handler called directly. Simulated lock status, FCS and strobe replies. ' +
-    (liveView ? 'Synthetic live-view pixels and OEM request builder. ' : '') + 'S2 queue only.'
+    (liveView ? 'Synthetic live-view pixels and OEM request builder. ' : '') +
+    (videoPool ? 'Native video buffer allocator and mapping routines. Simulated CPU 0 window and cache. ' : '') +
+    'S2 queue only.'
   : 'E145 OM-Emu. Synthetic FCS inputs and native S2 queue. No physical exposure.';
 console.log(JSON.stringify({ sha256:hash(bin), scope, checks },null,2));

@@ -1,0 +1,1076 @@
+{
+  "sha256": "dad11aa534381f6f285e53f8cf7725ac618519dc3236786d943aef0e3d76fbc2",
+  "scope": "E145 OM-Emu. Native OK handler called directly. Simulated lock status, FCS and strobe replies. Synthetic live-view pixels and OEM request builder. Native video buffer allocator and mapping routines. Simulated CPU 0 window and cache. S2 queue only.",
+  "checks": [
+    {
+      "name": "fill-af-plain-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0fb323bc96389bdd",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-rejected",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0fb323bc96389bdd",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0fb323bc96389bdd",
+      "lock": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-still-first-press",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "a1ec34619f0cbee6",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-locked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "b4a89cd550858cb3",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-video-reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "34c4b53e7ff2739f",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "window": {
+        "maps": 2,
+        "releases": 2,
+        "reads": 2880
+      }
+    },
+    {
+      "name": "fill-af-video-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "1d2c67f9b1c018ee",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "window": {
+        "maps": 4,
+        "releases": 4,
+        "reads": 5760
+      }
+    },
+    {
+      "name": "fill-af-video-one-high",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "1d2c67f9b1c018ee",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "window": {
+        "maps": 5,
+        "releases": 5,
+        "reads": 7200
+      }
+    },
+    {
+      "name": "fill-af-video-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "47ada56bde02647a",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "window": {
+        "maps": 6,
+        "releases": 6,
+        "reads": 8640
+      }
+    },
+    {
+      "name": "fill-af-video-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "47ada56bde02647a",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "window": {
+        "maps": 6,
+        "releases": 6,
+        "reads": 8640
+      }
+    },
+    {
+      "name": "fill-af-lv-reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "34c4b53e7ff2739f",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "metrics": [
+        3464,
+        3133,
+        3608,
+        34686
+      ]
+    },
+    {
+      "name": "fill-af-lv-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "1d2c67f9b1c018ee",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "metrics": [
+        1113,
+        1115,
+        1147,
+        34629
+      ]
+    },
+    {
+      "name": "fill-af-lv-one-high",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "1d2c67f9b1c018ee",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "metrics": [
+        3447,
+        3531,
+        3994,
+        35186
+      ]
+    },
+    {
+      "name": "fill-af-lv-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "47ada56bde02647a",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-lv-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "47ada56bde02647a",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-wrong-type",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "a1ec34619f0cbee6",
+      "lock": [
+        1,
+        2,
+        8192,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "1511b37fbf481f86",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "205c7b9624961d2b",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "707e51540428d0d1",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "flashSettings": [
+        5,
+        5,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "707e51540428d0d1",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-release-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "063fc2b21f1eac21",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-late-loss",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "1511b37fbf481f86",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-no-rearm-while-held",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "498e7dd05a1748a8",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-unlock-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "498e7dd05a1748a8",
+      "lock": [
+        0,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-unlocked-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "1511b37fbf481f86",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-plain-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "559e16d3688dab4a",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-rejected",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "559e16d3688dab4a",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "559e16d3688dab4a",
+      "lock": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-still-first-press",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "6f0b7410c7914dcd",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-locked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "c9a6a37215b118ea",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-video-reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "910165c48bc3befb",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "window": {
+        "maps": 2,
+        "releases": 2,
+        "reads": 2880
+      }
+    },
+    {
+      "name": "fill-super-af-video-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "54b1e4b828527ee7",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "window": {
+        "maps": 4,
+        "releases": 4,
+        "reads": 5760
+      }
+    },
+    {
+      "name": "fill-super-af-video-one-high",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "54b1e4b828527ee7",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "window": {
+        "maps": 5,
+        "releases": 5,
+        "reads": 7200
+      }
+    },
+    {
+      "name": "fill-super-af-video-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "e41237a99835244a",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "window": {
+        "maps": 6,
+        "releases": 6,
+        "reads": 8640
+      }
+    },
+    {
+      "name": "fill-super-af-video-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "e41237a99835244a",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "window": {
+        "maps": 6,
+        "releases": 6,
+        "reads": 8640
+      }
+    },
+    {
+      "name": "fill-super-af-lv-reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "910165c48bc3befb",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "metrics": [
+        3464,
+        3133,
+        3608,
+        34686
+      ]
+    },
+    {
+      "name": "fill-super-af-lv-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "54b1e4b828527ee7",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "metrics": [
+        1113,
+        1115,
+        1147,
+        34629
+      ]
+    },
+    {
+      "name": "fill-super-af-lv-one-high",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "54b1e4b828527ee7",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "metrics": [
+        3447,
+        3531,
+        3994,
+        35186
+      ]
+    },
+    {
+      "name": "fill-super-af-lv-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "e41237a99835244a",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-lv-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "e41237a99835244a",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-wrong-type",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "6f0b7410c7914dcd",
+      "lock": [
+        1,
+        2,
+        536870912,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "8022152a5ae3c20d",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "88721c462a4e85e6",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "ad6f17d80b009764",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "flashSettings": [
+        5,
+        5,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "ad6f17d80b009764",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-release-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "9ce371c718a6cd4e",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-late-loss",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "8022152a5ae3c20d",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-no-rearm-while-held",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "b98d81fe887a6c17",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-unlock-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "b3afa3ae195f64a2",
+      "lock": [
+        0,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-unlocked-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "8022152a5ae3c20d",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

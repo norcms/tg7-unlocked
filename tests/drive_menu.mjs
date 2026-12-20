@@ -1,4 +1,4 @@
-// E145, Norris 1.0.6 through 1.0.9. Check native drive-list allocation, rendering,
+// E145, Norris 1.0.6 through 1.0.10. Check native drive-list allocation, rendering,
 // selection and transitions with normal key and dial events only.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -16,6 +16,7 @@ assert([
   'd9abdc75acd16101fac45bed5bf9f0bc8c3c1c60b91f47779ddb74ed1e289c37',
   'b701beae74811b4c434d5d2d12db391ee4688e8ea3fed1981e4bb01883572986',
   '5672e1c9f76f2b3d0ad5716962627a7e1f2d935ad27cca867ab614fa05b79709',
+  '691111e4a2a0d65f27faaee20e9eabae130a64183b6267dc3bd51e887c4d0c92',
 ].includes(hash(bin.subarray(0,0x5760020))));
 process.env.OM_EMU_MODEL = 'E145';
 const load = name => import(pathToFileURL(resolve(repo, 'emu', name)).href);

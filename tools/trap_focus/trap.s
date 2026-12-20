@@ -629,7 +629,15 @@ failed_icon:
     cmp 9,d2
     bls fcs_icon
     cmp 13,d2
+    bls live_icon_1
+    cmp 16,d2
     bhi draw_done
+    add -14,d2
+    asl 12,d2
+    mov 0xa3378e28,a1
+    add d2,a1
+    bra draw_done
+live_icon_1:
     add -10,d2
     asl 10,d2
     mov 0xa3382a28,a1
@@ -883,8 +891,8 @@ no_af_lock:
     retf [],0
 
 # E145 display_update_through_image, after the request addresses are
-# copied and before any crop adjustment. No IO, no retained pointers
-# to the request, no writes to display buffers or peripheral registers.
+# copied and before any crop adjustment. Only the stock memory manager
+# owns the video window. Never write to the image or retain its mapping.
 # In this 64-byte frame (sp)..(24,sp) are unused outgoing arguments.
 .global live_entry
 live_entry:
@@ -905,12 +913,16 @@ live_entry:
     mov (44,a0),d0
     cmp 0x04380780,d0
     bne bad_format
-    # Pool 0x0700, OEM constructor 3c5886..3c58ae. Four blocks in
-    # directly accessible DRAM. Require a whole 1920x1080 YC422 frame
-    # inside a single block. No DMA window mapping or arbitrary pointer.
+    # (16,sp) is zero for direct DRAM, otherwise the video slot bit,
+    # then the mapped CPU address only during the read.
+    clr d1
+    mov d1,(16,sp)
     mov (44,sp),d0
     btst 3,d0
     bne bad_buffer
+    cmp 0xdec39800,d0
+    bcc video_bank
+    # Pool 0x0700. Require a whole frame inside one direct DRAM block.
     sub 0xac869340,d0
     cmp 0x023cb000,d0
     bcc bad_buffer
@@ -922,6 +934,47 @@ block_offset:
 in_block:
     cmp 0x4fe400,d0
     bhi bad_buffer
+    bra live_geometry
+video_bank:
+    # 2f4314 selects MM pool 0x0a00. 3c5901 constructs five packed
+    # 1920x1080 slots. Admit their exact bus bases, never interior pointers.
+    sub 0xdec39800,d0
+    cmp 0x13c6800,d0
+    bcc bad_buffer
+    mov 1,d1
+video_index:
+    cmp 0,d0
+    beq video_slot
+    cmp 0x3f4800,d0
+    bcs bad_buffer
+    sub 0x3f4800,d0
+    add d1,d1
+    bra video_index
+video_slot:
+    mov d1,(16,sp)
+    mov (0xa21348d0),d0
+    cmp 0xdec39800,d0
+    bne bad_slot
+    mov (0xa21348d4),d0
+    cmp 0x3f4800,d0
+    bne bad_slot
+    # +20 tracks free slots. The pool id and capacity are at +22/+24.
+    movhu (0xa21348de),d0
+    cmp 0x0a00,d0
+    bne bad_slot
+    movhu (0xa21348e0),d0
+    cmp 5,d0
+    bne bad_slot
+    movhu (0xa21348e2),d0
+    cmp 1920,d0
+    bne bad_slot
+    movhu (0xa21348e4),d0
+    cmp 1080,d0
+    bne bad_slot
+    mov (0xa21348cc),d0
+    and d1,d0
+    beq bad_slot
+live_geometry:
     # Validate offset and extent before computing the centre of the
     # visible crop. The two-pixel differences fit inside 128 x 96.
     movhu (48,a0),d0
@@ -952,6 +1005,12 @@ in_block:
     mov (S+PHASE),d0
     cmp 0,d0
     beq live_first
+    # Keep the same buffer family for a full reference/crossing.
+    mov (S+LASTVD),d0
+    mov (44,sp),d1
+    xor d1,d0
+    btst 0x40000000,d0
+    bne bad_crop
     mov (S+AREA),d0
     mov (48,a0),d1
     cmp d0,d1
@@ -971,8 +1030,38 @@ check_bank:
     mov (S+LASTVD),d1
     cmp d1,d0
     beq live_restore
-    mov d0,(S+LASTVD)
+    mov (16,sp),d1
+    cmp 0,d1
+    beq direct_frame
+    # Use the native nonblocking acquire (d1 bit 0 => timeout 0).
+    # No nested mappings, blocking waits, or direct peripheral writes.
+    mov (0x8050),d0
+    cmp 2,d0
+    bhi window_busy
+    call in_interrupt,[],0
+    cmp 0,d0
+    bne window_busy
+    call window_mode,[],0
+    cmp 0,d0
+    bne window_busy
+    mov (44,sp),d0
+    mov 1,d1
+    call video_acquire,[d2,d3,a2,a3],48
+    cmp 0,d0
+    beq window_busy
+    mov d0,(16,sp)
+    mov (44,sp),d1
+    sub 0x20000000,d1
+    cmp d0,d1
+    bne return_invalid
+    call window_mode,[],0
+    cmp 4,d0
+    bne return_invalid
+    mov (16,sp),d0
+direct_frame:
     add d0,a2
+    mov (44,sp),d0
+    mov d0,(S+LASTVD)
     mov (S+SERIAL),d0
     mov d0,(20,sp)
     # Twelve rows, 24 points per row. Sum absolute luma differences
@@ -1019,6 +1108,19 @@ live_dy:
     add -1,a0
     cmp 0,a0
     bne live_row
+    # No early exits between acquiring a valid window and releasing it.
+    # Return the lease even on a key release, timeout or invalid sample.
+    mov (16,sp),d0
+    cmp 0,d0
+    beq live_ready
+    call video_release,[d2,d3,a2,a3],52
+    mov (44,sp),d1
+    cmp d1,d0
+    bne window_error
+    call window_mode,[],0
+    cmp 0,d0
+    bne window_error
+live_ready:
     mov S,a0
     mov (ARM,a0),d0
     cmp 1,d0
@@ -1052,6 +1154,22 @@ live_dy:
 live_compare:
     call assess,[],0
     bra live_restore
+return_invalid:
+    mov (16,sp),d0
+    call video_release,[d2,d3,a2,a3],52
+window_error:
+    # An unexpected result invalidates the hold even before REF.
+    mov S,a0
+    mov 15,d1
+    mov d1,(REASON,a0)
+    call abort_sensor,[],0
+    bra live_restore
+window_busy:
+    mov 14,d1
+    bra reject_live
+bad_slot:
+    mov 16,d1
+    bra reject_live
 bad_format:
     mov 10,d1
     bra reject_live

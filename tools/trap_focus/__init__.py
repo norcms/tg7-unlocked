@@ -104,13 +104,15 @@ def bitmap(resource, label, slot):
     return bytes(out)
 
 
-def changes(main, resource, digest, *, version=(1, 0, 9)):
+def changes(main, resource, digest, *, version=(1, 0, 10)):
     if digest(main) != MAIN or digest(resource) != RES:
         raise ValueError('Expected a Norris 1.0.3 executable and resources')
     live = version >= (1, 0, 9)
-    previous_code = 'code-1.0.8.json' if version >= (1, 0, 8) else 'code-1.0.7.json'
-    image = json.loads((HERE / ('code.json' if live else previous_code)).read_text())
-    if live and image['sources'] != sources():
+    video = version >= (1, 0, 10)
+    archived = max(version, (1, 0, 7))
+    code_file = 'code.json' if video else 'code-{}.json'.format('.'.join(map(str, archived)))
+    image = json.loads((HERE / code_file).read_text())
+    if video and image['sources'] != sources():
         raise ValueError('Reassemble the Trap Focus code first')
     # Earlier releases have fixed section addresses and archived controller
     # bytes. 1.0.5 and 1.0.6 shared a controller but had different drive UIs.
@@ -129,6 +131,19 @@ def changes(main, resource, digest, *, version=(1, 0, 9)):
         if (main[0x3c5886:0x3c588a] != bytes.fromhex('80044204')
                 or main[0x3c5899:0x3c58ae] != bytes.fromhex('fcdccc01f08ffccc409386acfccd002c8f00250007')):
             raise ValueError('Unexpected E145 live view buffer pool')
+    if video:
+        # The display queue requests 0x0a00. Confirm the constructor, MM
+        # table and acquire/release entries before linking the new path.
+        for pos, expected in (
+            (0x2f4314, '2c000af89328'),
+            (0x3c5901, '800542040042082c8007420c2c3804421080024214'
+                       'fcdcc84813a2fccc0098c3defccd00483f0025000acd5522a00c'),
+            (0x4d2348, '000a0000c84813a2'),
+            (0x3c54d6, '421800421cfaa25080'),
+            (0x3c5605, '4220004218305080'),
+        ):
+            if not main.startswith(bytes.fromhex(expected), pos):
+                raise ValueError('Unexpected E145 video memory manager')
     if version < (1, 0, 6):
         menu_labels = ('OFF', 'ON')
     else:
@@ -161,7 +176,9 @@ def changes(main, resource, digest, *, version=(1, 0, 9)):
         art.append((offset, bytes(resource[offset:offset+len(badge)]), badge))
     for i, label in enumerate(labels):
         offset = ART + 4096*i
-        add_badge(offset, label, i)
+        add_badge(offset, label, i, 1024 if video else 2048)
+        if video and i < 3:
+            add_badge(offset + 1024, f'L{i+5}', 7, 1024)
         if version >= (1, 0, 8):
             # Second half of each slot, M badge format for all ten reasons.
             add_badge(offset + 2048, f'E{i}', 7)

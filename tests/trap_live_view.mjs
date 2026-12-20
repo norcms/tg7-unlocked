@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { testVideoPool } from './trap_video_pool.mjs';
 
 const pool = 0xac869340, block = 0x8f2c00;
 const pitch = 3840;
@@ -19,10 +20,10 @@ function target(sigma, shift, exposure) {
 
 // Run the OEM still-image request builder. Stop at the display API before
 // the panel and VSC services. Use only the validated image fields below.
-function buildRequest(out, step, geometry) {
+function buildRequest(out, step, geometry, address) {
   const [x,y,w,h] = geometry;
   const input = Buffer.alloc(128);
-  input.writeUInt32LE(pool,0);
+  input.writeUInt32LE(address,0);
   for (const [i,value] of [1920,1080,x+w/2,y+h/2,w,h].entries())
     input.writeUInt16LE(value,20+i*2);
   input.writeUInt32LE(1,56);
@@ -35,20 +36,20 @@ function buildRequest(out, step, geometry) {
   const r=step('call:@make-through.json');
   assert.equal(r.stop.notation,'0x501634a9');
   const result = Buffer.from(r.reads[0].hex,'hex');
-  assert.deepEqual([0,4,8,12].map(i=>result.readUInt32LE(i)),[1,pool,0,1]);
+  assert.deepEqual([0,4,8,12].map(i=>result.readUInt32LE(i)),[1,address,0,1]);
   assert.deepEqual([40,42,44,46,48,50].map(i=>result.readUInt16LE(i)),[x,y,1920,1080,w,h]);
   result.fill(0,80); // discard the builder's temporary pointers
   return result;
 }
 
-export function liveFrames({ out, step, state, focus }) {
+export function liveFrames({ out, step, state, focus }, video = null) {
   let bank = 0;
   const defaultCrop = focus === 0 ? whole : offset;
-  const native = buildRequest(out, step, defaultCrop);
+  const native = buildRequest(out, step, defaultCrop, video ? video.slots[0] : pool);
   return function frame(blur=0, shift=0, options={}) {
     const geometry = options.crop ?? defaultCrop;
     const [x,y,w,h] = geometry;
-    const base = options.base ?? (pool + block*((bank++) % 4));
+    const base = options.base ?? (video ? video.slots[bank++ % 5] : pool + block*((bank++) % 4));
     const request = Buffer.from(native);
     request.writeUInt32LE(base,4);
     if (options.format !== undefined) request.writeUInt32LE(options.format,12);
@@ -66,7 +67,9 @@ export function liveFrames({ out, step, state, focus }) {
         for (let dy=-1; dy<=1; dy++) {
           const line = Buffer.alloc(200, options.chroma ?? 128);
           for (let i=-50; i<50; i++) line[2*(i+50)] = luma(i,j+dy);
-          mem.push([centre + (j+dy)*pitch - 100,line.toString('hex')]);
+          const at = centre + (j+dy)*pitch - 100;
+          if (video) video.write(at,line);
+          else mem.push([at,line.toString('hex')]);
         }
         for (let i=-46; i<=46; i+=4) {
           expected[row%3] += Math.abs(luma(i-1,j)-luma(i+1,j)) +
@@ -118,6 +121,8 @@ export function testLiveView(ctx) {
     assert.equal(item.reason,code,name);
     release();
   };
+  // Replay the video path on the archived 1.0.9 fill-flash build as a control.
+  if (ctx.videoPool || flash === 'fill') testVideoPool(ctx,liveFrames,start,fail);
   start();
   frame();
   frame(0,0.04);

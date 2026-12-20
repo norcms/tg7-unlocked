@@ -17,11 +17,11 @@
 
 ### 1. 下載韌體
 
-目前版本為 **Norris 1.0.9**（[查看更新記錄](#版本更新記錄)）。兩款功能相同，按喜歡的關機畫面選一款即可。
+目前版本為 **Norris 1.0.10**（[查看更新記錄](#版本更新記錄)）。兩款功能相同，按喜歡的關機畫面選一款即可。
 
-| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-3c835aab0c3e.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-ee0bc9eeb981.zip) |
+| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-dad11aa53438.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-04c9c8a60fcd.zip) |
 |:---:|:---:|
-| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-3c835aab0c3e-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-ee0bc9eeb981-22.jpg) |
+| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-dad11aa53438-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-04c9c8a60fcd-22.jpg) |
 
 ### 2. 複製更新檔
 
@@ -55,7 +55,8 @@
 
 | Norris 版本 | 新功能與改動 |
 |---|---|
-| **1.0.9** | Trap Focus 在 AF 鎖焦後收不到對焦數據時，會嘗試用取景畫面中央的清晰度判斷合焦，並新增 [`L1` 至 `L4` 診斷代碼](analysis/trap-focus/1.0.9/README.md)。 |
+| **1.0.10** | 針對 AF 鎖焦後的 `L2`，Trap Focus 新增另一種取景影像讀取方式及 [`L5` 至 `L7` 診斷代碼](analysis/trap-focus/1.0.10/README.md)。 |
+| 1.0.9 | Trap Focus 在 AF 鎖焦後收不到對焦數據時，會嘗試用取景畫面中央的清晰度判斷合焦，並新增 [`L1` 至 `L4` 診斷代碼](analysis/trap-focus/1.0.9/README.md)。 |
 | 1.0.8 | Trap Focus 改按對焦區域取樣，初次取樣失敗會重試，並新增 `E0` 至 `E9` 診斷代碼。 |
 | 1.0.7 | Trap Focus 支援先用 AF 或超微距 AF 鎖焦，再半按快門等候拍攝。 |
 | 1.0.6 | 在單張／連拍選單加入獨立的 **TF** 選項，放在「單張」右邊。 |

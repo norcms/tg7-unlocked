@@ -6,7 +6,8 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [repo, mf, af, variant] = process.argv.slice(2);
-assert(repo && mf && af, 'node tests/trap_badges.mjs OM_EMU_DIR OFF_STANDARD_DIR MANUAL_AF_LOCK_DIR');
+assert(repo && mf && af, 'node tests/trap_badges.mjs OM_EMU_DIR OFF_STANDARD_DIR MANUAL_AF_LOCK_DIR [live|video]');
+const live = variant === 'live' || variant === 'video';
 const { png_rgb } = await import(pathToFileURL(resolve(repo, 'emu/checks/lib/playhttp.mjs')));
 const glyphs = {
   E:'74647', R:'65655', F:'74644', L:'44447', T:'72222', '+':'02720', '*':'05250',
@@ -41,13 +42,16 @@ for (const focus of ['manual-af-', 'manual-super-af-']) {
   check(af, focus + 'prearm-only', 'E1');
   check(af, focus + 'recovered-ref', 'REF');
   check(af, focus + 'changed-area', 'E9');
-  if (variant === 'live') {
-    check(af, focus + 'lv-reference', 'REF');
-    check(af, focus + 'lv-waiting', 'TF+');
-    check(af, focus + 'lv-requested', 'TF*');
+  const sources = variant === 'video' ? ['lv-', 'video-'] : live ? ['lv-'] : [];
+  for (const source of sources) {
+    check(af, focus + source + 'reference', 'REF');
+    check(af, focus + source + 'waiting', 'TF+');
+    check(af, focus + source + 'requested', 'TF*');
   }
 }
-if (variant === 'live') {
-  for (const [i,name] of ['format','range','crop','flat'].entries())
+if (live) {
+  const codes = ['format','range','crop','flat'];
+  if (variant === 'video') codes.push('busy','window-error','inactive');
+  for (const [i,name] of codes.entries())
     check(af, 'manual-af-lv-' + name, 'L' + (i+1));
 }
