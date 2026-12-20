@@ -8,7 +8,7 @@
 
 使用 **MF 或超微距 MF** 拍照時，可在「輔助手動對焦」將「峰值」設為開、「放大」設為關，讓峰值輪廓在取景時常駐。
 
-**[Trap Focus 合焦自動拍攝（實驗功能）](AGENTS.md#trap-focus-合焦自動拍攝)** 在 M 模式的過片選單有獨立的 **TF** 選項，位於「單張」右邊。可用 MF，或先用 AF 鎖焦再等候拍攝。兩種方式均支援超微距，沿用所選閃燈模式及功率，尚待實機驗證。
+**[Trap Focus 合焦自動拍攝（實驗功能）](AGENTS.md#trap-focus-合焦自動拍攝)** 在 M 模式的過片選單有獨立的 **TF** 選項，位於「單張」右邊。可用 MF，或先用 AF 鎖焦再等候拍攝。兩種方式均支援超微距，沿用所選閃燈模式及功率。新版會在取樣失敗時顯示[診斷代碼](analysis/trap-focus/1.0.8/README.md)，自動拍攝仍待實機驗證。
 
 > [!WARNING]
 > 刷入非官方韌體有風險。若更新失敗，相機可能無法開機（變磚），需要送修。
@@ -19,9 +19,9 @@
 
 兩款功能相同，按喜歡的關機畫面選一款即可。
 
-| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-fed54581ec37.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-04dab2288809.zip) |
+| [下載 OM SYSTEM 純文字版](dist/TG7-E145-Norris-OM-experimental-f3dfd071ff1a.zip) | [下載 Manta V1 插畫版](dist/TG7-E145-Norris-Manta-V1-experimental-43df3c755d17.zip) |
 |:---:|:---:|
-| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-fed54581ec37-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-04dab2288809-22.jpg) |
+| ![OM SYSTEM 純文字版關機畫面](analysis/shutdown/om-f3dfd071ff1a-22.jpg) | ![Manta V1 插畫版關機畫面](analysis/shutdown/manta-43df3c755d17-22.jpg) |
 
 ### 2. 複製更新檔
 

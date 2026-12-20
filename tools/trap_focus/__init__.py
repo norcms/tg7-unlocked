@@ -31,6 +31,9 @@ MENU_SITES = {
 STATE = 0x1f6f60
 ART = 0x2e8208
 FONT = {'T': (7,2,2,2,2), 'F': (7,4,6,4,4),
+        '0': (7,5,5,5,7), '1': (2,6,2,2,7), '2': (7,1,7,4,7),
+        '3': (7,1,7,1,7), '4': (5,5,7,1,1), '5': (7,4,7,1,7),
+        '6': (7,4,7,5,7), '7': (7,1,2,2,2), '8': (7,5,7,5,7), '9': (7,5,7,1,7),
         'A': (2,5,7,5,5), 'L': (4,4,4,4,7),
         'R': (6,5,6,5,5), 'E': (7,4,6,4,7),
         '^': (2,7,2,2,2), '-': (0,0,7,0,0), '?': (7,1,2,0,2),
@@ -101,11 +104,12 @@ def bitmap(resource, label, slot):
     return bytes(out)
 
 
-def changes(main, resource, digest, *, version=(1, 0, 7)):
+def changes(main, resource, digest, *, version=(1, 0, 8)):
     if digest(main) != MAIN or digest(resource) != RES:
         raise ValueError('Expected a Norris 1.0.3 executable and resources')
-    image = json.loads((HERE / 'code.json').read_text())
-    if image['sources'] != sources():
+    current = version >= (1, 0, 8)
+    image = json.loads((HERE / ('code.json' if current else 'code-1.0.7.json')).read_text())
+    if current and image['sources'] != sources():
         raise ValueError('Reassemble the Trap Focus code first')
     # Earlier releases have fixed section addresses and archived controller
     # bytes. 1.0.5 and 1.0.6 shared a controller but had different drive UIs.
@@ -142,10 +146,15 @@ def changes(main, resource, digest, *, version=(1, 0, 7)):
     labels = (*menu_labels, 'TF-', 'TF', '...', 'REF', 'TF+', 'TF?', 'TF*')
     if version >= (1, 0, 7):
         labels += ('AFL',)
-    for i,label in enumerate(labels):
-        offset = ART + 4096*i
-        badge = bitmap(resource, label, i)
-        if len(badge) > 4096 or offset + len(badge) > 0x2e7208 + 0xc120:
+    def add_badge(offset, label, slot):
+        badge = bitmap(resource, label, slot)
+        if len(badge) > 2048 or offset + len(badge) > 0x2e7208 + 0xc120:
             raise ValueError('TF badge too big')
         art.append((offset, bytes(resource[offset:offset+len(badge)]), badge))
+    for i, label in enumerate(labels):
+        offset = ART + 4096*i
+        add_badge(offset, label, i)
+        if current:
+            # Second half of each slot, M badge format for all ten reasons.
+            add_badge(offset + 2048, f'E{i}', 7)
     return edits, art

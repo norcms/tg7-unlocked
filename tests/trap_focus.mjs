@@ -14,8 +14,9 @@ assert(repo && file && ['standard','af-lock'].includes(variant) && ['off','fill'
 const hash = b => createHash('sha256').update(b).digest('hex');
 const bin = readFileSync(file);
 const prefix = hash(bin.subarray(0, 0x5760020));
-const hasAfLock = prefix === 'd9abdc75acd16101fac45bed5bf9f0bc8c3c1c60b91f47779ddb74ed1e289c37';
-assert(variant !== 'af-lock' || hasAfLock, 'AF lock requires Norris 1.0.7');
+const diagnostic = prefix === 'b701beae74811b4c434d5d2d12db391ee4688e8ea3fed1981e4bb01883572986';
+const hasAfLock = diagnostic || prefix === 'd9abdc75acd16101fac45bed5bf9f0bc8c3c1c60b91f47779ddb74ed1e289c37';
+assert(variant !== 'af-lock' || hasAfLock, 'AF lock requires Norris 1.0.7 or later');
 const separate = hasAfLock || prefix === 'd7f25a07bfe984f64ef0dcf2576610b7b2a47d9d6be25d2ff35feab7e3c99da0';
 assert(separate || prefix === '3a2e6449b45936c933d9b861f3dffc701b9f8a82ec70fefa2e33ac0a79663cad' ||
   (flash === 'off' && prefix === '5536389e52cb2a9624ab4216434cd2ca86e3c8f67d6c81c5d638a97d52744ab3'));
@@ -57,13 +58,14 @@ function check(name, expected, screenshot = false) {
 }
 
 let vd = 0;
-function sample(v, light = 4096, frame = ++vd) {
+function sample(v, light = 4096, frame = ++vd, area = 0, layout = 0) {
   const p = 18648;
   const bands = Array.isArray(v) ? v : [v, v-10, v+10];
   // Start immediately after the native movm/add prologue. Stop after the
   // original bank toggle, before signaling the absent hardware worker.
-  const mem = [['scratch+18804', '=scratch'], ...[...bands,light].map((n,i) =>
-    ['scratch+' + (p + 816 + 24*i), '=' + n])];
+  const mem = [['scratch+18804', '=scratch'],
+    ['scratch+22100','='+layout], ['scratch+22104','='+area], ...[...bands,light].map((n,i) =>
+    ['scratch+' + (p + 816 + 24*i + 4*area), '=' + n])];
   writeFileSync(join(out, 'sample.json'), JSON.stringify({
     fn: 0x505b0608, frame: [0xf0,56], regs: { a0: 'scratch+18648', d0: frame, d1: 2 },
     scratch: 24576, mem, read: [['scratch+19673',1]], restore: true, stops: [0x505b0848],
@@ -104,7 +106,7 @@ if (flash !== 'off') {
 }
 if (variant === 'af-lock') {
   const { testAfLock } = await import('./trap_af_lock.mjs');
-  testAfLock({ lab, out, run, step, state, check, get, arm, release, samples, crossing,
+  testAfLock({ lab, out, run, step, state, check, get, arm, release, samples, crossing, sample, diagnostic,
     flash, flashSettings, expected, down, up });
   assert.equal(camapp.release, 0);
 } else if (flash !== 'off') {
@@ -177,8 +179,14 @@ if (variant === 'af-lock') {
   check('held-no-repeat', [1,1,0,4,1,1]);
   release();
   arm();
-  step('wait:1600');
-  check('no-signal', [1,1,0,5,1,0], true);
+  step(diagnostic ? 'wait:3100' : 'wait:1600');
+  const missing = check('no-signal', [1,1,0,5,1,0], true);
+  if (diagnostic) {
+    missing.reason = state(104);
+    missing.ticks = state(52);
+    assert.equal(missing.reason, 0); // no pre-arm data since the previous hold
+    assert.equal(missing.ticks, 12);
+  }
   crossing();
   step('wait:400');
   assert.equal(phase(),5);
@@ -187,8 +195,60 @@ if (variant === 'af-lock') {
   samples(1010, 1001, 300, 310);
   sample(930, 8192);
   step('wait:400');
-  check('light-change', [1,1,0,5,1,0]);
+  const light = check('light-change', [1,1,0,5,1,0], diagnostic);
+  if (diagnostic) {
+    light.reason = state(104);
+    assert.equal(light.reason, 7);
+  }
   release();
+  if (diagnostic) {
+    const failed = (name, code, delay = 3100) => {
+      step('wait:' + delay);
+      const result = check(name, [1,1,0,5,1,0], true);
+      result.reason = state(104);
+      result.ticks = state(52);
+      assert.equal(result.reason, code, name);
+      assert.deepEqual(result.s2, []);
+      crossing();
+      assert.equal(phase(), 5);
+      release();
+    };
+    arm();
+    sample(1000);
+    sample(1010,4096,vd);
+    samples(1000,1000);
+    failed('duplicate', 2);
+    arm();
+    samples(1000,[900,0,950],[0,0,0]);
+    failed('weak-detail', 3);
+    arm();
+    sample(1000,255);
+    failed('weak-light', 4);
+    arm();
+    samples(1000,700,500,1010);
+    failed('unstable-pairs', 5);
+    arm();
+    samples(1000,1010);
+    failed('lost-after-ref', 6, 1800);
+    arm();
+    sample(1000,4096,undefined,0,32);
+    assert.equal(state(104), 9);
+    sample(1000,4096,undefined,3);
+    failed('unsupported-area', 9);
+    arm();
+    sample(1000);
+    step('wait:1400');
+    sample(1010);
+    assert.equal(phase(), 1); // do not use the old first sample
+    sample(1020);
+    assert.equal(phase(), 2);
+    for (let i=0; i<35 && state(8); i++) {
+      sample(1000+i);
+      step('wait:550');
+    }
+    assert.equal(state(52), 60);
+    failed('overall-timeout', 8, 400);
+  }
   arm();
   sample(1000);
   sample(990,4096,vd);

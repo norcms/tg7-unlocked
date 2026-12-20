@@ -46,6 +46,7 @@ for edition in om manta; do
         node tests/trap_focus.mjs "$OM" "$work/$edition.BIN" "$work/$edition-trap" "$flash"
         node tests/trap_focus.mjs "$OM" "$work/$edition.BIN" "$work/$edition-trap" "$flash" af-lock
     done
+    node tests/trap_badges.mjs "$OM" "$work/$edition-trap" "$work/$edition-trap"
     node tests/flash_controls.mjs "$OM" "$work/$edition.BIN" M fill
 done
 ```
@@ -77,7 +78,7 @@ done
 
 ### Trap Focus 合焦自動拍攝
 
-Norris 1.0.7 的 [OM](dist/TG7-E145-Norris-OM-experimental-fed54581ec37.zip)（`fed54581ec37`）及 [Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-04dab2288809.zip)（`04dab2288809`）均為實驗版。只完成離線測試。真機在半按時能否持續提供清晰度數據，以及收到快門請求後能否成功曝光和寫卡，均未確認。
+Norris 1.0.8 的 [OM](dist/TG7-E145-Norris-OM-experimental-f3dfd071ff1a.zip)（`f3dfd071ff1a`）及 [Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-43df3c755d17.zip)（`43df3c755d17`）均為實驗版。使用者在 1.0.7 實機見到 `AFL`，再次半按立即出現 `TF?`，未見 `REF`。1.0.8 改用原廠區域索引選取讀數，建立參考值前可短暫重試。只完成離線測試，尚未確認鎖焦後有連續數據、能曝光或寫卡。
 
 1. 轉盤選 A 進入 M。按 → 選擇閃燈模式。需要每張都閃可選強制閃光或手動閃光，等閃燈回電後再半按。按 ↓ 開啟單張／連拍選單。若 ↑ ↓ 正用於調焦，先長按 OK 離開調焦操作。
 2. 用 ← → 或主撥輪選中「單張」右邊的 **TF**，標題會顯示 **Trap Focus**。按 OK 啟用。要關閉，選回「單張」或其他過片模式，按 OK 確認。轉離 M 也會關閉。原有七個選項全部保留，向右捲動可見 Pro Capture。
@@ -85,9 +86,9 @@ Norris 1.0.7 的 [OM](dist/TG7-E145-Norris-OM-experimental-fed54581ec37.zip)（`
    - **AF 或超微距 AF**　半按快門對焦，合焦後保持半按並按 OK 鎖焦。完全放開快門，等左下角 M 下方顯示 `AFL`，再半按並保持，等候 `REF`。第一次半按只用於對焦。按 OK 解除鎖焦後，TF 會停止等候。若仍顯示 `TF-`，表示尚未就緒。見[原廠手冊第 63 頁](https://download.omsystem.com/pages/inst/tg7/manual_tg7_CHT.pdf#page=63)及[1.0.7 的模擬畫面和測試限制](analysis/trap-focus/1.0.7/README.md)。
    - **MF 或超微距 MF**　確認取景顯示 `TF`。手動對清楚後半按並保持，等候 `REF`。不用先按 OK 鎖焦。
 4. 保持焦距和照明，前後移動相機。目標離焦後顯示 `TF+`，再次清晰時會嘗試拍一張。`TF*` 表示已嘗試送出快門請求。以回放確認相片。放開快門會取消等候，再次半按可重新取樣。手動全按會取消本輪自動觸發。
-5. 若顯示 `TF?`，本輪已取消。原因可能是沒有收到新數據、樣本無效、亮度改變太大或等候逾時。先用固定燈光及印有細字的測試卡確認行為。高反差背景也可能誤觸，拍攝前請確認環境適合自動拍照。
+5. 若顯示 [`E0` 至 `E9`](analysis/trap-focus/1.0.8/README.md)，本輪已取消。先記下代碼，再放開快門。第一次見到 `AFL` 後的結果最有用。用固定燈光對準有細字的測試卡，見到 `REF` 才移動。高反差背景也可能誤觸，拍攝前請確認環境適合自動拍照。
 
-1.0.5 移除 1.0.4 的關閃限制。Trap Focus 只提交一次快門請求，沿用原廠閃燈控制。自動閃光由相機決定是否放電。未驗證實體回電、放電及外置燈同步。1.0.7 的鎖焦測試直接呼叫原廠 OK 處理程式，另以模擬輸入代替鎖定狀態和光學數據。沒有實機驗證按鍵至拍攝的完整流程。
+1.0.5 移除 1.0.4 的關閃限制。Trap Focus 只提交一次快門請求，沿用原廠閃燈控制。自動閃光由相機決定是否放電。未驗證實體回電、放電及外置燈同步。1.0.7 及 1.0.8 的鎖焦測試直接呼叫原廠 OK 處理程式，另以模擬輸入代替鎖定狀態和光學數據。沒有實機驗證按鍵至拍攝的完整流程。
 
 [獨立選項的畫面及測試](analysis/trap-focus/1.0.6/README.md) · [閃燈測試及記錄](analysis/trap-focus/1.0.5/README.md) · [研究存檔](analysis/trap-focus/README.md)
 
@@ -138,6 +139,8 @@ TG‑7 使用者回報，過往成功使用 SD 卡更新時，機身前方 LED �
 | [1.0.5 Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-e59d38061a40.zip) | 支援開閃，於「單張」按 ↑ 切換 TF | `e59d38061a40` |
 | [1.0.6 OM](dist/TG7-E145-Norris-OM-experimental-289523824396.zip) | 獨立 TF 選項，限手動對焦 | `289523824396` |
 | [1.0.6 Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-760908c7de47.zip) | 獨立 TF 選項，限手動對焦 | `760908c7de47` |
+| [1.0.7 OM](dist/TG7-E145-Norris-OM-experimental-fed54581ec37.zip) | 首版 AF 鎖焦，曾回報鎖焦後顯示 TF? | `fed54581ec37` |
+| [1.0.7 Manta V1](dist/TG7-E145-Norris-Manta-V1-experimental-04dab2288809.zip) | 首版 AF 鎖焦，與 OM 共用相同取樣流程 | `04dab2288809` |
 
 ### 還原原廠韌體
 

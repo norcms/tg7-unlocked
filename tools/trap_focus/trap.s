@@ -25,6 +25,11 @@
 .equ ACTIVE,   76
 .equ LASTB,    80
 .equ BOUND_FOCUS, 100
+.equ REASON,   104
+.equ PREARM,   108
+.equ AREA,     112
+.equ FIRST_TICK, 116
+.equ REF_LIMIT, 12  # GUI polls, not frames or seconds
 
 .section .keys,"ax"
 .global key_entry
@@ -64,6 +69,12 @@ half_down:
     mov d1,(STREAK,a0)
     mov d1,(MISSED,a0)
     mov d1,(LAST1,a0)
+    # Distinguish a silent FCS path from callbacks seen only before S1.
+    # PREARM never provides an optical sample for the new press.
+    mov (PREARM,a0),d1
+    mov d1,(REASON,a0)
+    clr d1
+    mov d1,(PREARM,a0)
     mov -1,d1
     mov d1,(LASTVD,a0)
     mov (SERIAL,a0),d1
@@ -82,25 +93,51 @@ sensor_entry:
     mov S,a0
     mov (ARM,a0),d0
     cmp 1,d0
+    beq armed_sample
+    mov (ENABLE,a0),d0
+    cmp 1,d0
     bne sensor_done
+    mov (HOLD,a0),d1
+    cmp 0,d1
+    bne sensor_done
+    mov d0,(PREARM,a0)
+    bra sensor_done
+armed_sample:
     mov (20,sp),a1
     movhu (36,sp),d0
     mov (LASTVD,a0),d1
     cmp d0,d1
     beq sensor_done
     mov d0,(LASTVD,a0)
-    # Standard AF area H1/H2/H3 and brightness from the existing FCS block.
+    # OEM 5af5c8 copies three words per band. 5af690 selects a word
+    # by workspace+22104. The callback base is workspace+18648. Never
+    # index the inline block as a grid or mix different areas in one hold.
+    movbu (3452,a1),d0
+    btst 32,d0
+    bne wrong_area
+    movbu (3456,a1),d0
+    cmp 3,d0
+    bcc wrong_area
+    mov (PHASE,a0),d1
+    cmp 0,d1
+    beq set_area
+    mov (AREA,a0),d1
+    cmp d0,d1
+    bne wrong_area
+set_area:
+    mov d0,(AREA,a0)
+    asl2 d0
+    add d0,a1
     mov (816,a1),d2
     mov (840,a1),d3
     mov (864,a1),a2
     mov (888,a1),a3
+    mov 3,d1
     cmp 64,d2
     bcs invalid
     cmp 64,d3
     bcs invalid
     cmp 64,a2
-    bcs invalid
-    cmp 256,a3
     bcs invalid
     cmp 0,d2
     blt invalid
@@ -108,6 +145,9 @@ sensor_entry:
     blt invalid
     cmp 0,a2
     blt invalid
+    mov 4,d1
+    cmp 256,a3
+    bcs invalid
     cmp 0,a3
     blt invalid
     # Identical buffers cannot count as consecutive confirmations.
@@ -130,11 +170,24 @@ fresh:
     mov a3,(LASTB,a0)
     mov (PHASE,a0),d1
     cmp 0,d1
+    beq candidate
+    cmp 1,d1
     bne compare_sample
+    # Never confirm an old candidate just because startup has more time.
+    mov (TICKS,a0),d0
+    mov (FIRST_TICK,a0),d1
+    sub d1,d0
+    cmp 5,d0
+    bcs compare_sample
+candidate:
+    mov (TICKS,a0),d0
+    mov d0,(FIRST_TICK,a0)
     mov d2,(REF1,a0)
     mov d3,(REF2,a0)
     mov a2,(REF3,a0)
     mov a3,(LIGHT,a0)
+    mov 2,d1
+    mov d1,(REASON,a0)
     mov 1,d1
     bra publish
 compare_sample:
@@ -144,11 +197,11 @@ compare_sample:
     lsr 3,d1
     sub d1,d0
     cmp d0,a3
-    bcs invalid
+    bcs light_changed
     add d1,d0
     add d1,d0
     cmp d0,a3
-    bhi invalid
+    bhi light_changed
     # Two out of three bands. Low is <= 5/8, high is >= 7/8.
     clr d2
     clr d3
@@ -163,6 +216,16 @@ band:
     sub d1,d0
     cmp d0,a3
     bcs maybe_low
+    # During acquisition require agreement in both directions. Once REF
+    # is established an even sharper returning subject still counts.
+    mov (PHASE,a0),a1
+    cmp 1,a1
+    bne high
+    add d1,d0
+    add d1,d0
+    cmp d0,a3
+    bhi next_band
+high:
     inc d2
     bra next_band
 maybe_low:
@@ -180,7 +243,7 @@ next_band:
     bne after_reference
     # Confirm the reference before allowing a departure.
     cmp 2,d2
-    bcs invalid
+    bcs unstable
     mov 2,d1
     bra reset_streak
 after_reference:
@@ -213,7 +276,28 @@ publish:
     inc d0
     mov d0,(SERIAL,a0)
     bra sensor_done
+wrong_area:
+    mov 9,d1
+    bra invalid
+light_changed:
+    mov (PHASE,a0),d1
+    cmp 2,d1
+    bcs unstable
+    mov 7,d1
+    bra invalid
+unstable:
+    mov 5,d1
 invalid:
+    # Retry only during acquisition. A rejected pair cannot contribute
+    # either member to a reference. An established reference never moves.
+    mov d1,(REASON,a0)
+    mov (PHASE,a0),d0
+    cmp 2,d0
+    bcc abort_sensor
+    clr d0
+    mov d0,(PHASE,a0)
+    bra sensor_done
+abort_sensor:
     clr d0
     mov d0,(ARM,a0)
     mov 5,d0
@@ -419,6 +503,7 @@ drive_entry:
     mov d1,(S+HOLD)
     mov d1,(S+PHASE)
     mov d1,(S+ELIGIBLE)
+    mov d1,(S+PREARM)
     mov (S+CURSOR),d0
     cmp 1,d0
     bne save_choice
@@ -523,6 +608,12 @@ committed_icon:
     bra draw_done
 failed_icon:
     mov 0xa337fa28,a1
+    mov (S+REASON),d2
+    cmp 9,d2
+    bhi draw_done
+    asl 12,d2
+    mov 0xa3379228,a1
+    add d2,a1
     bra draw_done
 shot_icon:
     mov 0xa3380a28,a1
@@ -621,7 +712,13 @@ remember_focus:
     inc d0
     mov d0,(TICKS,a2)
     cmp 60,d0
-    bcc timeout
+    bcc expired
+    cmp REF_LIMIT,d0
+    bcs poll_serial
+    mov (PHASE,a2),d0
+    cmp 2,d0
+    bcs timeout
+poll_serial:
     mov (SERIAL,a2),d3
     mov (RECENT,a2),d1
     cmp d3,d1
@@ -630,7 +727,7 @@ remember_focus:
     inc d0
     mov d0,(MISSED,a2)
     cmp 5,d0
-    bcc timeout
+    bcc check_gap
     bra finished
 updated:
     mov d3,(RECENT,a2)
@@ -643,6 +740,8 @@ updated:
     call raw_key,[d2,d3,a2,a3],24
     cmp 0,d0
     bne disarm
+    .global final_s2_entry
+final_s2_entry:
     mov 257,d0
     call raw_key,[d2,d3,a2,a3],24
     cmp 1,d0
@@ -683,6 +782,16 @@ final_checks:
     mov 0,a0
     call post_key,[d2,d3,a2],16
     bra finished
+check_gap:
+    mov (PHASE,a2),d0
+    cmp 2,d0
+    bcs finished
+    mov 6,d0
+    bra set_reason
+expired:
+    mov 8,d0
+set_reason:
+    mov d0,(REASON,a2)
 timeout:
     clr d0
     mov d0,(ARM,a2)

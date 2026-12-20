@@ -1,0 +1,370 @@
+{
+  "sha256": "43df3c755d179031a4ddef9922497f83cfb76d8f761c53fbefab05b8276254df",
+  "scope": "E145 OM-Emu. Synthetic FCS inputs and native S2 queue. No physical exposure.",
+  "checks": [
+    {
+      "name": "drive-off",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "5772f04cde56a875"
+    },
+    {
+      "name": "drive-on",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "836afa79eff98541"
+    },
+    {
+      "name": "af-blocked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "7f2ffed2b691984a"
+    },
+    {
+      "name": "super-mf",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "3a7253886afe64c6"
+    },
+    {
+      "name": "reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "c8e7584b525cfaec"
+    },
+    {
+      "name": "waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "7efb7f65ead0dca2"
+    },
+    {
+      "name": "single-spike",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "7efb7f65ead0dca2"
+    },
+    {
+      "name": "requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "600907219303e02b"
+    },
+    {
+      "name": "held-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "600907219303e02b"
+    },
+    {
+      "name": "no-signal",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "205209b8a7a2f19e",
+      "reason": 0,
+      "ticks": 12
+    },
+    {
+      "name": "light-change",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "8e348c22214901ba",
+      "reason": 7
+    },
+    {
+      "name": "duplicate",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "e1e91a4fc40efb92",
+      "reason": 2,
+      "ticks": 12
+    },
+    {
+      "name": "weak-detail",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "2123a8e76bfea473",
+      "reason": 3,
+      "ticks": 12
+    },
+    {
+      "name": "weak-light",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "e57f2fa5e8ffc3e5",
+      "reason": 4,
+      "ticks": 12
+    },
+    {
+      "name": "unstable-pairs",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "8f90c3becbe49549",
+      "reason": 5,
+      "ticks": 12
+    },
+    {
+      "name": "lost-after-ref",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "069f239637c5b3ac",
+      "reason": 6,
+      "ticks": 6
+    },
+    {
+      "name": "unsupported-area",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "b25ff117826d6d28",
+      "reason": 9,
+      "ticks": 12
+    },
+    {
+      "name": "overall-timeout",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "d4a3caab71114d67",
+      "reason": 8,
+      "ticks": 60
+    },
+    {
+      "name": "stale-and-noise",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "45cd2d319f78b4be"
+    },
+    {
+      "name": "cancel-before-poll",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "5b7c6970c0e298b9"
+    },
+    {
+      "name": "manual-priority",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "5b7c6970c0e298b9"
+    },
+    {
+      "name": "ordinary-mf",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "be1c77d0ff1194ca"
+    },
+    {
+      "name": "switch-off",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "04fecec6da818902"
+    },
+    {
+      "name": "off-stays-off",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "04fecec6da818902"
+    },
+    {
+      "name": "continuous-unchanged",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "fa9756d838bdb6bd"
+    },
+    {
+      "name": "mode-exit",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "5b695d34b206006d"
+    }
+  ]
+}

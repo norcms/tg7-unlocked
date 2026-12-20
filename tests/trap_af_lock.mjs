@@ -3,11 +3,11 @@
 // Supply only the missing shooting-service state, lock type and sensor flag.
 // Never inject the accepted-request latch, TF state or incoming shutter keys.
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export function testAfLock({ lab, out, run, step, state, check, get, arm, release,
-  samples, crossing, flash, flashSettings, expected, down, up }) {
+  samples, crossing, sample, diagnostic, flash, flashSettings, expected, down, up }) {
   const accepted = 0x61a3d068, type = 0x61a33c94, live = 0x61cd4f64;
   const initial = lab.sim.u32(live);
   const mask = 0x20002000;
@@ -33,7 +33,11 @@ export function testAfLock({ lab, out, run, step, state, check, get, arm, releas
   let dropAtCheck = false;
   // Final physical S2 query in poll. Simulate losing the lock between
   // eligibility and release to verify the second check in the compiled BIN.
-  lab.observe(0x50ac42d1, () => {
+  const finalS2 = diagnostic
+    ? JSON.parse(readFileSync(new URL('../tools/trap_focus/code.json', import.meta.url)))
+        .symbols.final_s2_entry - 0x60021020 + 0x50000000
+    : 0x50ac42d1;
+  lab.observe(finalS2, () => {
     if (!dropAtCheck) return;
     dropAtCheck = false;
     status(0);
@@ -48,7 +52,7 @@ export function testAfLock({ lab, out, run, step, state, check, get, arm, releas
     const name = flash + (focus ? '-super-af-' : '-af-');
     const capture = (label, values, pic=false) => {
       const item = check(name+label, values, pic);
-      assert.deepEqual(item.s2, label === 'requested' ? [down,up] : [], label);
+      assert.deepEqual(item.s2, ['requested','recovered-request'].includes(label) ? [down,up] : [], label);
       item.lock = [lab.sim.u32(accepted),lab.sim.u32(type),lab.sim.u32(live) & mask,isLocked()];
       assert.deepEqual(flashSettings(),expected);
       assert.equal(get(25),focus);
@@ -73,6 +77,57 @@ export function testAfLock({ lab, out, run, step, state, check, get, arm, releas
     capture('still-first-press',blocked);
     release();
     capture('locked',ready,true);
+    if (diagnostic && flash === 'manual') {
+      const failure = (label, code, delay = 3100) => {
+        step('wait:' + delay);
+        const result = capture(label, [1,1,0,5,1,0], true);
+        result.reason = state(104);
+        result.ticks = state(52);
+        assert.equal(result.reason, code, label);
+        assert.equal(state(8), 0);
+        release();
+      };
+      // First AF scan supplied callbacks. The second press gets none.
+      arm();
+      failure('prearm-only', 1);
+      arm();
+      failure('silent', 0);
+      arm();
+      samples(0, 1000, 700);
+      assert.equal(state(12), 0);
+      assert.equal(state(104), 5);
+      assert.equal(state(8), 1);
+      step('wait:1100');
+      assert(state(52) >= 5 && state(52) < 12);
+      assert.equal(state(8), 1);
+      // Supply only the selected slot. A blank slot zero cannot authorize S2.
+      const area = focus === 0 ? 1 : 2;
+      const feed = (...values) => values.forEach(v => sample(v,4096,undefined,area));
+      feed(1000);
+      assert.equal(state(12), 1);
+      feed(1010);
+      step('wait:350');
+      capture('recovered-ref',[1,1,1,2,1,0],true);
+      assert.equal(state(112), area);
+      feed(300, 330, 980, 990);
+      step('wait:400');
+      capture('recovered-request',[1,1,0,4,1,1]);
+      release();
+      arm();
+      samples(1000,1010,300,330);
+      sample(990,4096,undefined,area);
+      samples(990,995);
+      failure('changed-area',9,400);
+      arm();
+      sample(1000,2048);
+      sample(1002,4096);
+      assert.equal(state(12), 0);
+      assert.equal(state(104), 5);
+      samples(1000,1010);
+      step('wait:350');
+      capture('settled-light',[1,1,1,2,1,0]);
+      release();
+    }
     // The original getter can report either bit, but needs the right type.
     write(type,2);
     step('wait:400');
