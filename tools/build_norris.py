@@ -11,12 +11,13 @@ import zipfile
 from pathlib import Path
 
 if __package__:
-    from . import analyze as oe, build_a_to_m as base, build_manta as manta, mf_peaking
+    from . import analyze as oe, build_a_to_m as base, build_manta as manta, mf_peaking, trap_focus
 else:
     import analyze as oe
     import build_a_to_m as base
     import build_manta as manta
     import mf_peaking
+    import trap_focus
 
 
 MANIFEST = oe.ROOT / "norris.json"
@@ -105,6 +106,13 @@ def build_pair(version):
             base.update(image, 0, base.MAIN_END, main, mf_peaking.changes(main))
             (_, decoded), = oe.components(image[:base.MAIN_END])
             oe.require(decoded == main, "MF code round-trip failed")
+            if parts >= (1, 0, 4):
+                (_, gui), = oe.components(image[base.MAIN_END:base.RES_END])
+                code, art = trap_focus.changes(main, gui, oe.sha, version=parts)
+                base.update(image, 0, base.MAIN_END, main, code)
+                base.update(image, base.MAIN_END, base.RES_END, gui, art)
+                (_, check_main), (_, check_gui) = oe.components(image[:base.RES_END])
+                oe.require(check_main == main and check_gui == gui, "TF round-trip failed")
     oe.require(pair["om"][0][:manta.START] == pair["manta"][0][:manta.START],
                "Edition code or settings do not match")
     return pair

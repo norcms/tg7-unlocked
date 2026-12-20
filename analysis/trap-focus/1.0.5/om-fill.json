@@ -1,0 +1,138 @@
+{
+  "sha256": "7151a2226bf50b4927e6f244eb71536f9292f368eace4687a6c0e03b38c42408",
+  "scope": "E145 OM-Emu. Synthetic FCS inputs and native S2 queue. No physical exposure.",
+  "checks": [
+    {
+      "name": "fill-super-mf-ready",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "0ce077162f1b3ba9"
+    },
+    {
+      "name": "fill-super-mf-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "30b1cc8f789f6d7a",
+      "flashSettings": [
+        5,
+        5,
+        10,
+        10,
+        1,
+        1
+      ],
+      "halfPressFlash": [
+        1
+      ]
+    },
+    {
+      "name": "fill-super-mf-held",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "30b1cc8f789f6d7a"
+    },
+    {
+      "name": "fill-super-mf-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "fe19e12500776baf"
+    },
+    {
+      "name": "fill-mf-ready",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "4d985fa56ea81796"
+    },
+    {
+      "name": "fill-mf-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "d32a9e8a947fc232",
+      "flashSettings": [
+        5,
+        5,
+        10,
+        10,
+        1,
+        1
+      ],
+      "halfPressFlash": [
+        1
+      ]
+    },
+    {
+      "name": "fill-mf-held",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "d32a9e8a947fc232"
+    },
+    {
+      "name": "fill-mf-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "653709bf8f9c9992"
+    }
+  ]
+}

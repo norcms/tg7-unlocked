@@ -1,0 +1,138 @@
+{
+  "sha256": "e59d38061a406768038ad70fb0a2fd0b40453cc7cb7b32c52ead832f0425390c",
+  "scope": "E145 OM-Emu. Synthetic FCS inputs and native S2 queue. No physical exposure.",
+  "checks": [
+    {
+      "name": "manual-super-mf-ready",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "fc1be99c1ec6bf0e"
+    },
+    {
+      "name": "manual-super-mf-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "79b778b763e1d2fd",
+      "flashSettings": [
+        28,
+        28,
+        13,
+        13,
+        1,
+        1
+      ],
+      "halfPressFlash": [
+        1
+      ]
+    },
+    {
+      "name": "manual-super-mf-held",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "79b778b763e1d2fd"
+    },
+    {
+      "name": "manual-super-mf-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "0884370acbf84e1c"
+    },
+    {
+      "name": "manual-mf-ready",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "e45eb76e96aab96f"
+    },
+    {
+      "name": "manual-mf-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "fdba69ce4ccf7bac",
+      "flashSettings": [
+        28,
+        28,
+        13,
+        13,
+        1,
+        1
+      ],
+      "halfPressFlash": [
+        1
+      ]
+    },
+    {
+      "name": "manual-mf-held",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "fdba69ce4ccf7bac"
+    },
+    {
+      "name": "manual-mf-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "3c7651805f2fa227"
+    }
+  ]
+}

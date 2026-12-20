@@ -1,0 +1,138 @@
+{
+  "sha256": "e59d38061a406768038ad70fb0a2fd0b40453cc7cb7b32c52ead832f0425390c",
+  "scope": "E145 OM-Emu. Synthetic FCS inputs and native S2 queue. No physical exposure.",
+  "checks": [
+    {
+      "name": "auto-super-mf-ready",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "33184fad00d4b0dc"
+    },
+    {
+      "name": "auto-super-mf-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "14fb0174be679cd0",
+      "flashSettings": [
+        0,
+        0,
+        10,
+        10,
+        1,
+        1
+      ],
+      "halfPressFlash": [
+        0
+      ]
+    },
+    {
+      "name": "auto-super-mf-held",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "14fb0174be679cd0"
+    },
+    {
+      "name": "auto-super-mf-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "0730d4adf3154c25"
+    },
+    {
+      "name": "auto-mf-ready",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "d2b2cb9f2614f77f"
+    },
+    {
+      "name": "auto-mf-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "898d0445b672e2d3",
+      "flashSettings": [
+        0,
+        0,
+        10,
+        10,
+        1,
+        1
+      ],
+      "halfPressFlash": [
+        0
+      ]
+    },
+    {
+      "name": "auto-mf-held",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "898d0445b672e2d3"
+    },
+    {
+      "name": "auto-mf-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "65bad73ef2e91fe6"
+    }
+  ]
+}

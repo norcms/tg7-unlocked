@@ -1,0 +1,726 @@
+# E145, main build 1103. All pointers are run-time addresses.
+# Shared words occupy the last 128 bytes of section 1's copied padding.
+# Use the uncached alias, as for the existing UI_IN flags.
+.am33
+.equ S,        0xa0217f80
+.equ ENABLE,   0
+.equ HOLD,     4
+.equ ARM,      8
+.equ PHASE,    12
+.equ SERIAL,   16
+.equ RECENT,   20
+.equ MISSED,   24
+.equ STREAK,   28
+.equ REF1,     32
+.equ REF2,     36
+.equ REF3,     40
+.equ LIGHT,    44
+.equ LASTVD,   48
+.equ TICKS,    52
+.equ ELIGIBLE, 56
+.equ SHOT,     60
+.equ LAST1,    64
+.equ LAST2,    68
+.equ LAST3,    72
+.equ ACTIVE,   76
+.equ LASTB,    80
+.equ BOUND_FOCUS, 100
+
+.section .keys,"ax"
+.global key_entry
+key_entry:
+    mov d0,d2
+    mov S,a0
+    mov (ENABLE,a0),d1
+    cmp 1,d1
+    bne keys_done
+    cmp 0x02000100,d2
+    beq half_down
+    # A real full press, zoom, release, or another input cancels the wait.
+    clr d1
+    mov d1,(HOLD,a0)
+    mov d1,(ARM,a0)
+    mov d1,(PHASE,a0)
+    mov d1,(SHOT,a0)
+    cmp 0x02010100,d2
+    beq keys_done
+    mov d1,(ELIGIBLE,a0)
+    cmp 0x02021901,d2
+    bne keys_done
+    mov d1,(ENABLE,a0)
+    bra keys_done
+half_down:
+    mov (HOLD,a0),d1
+    cmp 0,d1
+    bne keys_done
+    mov (ELIGIBLE,a0),d1
+    cmp 1,d1
+    bne keys_done
+    mov d1,(HOLD,a0)
+    clr d1
+    mov d1,(SHOT,a0)
+    mov d1,(TICKS,a0)
+    mov d1,(PHASE,a0)
+    mov d1,(STREAK,a0)
+    mov d1,(MISSED,a0)
+    mov d1,(LAST1,a0)
+    mov -1,d1
+    mov d1,(LASTVD,a0)
+    mov (SERIAL,a0),d1
+    mov d1,(RECENT,a0)
+    mov 1,d1
+    mov d1,(ARM,a0)
+keys_done:
+    movbu (0xa21c2754),d1
+    jmp key_return
+
+.section .sensor,"ax"
+.global sensor_entry
+# This callback is a producer only. No stack growth, waiting, motor commands,
+# hardware writes or UI calls. Preserve the original counter update and post.
+sensor_entry:
+    mov S,a0
+    mov (ARM,a0),d0
+    cmp 1,d0
+    bne sensor_done
+    mov (20,sp),a1
+    movhu (36,sp),d0
+    mov (LASTVD,a0),d1
+    cmp d0,d1
+    beq sensor_done
+    mov d0,(LASTVD,a0)
+    # Standard AF area H1/H2/H3 and brightness from the existing FCS block.
+    mov (816,a1),d2
+    mov (840,a1),d3
+    mov (864,a1),a2
+    mov (888,a1),a3
+    cmp 64,d2
+    bcs invalid
+    cmp 64,d3
+    bcs invalid
+    cmp 64,a2
+    bcs invalid
+    cmp 256,a3
+    bcs invalid
+    cmp 0,d2
+    blt invalid
+    cmp 0,d3
+    blt invalid
+    cmp 0,a2
+    blt invalid
+    cmp 0,a3
+    blt invalid
+    # Identical buffers cannot count as consecutive confirmations.
+    mov (LAST1,a0),d0
+    cmp d2,d0
+    bne fresh
+    mov (LAST2,a0),d0
+    cmp d3,d0
+    bne fresh
+    mov (LAST3,a0),d0
+    cmp a2,d0
+    bne fresh
+    mov (LASTB,a0),d0
+    cmp a3,d0
+    beq sensor_done
+fresh:
+    mov d2,(LAST1,a0)
+    mov d3,(LAST2,a0)
+    mov a2,(LAST3,a0)
+    mov a3,(LASTB,a0)
+    mov (PHASE,a0),d1
+    cmp 0,d1
+    bne compare_sample
+    mov d2,(REF1,a0)
+    mov d3,(REF2,a0)
+    mov a2,(REF3,a0)
+    mov a3,(LIGHT,a0)
+    mov 1,d1
+    bra publish
+compare_sample:
+    # Refuse a brightness change greater than 1/8 in either direction.
+    mov (LIGHT,a0),d0
+    mov d0,d1
+    lsr 3,d1
+    sub d1,d0
+    cmp d0,a3
+    bcs invalid
+    add d1,d0
+    add d1,d0
+    cmp d0,a3
+    bhi invalid
+    # Two out of three bands. Low is <= 5/8, high is >= 7/8.
+    clr d2
+    clr d3
+    mov 0,a2
+band:
+    mov a0,a1
+    add a2,a1
+    mov (REF1,a1),d0
+    mov (LAST1,a1),a3
+    mov d0,d1
+    lsr 3,d1
+    sub d1,d0
+    cmp d0,a3
+    bcs maybe_low
+    inc d2
+    bra next_band
+maybe_low:
+    sub d1,d0
+    sub d1,d0
+    cmp d0,a3
+    bhi next_band
+    inc d3
+next_band:
+    inc4 a2
+    cmp 12,a2
+    bne band
+    mov (PHASE,a0),d1
+    cmp 1,d1
+    bne after_reference
+    # Confirm the reference before allowing a departure.
+    cmp 2,d2
+    bcs invalid
+    mov 2,d1
+    bra reset_streak
+after_reference:
+    cmp 2,d1
+    bne waiting
+    cmp 2,d3
+    bcs reset_streak
+    bra count
+waiting:
+    cmp 2,d2
+    bcc still_high
+    mov 3,d1
+    bra reset_streak
+still_high:
+    cmp 4,d1
+    beq publish
+count:
+    mov (STREAK,a0),d0
+    inc d0
+    mov d0,(STREAK,a0)
+    cmp 2,d0
+    bcs publish
+    inc d1
+reset_streak:
+    clr d0
+    mov d0,(STREAK,a0)
+publish:
+    mov d1,(PHASE,a0)
+    mov (SERIAL,a0),d0
+    inc d0
+    mov d0,(SERIAL,a0)
+    bra sensor_done
+invalid:
+    clr d0
+    mov d0,(ARM,a0)
+    mov 5,d0
+    mov d0,(PHASE,a0)
+sensor_done:
+    mov (20,sp),a2
+    add 1025,a2
+    jmp sensor_return
+
+.section .gui,"ax"
+.global drive_entry,draw_entry,refresh_entry
+.global flags_entry,values_entry,items_entry,highlight_entry,caption_entry
+# Extra RAM words are part of the same 128-byte transient record.
+.equ ALLOC,    84
+.equ LIST,     88
+.equ CURSOR,   92
+.equ TF_X,     96
+
+# Reserve one extra entry in both native arrays BEFORE either is used.
+# Leave the OEM enumeration count unchanged until the list is populated.
+flags_entry:
+    mov (24,sp),a0
+    movhu (a0),d0
+    mov (44,sp),a1
+    movhu (a1),d1
+    cmp 2081,d1
+    bne flags_native
+    clr d1
+    mov d1,(S+ALLOC)
+    mov d1,(S+LIST)
+    cmp 7,d0
+    bne flags_native
+    movhu (0x61a50f54),d1
+    cmp 2081,d1
+    bne flags_native
+    mov (S+ACTIVE),d1
+    cmp 1,d1
+    bne flags_native
+    mov (28,sp),d1
+    mov d1,(S+ALLOC)
+    inc d0
+flags_native:
+    add d0,d0
+    jmp flags_return
+
+values_entry:
+    mov (24,sp),a0
+    clr d2
+    movhu (a0),d0
+    mov d2,d3
+    mov (28,sp),d1
+    mov (S+ALLOC),a1
+    cmp d1,a1
+    bne values_native
+    cmp 7,d0
+    bne values_native
+    inc d0
+values_native:
+    asl2 d0
+    jmp values_return
+
+# Retain the seven OEM choices and insert a distinct cursor position at 1.
+# Both 0 and 1 use the OEM single-exposure value; never pass an unknown
+# setting to capture or storage. The camera still owns and frees both arrays.
+items_entry:
+    mov (S+ALLOC),d0
+    cmp a2,d0
+    bne items_done
+    clr d0
+    mov d0,(S+ALLOC)
+    movhu (80,a2),d0
+    cmp 2081,d0
+    bne items_done
+    movhu (96,a2),d0
+    cmp 7,d0
+    bne items_done
+    mov (104,a2),a0
+    mov (108,a2),a1
+    cmp 0,a0
+    beq items_done
+    cmp 0,a1
+    beq items_done
+    mov (a1),d0
+    cmp 0,d0
+    bne items_done
+    mov (4,a1),d0
+    cmp 1,d0
+    bne items_done
+    mov (24,a1),d0
+    cmp 38,d0
+    bne items_done
+    movhu (98,a2),d2
+    cmp 7,d2
+    bcc items_done
+    add 12,a0
+    add 24,a1
+    mov 7,d1
+copy_item:
+    movhu (a0),d0
+    movhu d0,(2,a0)
+    mov (a1),d0
+    mov d0,(4,a1)
+    add -2,a0
+    add -4,a1
+    add -1,d1
+    bne copy_item
+    mov 8,d0
+    movhu d0,(96,a2)
+    cmp 0,d2
+    bne advance_cursor
+    mov (S+ENABLE),d0
+    cmp 1,d0
+    bne remember_cursor
+advance_cursor:
+    inc d2
+remember_cursor:
+    movhu d2,(98,a2)
+    mov a2,(S+LIST)
+    mov d2,(S+CURSOR)
+items_done:
+    clr d0
+    movhu d0,(152,a2)
+    jmp items_return
+
+# The stock renderer matches by value. Distinguish the two single-frame
+# entries by index, while allowing the native seven-cell window to scroll.
+highlight_entry:
+    mov (84,sp),d1
+    mov (52,sp),a0
+    mov (S+LIST),d0
+    cmp a0,d0
+    bne native_highlight
+    movhu (80,a0),d0
+    cmp 2081,d0
+    bne native_highlight
+    movhu (96,a0),d0
+    cmp 8,d0
+    bne native_highlight
+    movhu (98,a0),d0
+    mov d0,(S+CURSOR)
+    mov (24,sp),d1
+    cmp 1,d1
+    bne index_test
+    movhu (68,sp),d1
+    cmp 0,d1
+    beq at_left
+    mov 194,d1
+    bra save_x
+at_left:
+    mov 127,d1
+save_x:
+    mov d1,(S+TF_X)
+    mov 1,d1
+index_test:
+    cmp d1,d0
+    beq selected
+    jmp unselected
+native_highlight:
+    cmp d1,d3
+    beq selected
+    jmp unselected
+selected:
+    jmp selection
+
+# Switch the title only for the native single-frame label of this panel.
+# The existing widget sizes and centers the UTF-16 text using the UI font.
+caption_entry:
+    mov (20,sp),a0
+    movhu (130,a0),d0
+    cmp 112,d0
+    bne normal_caption
+    mov (4,a0),d1
+    cmp 0x0a318010,d1
+    bne normal_caption
+    mov (S+LIST),d1
+    cmp 0,d1
+    beq normal_caption
+    mov (S+CURSOR),d1
+    cmp 1,d1
+    bne normal_caption
+    mov trap_title,a0
+    jmp caption_ready
+normal_caption:
+    jmp caption_lookup
+.balign 2
+trap_title:
+    .short 84,114,97,112,32,70,111,99,117,115,0
+
+# Commit the independent choice on OK. Arrow and dial movements preview
+# the option and use the normal camera cursor, repeat and wrap handlers.
+drive_entry:
+    mov d0,a3
+    cmp 0x900c,d0
+    bne drive_done
+    movhu (0x61a50f54),d0
+    cmp 2081,d0
+    bne drive_done
+    mov (S+LIST),d0
+    cmp 0,d0
+    beq drive_done
+    clr d1
+    mov d1,(S+ARM)
+    mov d1,(S+HOLD)
+    mov d1,(S+PHASE)
+    mov d1,(S+ELIGIBLE)
+    mov (S+CURSOR),d0
+    cmp 1,d0
+    bne save_choice
+    mov 1,d1
+save_choice:
+    mov d1,(S+ENABLE)
+drive_done:
+    mov a3,d0
+    mov (0x61a50f48),a0
+    jmp drive_return
+
+draw_entry:
+    mov (896,sp),a1
+    mov (S+LIST),d2
+    cmp 0,d2
+    beq live_icon
+    mov (S+TF_X),d2
+    cmp 422,d1
+    bne plain_item
+    cmp 0xa34e138c,a1
+    bne live_icon
+    cmp d2,d0
+    bne draw_done
+    mov 0xa3378a28,a1
+    bra draw_done
+plain_item:
+    cmp 427,d1
+    bne live_icon
+    cmp 0xa30cc4c8,a1
+    bne live_icon
+    add 7,d2
+    cmp d2,d0
+    bne draw_done
+    mov 0xa3379a28,a1
+    bra draw_done
+live_icon:
+    # The normal drive icon is hidden after a long half press. Show the
+    # status below M for the duration of the hold, including a lost signal.
+    cmp 0xa3377a40,a1
+    bne drive_icon
+    cmp 8,d0
+    bne draw_done
+    cmp 422,d1
+    bne draw_done
+    mov (S+ENABLE),d2
+    cmp 1,d2
+    bne draw_done
+    mov (S+HOLD),d2
+    cmp 1,d2
+    beq show_hold
+    # AF lock can hide the side panel. Mark the second-press state on M.
+    mov (S+ELIGIBLE),d2
+    cmp 1,d2
+    bne draw_done
+    mov (S+BOUND_FOCUS),d2
+    cmp 0,d2
+    beq show_afl
+    cmp 11,d2
+    bne draw_done
+show_afl:
+    mov 0xa3381a28,a1
+    bra draw_done
+show_hold:
+    mov 0xa337ca28,a1
+    mov (S+SHOT),d2
+    cmp 1,d2
+    beq shot_icon
+    mov (S+PHASE),d2
+    cmp 5,d2
+    beq failed_icon
+    cmp 2,d2
+    bcs draw_done
+    mov 0xa337da28,a1
+    cmp 3,d2
+    bcs draw_done
+    mov 0xa337ea28,a1
+    bra draw_done
+drive_icon:
+    cmp 0xa30cc4c8,a1
+    bne draw_done
+    cmp 19,d0
+    bne draw_done
+    # The side of the editor previews its cursor, not the last committed
+    # choice. Returning to Single shows a plain frame even before OK.
+    mov (S+LIST),d2
+    cmp 0,d2
+    beq committed_icon
+    mov (S+CURSOR),d2
+    cmp 1,d2
+    bne draw_done
+    mov 0xa3379a28,a1
+    bra draw_done
+committed_icon:
+    mov (S+ENABLE),d2
+    cmp 1,d2
+    bne draw_done
+    mov 0xa337aa28,a1
+    mov (S+ELIGIBLE),d2
+    cmp 1,d2
+    bne draw_done
+    mov 0xa337ba28,a1
+    bra draw_done
+failed_icon:
+    mov 0xa337fa28,a1
+    bra draw_done
+shot_icon:
+    mov 0xa3380a28,a1
+draw_done:
+    exth d0
+    exth d1
+    jmp draw_return
+
+refresh_entry:
+    cmp 0xf000,d2
+    bne refresh_done
+    clr d0
+    mov d0,(S+LIST)
+    mov d0,(S+ALLOC)
+    call poll,[d2,d3,a2,a3],24
+refresh_done:
+    mov sp,a0
+    add 52,a0
+    mov 10,d1
+    clr d0
+    mov d0,(36,sp)
+    mov 33,d0
+    mov d0,(32,sp)
+    jmp refresh_return
+
+.section .logic,"ax"
+.global poll
+poll:
+    mov S,a2
+    mov 43,d0
+    call get_setting,[],4
+    cmp 6,d0
+    bne leave_mode
+    mov 1,d0
+    mov d0,(ACTIVE,a2)
+    mov (ENABLE,a2),d0
+    cmp 1,d0
+    bne disarm
+    mov 2081,d0
+    call get_setting,[],4
+    cmp 0,d0
+    bne disable
+    mov 1526,d0
+    call get_setting,[],4
+    cmp 0,d0
+    bne disable
+    mov 44,d0
+    call get_setting,[],4
+    cmp 0,d0
+    bne disable
+    mov 25,d0
+    call get_setting,[],4
+    mov d0,d2
+    cmp 2,d0
+    beq focus_valid
+    cmp 12,d0
+    beq focus_valid
+    # AF and Super Macro AF need an explicit, still-active half-press
+    # lock. Never use an ordinary AF completion as the lock or the trigger.
+    cmp 0,d0
+    beq check_af
+    cmp 11,d0
+    bne disarm
+check_af:
+    call af_locked,[],0
+    cmp 1,d0
+    bne disarm
+    # Do not arm on the first half press used to acquire AF lock.
+    mov (HOLD,a2),d0
+    cmp 1,d0
+    beq focus_valid
+    mov 256,d0
+    call raw_key,[d2,d3,a2,a3],24
+    cmp 1,d0
+    bne disarm
+focus_valid:
+    mov (HOLD,a2),d0
+    cmp 0,d0
+    beq remember_focus
+    mov (BOUND_FOCUS,a2),d0
+    cmp d2,d0
+    bne disarm
+remember_focus:
+    mov d2,(BOUND_FOCUS,a2)
+    # Trap Focus requests a normal release. Leave flash selection, power
+    # and readiness to the same camera logic used for manual releases.
+    mov 1,d0
+    mov d0,(ELIGIBLE,a2)
+    mov (HOLD,a2),d0
+    cmp 1,d0
+    bne finished
+    mov (ARM,a2),d0
+    cmp 1,d0
+    bne finished
+    mov (TICKS,a2),d0
+    inc d0
+    mov d0,(TICKS,a2)
+    cmp 60,d0
+    bcc timeout
+    mov (SERIAL,a2),d3
+    mov (RECENT,a2),d1
+    cmp d3,d1
+    bne updated
+    mov (MISSED,a2),d0
+    inc d0
+    mov d0,(MISSED,a2)
+    cmp 5,d0
+    bcc timeout
+    bra finished
+updated:
+    mov d3,(RECENT,a2)
+    clr d0
+    mov d0,(MISSED,a2)
+    mov (PHASE,a2),d0
+    cmp 4,d0
+    bne finished
+    mov 256,d0
+    call raw_key,[d2,d3,a2,a3],24
+    cmp 0,d0
+    bne disarm
+    mov 257,d0
+    call raw_key,[d2,d3,a2,a3],24
+    cmp 1,d0
+    bne disarm
+    # A release or an unlock can arrive while the key queries run.
+    mov 25,d0
+    call get_setting,[],4
+    cmp d2,d0
+    bne disarm
+    cmp 2,d0
+    beq final_checks
+    cmp 12,d0
+    beq final_checks
+    call af_locked,[],0
+    cmp 1,d0
+    bne disarm
+final_checks:
+    mov (ARM,a2),d0
+    cmp 1,d0
+    bne finished
+    mov (PHASE,a2),d0
+    cmp 4,d0
+    bne finished
+    mov (HOLD,a2),d0
+    cmp 1,d0
+    bne finished
+    clr d0
+    mov d0,(ARM,a2)
+    mov 1,d0
+    mov d0,(SHOT,a2)
+    # Same two events forwarded by UI_IN. Do not change physical key state.
+    mov 0x02000101,d0
+    clr d1
+    mov 0,a0
+    call post_key,[d2,d3,a2],16
+    mov 0x02010101,d0
+    clr d1
+    mov 0,a0
+    call post_key,[d2,d3,a2],16
+    bra finished
+timeout:
+    clr d0
+    mov d0,(ARM,a2)
+    mov 5,d0
+    mov d0,(PHASE,a2)
+    bra finished
+leave_mode:
+    clr d0
+    mov d0,(ACTIVE,a2)
+disable:
+    clr d0
+    mov d0,(ENABLE,a2)
+disarm:
+    clr d0
+    mov d0,(ELIGIBLE,a2)
+    mov d0,(ARM,a2)
+    mov d0,(HOLD,a2)
+    mov d0,(PHASE,a2)
+    mov d0,(STREAK,a2)
+    mov d0,(SHOT,a2)
+finished:
+    ret [d2,d3,a2,a3],24
+
+# Read the same E145 status sources as the camera without invoking its
+# application services from the GUI task. The request latch alone can be
+# stale. The two live flags implement the stock getAflState OR operation.
+af_locked:
+    mov (0x61a3d068),d0       # c00121: startAFlockBy1stR accepted
+    cmp 1,d0
+    bne no_af_lock
+    mov (0x61a33c94),d0       # 6a461b: getFuncAfLockType
+    cmp 1,d0
+    bne no_af_lock
+    mov (0x61cd4f64),d0       # 2cffa3: status 16 or 15
+    and 0x20002000,d0
+    beq no_af_lock
+    mov 1,d0
+    retf [],0
+no_af_lock:
+    clr d0
+    retf [],0

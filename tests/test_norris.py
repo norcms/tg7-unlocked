@@ -12,7 +12,7 @@ from tools import analyze as oe
 from tools import build_a_to_m as base
 from tools import build_manta as manta
 from tools import build_norris as norris
-from tools import mf_peaking
+from tools import mf_peaking, trap_focus
 
 
 def read_bin(path):
@@ -36,18 +36,26 @@ class TestNorris(unittest.TestCase):
                 image, pictures = pair[key]
                 self.assertEqual(len(image), len(oem))
                 self.assertEqual(set(pictures), {22, 23, 24})
-                # The original code must be identical outside the six MF
-                # fragments. All non-shutdown artwork and settings stay put.
+                # Reverse the exact TF edits first. The resulting executable
+                # must match 1.0.3 and the GUI must match the arrow build.
                 (_, old_code), = oe.components(before[:base.MAIN_END])
-                (_, code), = oe.components(image[:base.MAIN_END])
+                (_, old_gui), = oe.components(before[base.MAIN_END:base.RES_END])
+                (_, code), (_, gui) = oe.components(image[:base.RES_END])
                 self.assertEqual(oe.sha(old_code), mf_peaking.BASE_MAIN)
-                self.assertEqual(oe.sha(code),
-                    "05bad496f402daa8f5d7914d17928b87f9fc0c4b09e133403403e14b7fbf4f40")
+                self.assertEqual(oe.sha(code), "cb3cf84be8bb3ea20e8b6278c4e6325c055e6acf5caf2ee8265891e5d94e2044")
+                self.assertEqual(oe.sha(gui), "3d69a5fce10d85081aedb81da897834298b5e8c54a1148988c62c1a6247ee0be")
+                peaking = old_code.copy()
+                base.apply_changes(peaking, mf_peaking.changes(peaking))
+                code_edits, art_edits = trap_focus.changes(peaking, old_gui, oe.sha)
+                for data, edits in [(code, code_edits), (gui, art_edits)]:
+                    base.apply_changes(data, [(offset, new, old) for offset, old, new in edits])
+                self.assertTrue(code == peaking and gui == old_gui)
+                self.assertEqual(oe.sha(code), trap_focus.MAIN)
                 for start, end in mf_peaking.SPANS.items():
                     self.assertNotEqual(code[start:end], old_code[start:end])
                     code[start:end] = old_code[start:end]
                 self.assertTrue(code == old_code)
-                self.assertTrue(before[base.MAIN_END:0x57cc800] == image[base.MAIN_END:0x57cc800])
+                self.assertTrue(before[base.RES_END:0x57cc800] == image[base.RES_END:0x57cc800])
                 self.assertTrue(before[0x57d6600:-4] == image[0x57d6600:-4])
                 for start, end in zip((0, 0x1380000, 0x2840000, 0x5140000, 0x5760000),
                                       (0x1380000, 0x2840000, 0x5140000, 0x5760000, len(oem))):

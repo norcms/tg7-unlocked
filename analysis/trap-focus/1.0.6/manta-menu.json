@@ -1,0 +1,230 @@
+{
+  "sha256": "760908c7de476a7dd9aac5dacb3f06fbfa2c6c55f6b315203d79b07b245c00a9",
+  "lang": "zh-TW",
+  "rows": [
+    {
+      "name": "single",
+      "key": "down",
+      "index": 0,
+      "value": 0,
+      "enabled": 0,
+      "frame": "5772f04cde56a875"
+    },
+    {
+      "name": "trap",
+      "key": "right",
+      "index": 1,
+      "value": 0,
+      "enabled": 0,
+      "frame": "adc0eef351caa16d"
+    },
+    {
+      "name": "high",
+      "key": "right",
+      "index": 2,
+      "value": 1,
+      "enabled": 0,
+      "frame": "fa9756d838bdb6bd"
+    },
+    {
+      "name": "low",
+      "key": "right",
+      "index": 3,
+      "value": 11,
+      "enabled": 0,
+      "frame": "a1b9a2c3827749fd"
+    },
+    {
+      "name": "timer12",
+      "key": "right",
+      "index": 4,
+      "value": 5,
+      "enabled": 0,
+      "frame": "0bed72ec2fb088b3"
+    },
+    {
+      "name": "timer2",
+      "key": "right",
+      "index": 5,
+      "value": 4,
+      "enabled": 0,
+      "frame": "4efdef6a72ff599e"
+    },
+    {
+      "name": "custom",
+      "key": "right",
+      "index": 6,
+      "value": 24,
+      "enabled": 0,
+      "frame": "e8c403deecbce0f1"
+    },
+    {
+      "name": "pro",
+      "key": "right",
+      "index": 7,
+      "value": 38,
+      "enabled": 0,
+      "frame": "23f9cf2bdbd01348"
+    },
+    {
+      "name": "wrap",
+      "key": "right",
+      "index": 0,
+      "value": 0,
+      "enabled": 0,
+      "frame": "5772f04cde56a875"
+    },
+    {
+      "name": "reverse-wrap",
+      "key": "left",
+      "index": 7,
+      "value": 38,
+      "enabled": 0,
+      "frame": "23f9cf2bdbd01348"
+    },
+    {
+      "name": "reverse-6",
+      "key": "main_dial:-1",
+      "index": 6,
+      "value": 24,
+      "enabled": 0,
+      "frame": "e8c403deecbce0f1"
+    },
+    {
+      "name": "reverse-5",
+      "key": "main_dial:-1",
+      "index": 5,
+      "value": 4,
+      "enabled": 0,
+      "frame": "2ddbb2ed13845ef4"
+    },
+    {
+      "name": "reverse-4",
+      "key": "main_dial:-1",
+      "index": 4,
+      "value": 5,
+      "enabled": 0,
+      "frame": "50e7e2d9fc866de3"
+    },
+    {
+      "name": "reverse-3",
+      "key": "main_dial:-1",
+      "index": 3,
+      "value": 11,
+      "enabled": 0,
+      "frame": "b63d03436c3519f3"
+    },
+    {
+      "name": "reverse-2",
+      "key": "main_dial:-1",
+      "index": 2,
+      "value": 1,
+      "enabled": 0,
+      "frame": "269b6b53082eaef9"
+    },
+    {
+      "name": "reverse-1",
+      "key": "main_dial:-1",
+      "index": 1,
+      "value": 0,
+      "enabled": 0,
+      "frame": "836afa79eff98541"
+    },
+    {
+      "name": "reverse-0",
+      "key": "main_dial:-1",
+      "index": 0,
+      "value": 0,
+      "enabled": 0,
+      "frame": "c4d2783dc0c5d6db"
+    },
+    {
+      "name": "dial-trap",
+      "key": "main_dial:+1",
+      "index": 1,
+      "value": 0,
+      "enabled": 0,
+      "frame": "836afa79eff98541"
+    },
+    {
+      "name": "reopen",
+      "key": "down",
+      "index": 1,
+      "value": 0,
+      "enabled": 1,
+      "frame": "836afa79eff98541"
+    },
+    {
+      "name": "back-to-single",
+      "key": "left",
+      "index": 0,
+      "value": 0,
+      "enabled": 1,
+      "frame": "c4d2783dc0c5d6db"
+    },
+    {
+      "name": "reenter",
+      "key": "down",
+      "index": 0,
+      "value": 0,
+      "enabled": 0,
+      "frame": "5772f04cde56a875"
+    },
+    {
+      "name": "preview-only",
+      "key": "right",
+      "index": 1,
+      "value": 0,
+      "enabled": 0,
+      "frame": "adc0eef351caa16d"
+    },
+    {
+      "name": "after-cancel",
+      "key": "down",
+      "index": 0,
+      "value": 0,
+      "enabled": 0,
+      "frame": "5772f04cde56a875"
+    },
+    {
+      "name": "enable",
+      "key": "right",
+      "index": 1,
+      "value": 0,
+      "enabled": 0,
+      "frame": "adc0eef351caa16d"
+    },
+    {
+      "name": "current",
+      "key": "down",
+      "index": 1,
+      "value": 0,
+      "enabled": 1,
+      "frame": "836afa79eff98541"
+    },
+    {
+      "name": "choose-high",
+      "key": "right",
+      "index": 2,
+      "value": 1,
+      "enabled": 1,
+      "frame": "fa9756d838bdb6bd"
+    },
+    {
+      "name": "high-recall",
+      "key": "down",
+      "index": 2,
+      "value": 1,
+      "enabled": 0,
+      "frame": "fa9756d838bdb6bd"
+    },
+    {
+      "name": "from-high",
+      "key": "left",
+      "index": 1,
+      "value": 0,
+      "enabled": 0,
+      "frame": "836afa79eff98541"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "sha256": "7151a2226bf50b4927e6f244eb71536f9292f368eace4687a6c0e03b38c42408",
+  "scope": "E145 OM-Emu. Synthetic FCS inputs and native S2 queue. No physical exposure.",
+  "checks": [
+    {
+      "name": "drive-off",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "c7fef8daf38287d6"
+    },
+    {
+      "name": "drive-on",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "38c5456f004fa32a"
+    },
+    {
+      "name": "af-blocked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "7f2ffed2b691984a"
+    },
+    {
+      "name": "super-mf",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "3a7253886afe64c6"
+    },
+    {
+      "name": "reference",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "c8e7584b525cfaec"
+    },
+    {
+      "name": "waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "7efb7f65ead0dca2"
+    },
+    {
+      "name": "single-spike",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "7efb7f65ead0dca2"
+    },
+    {
+      "name": "requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "600907219303e02b"
+    },
+    {
+      "name": "held-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "600907219303e02b"
+    },
+    {
+      "name": "no-signal",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "3a0c003e46310e2d"
+    },
+    {
+      "name": "light-change",
+      "values": [
+        1,
+        1,
+        0,
+        5,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "3a0c003e46310e2d"
+    },
+    {
+      "name": "stale-and-noise",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "45cd2d319f78b4be"
+    },
+    {
+      "name": "cancel-before-poll",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "5b7c6970c0e298b9"
+    },
+    {
+      "name": "manual-priority",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "5b7c6970c0e298b9"
+    },
+    {
+      "name": "ordinary-mf",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "be1c77d0ff1194ca"
+    },
+    {
+      "name": "switch-off",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "04fecec6da818902"
+    },
+    {
+      "name": "off-stays-off",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "04fecec6da818902"
+    },
+    {
+      "name": "continuous-unchanged",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "c4370e0edd2f62df"
+    },
+    {
+      "name": "mode-exit",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "5b695d34b206006d"
+    }
+  ]
+}

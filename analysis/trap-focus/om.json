@@ -1,0 +1,148 @@
+{
+  "sha256": "3a9465b8df20390392fbf7ffd381d81d8cfdd1966abf6c3995395e8cd63d492a",
+  "model": "E145",
+  "firmware": "Norris 1.0.3",
+  "scope": "OM-Emu 8783d53. Synthetic scores, host decision and virtual shutter. No optical data.",
+  "components": {
+    "cached": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "unpacked": [
+      1000,
+      800,
+      600,
+      1000
+    ]
+  },
+  "results": [
+    {
+      "focus": 0,
+      "routes": [
+        "0x505c311d",
+        "0x505c311d"
+      ],
+      "callbacks": [
+        [
+          "END_FOCUS",
+          1
+        ]
+      ],
+      "condition": [
+        0
+      ],
+      "fired": [],
+      "exposures": 0
+    },
+    {
+      "focus": 2,
+      "routes": [
+        "0x505c323a",
+        "0x505c323a"
+      ],
+      "callbacks": [
+        [
+          "END_FOCUS",
+          1
+        ]
+      ],
+      "condition": [
+        0
+      ],
+      "fired": [
+        5
+      ],
+      "exposures": 1
+    },
+    {
+      "focus": 11,
+      "routes": [
+        "0x505c311d",
+        "0x505c311d"
+      ],
+      "callbacks": [
+        [
+          "END_FOCUS",
+          1
+        ]
+      ],
+      "condition": [
+        0
+      ],
+      "fired": [],
+      "exposures": 0
+    },
+    {
+      "focus": 12,
+      "routes": [
+        "0x505c323a",
+        "0x505c323a"
+      ],
+      "callbacks": [
+        [
+          "END_FOCUS",
+          1
+        ]
+      ],
+      "condition": [
+        0
+      ],
+      "fired": [
+        5
+      ],
+      "exposures": 1
+    }
+  ],
+  "trials": [
+    {
+      "name": "stays soft",
+      "triggers": []
+    },
+    {
+      "name": "already sharp",
+      "triggers": []
+    },
+    {
+      "name": "single spike",
+      "triggers": []
+    },
+    {
+      "name": "repeated sample",
+      "triggers": []
+    },
+    {
+      "name": "brightness jump",
+      "triggers": []
+    },
+    {
+      "name": "changed target position",
+      "triggers": []
+    },
+    {
+      "name": "released early",
+      "triggers": []
+    },
+    {
+      "name": "one band spikes",
+      "triggers": []
+    },
+    {
+      "name": "no measurement",
+      "triggers": []
+    },
+    {
+      "name": "subject crosses twice",
+      "triggers": [
+        5
+      ]
+    },
+    {
+      "name": "different sharp object, same scores",
+      "triggers": [
+        5
+      ]
+    }
+  ]
+}

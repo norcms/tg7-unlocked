@@ -2,6 +2,7 @@
 // All settings use normal camera inputs. The missing strobe module's on/off
 // acknowledgement is simulated, so this test cannot measure actual emission.
 import assert from 'node:assert/strict';
+import { strobeSimulator } from './emulate_strobe.mjs';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -25,8 +26,6 @@ MODELS.E145.animation_end = 0x9ac9; // Live Control completion for ISO selection
 const { openSession } = await load('emu/host/session.mjs');
 const s = await openSession({ model: 'E145', main: resolve(binary), lang: 'zh-TW',
   nvram: 'off', out: mkdtempSync(join(tmpdir(), 'tg7-flash-keys-')), osdErrors: 'fail' });
-const { OLYQERD, OLYQEWR } = await load('emu/src/lab/display.mjs');
-const { pack, unpack } = await load('emu/src/util/bytes.mjs');
 const step = token => {
   const r = s.step(token);
   assert(r.ok, token + ' ' + (r.error ?? 'failed'));
@@ -47,22 +46,11 @@ function checkOff(expectedMode) {
   return snap;
 }
 
-// E145 0100:0x159531 posts to queue 87. 0x159580 waits on queue 91.
-// Accept only the observed 16-byte enable/disable requests. The native caller
-// ignores the 12-byte reply. No settings are written by this stand-in.
 const commands = [];
+const ack = await strobeSimulator(s.player.session.lab, p => load('emu/' + p), step);
 function acknowledge(command) {
-  const lab = s.player.session.lab;
-  const rx = lab.alloc(new Uint8Array(16), 4);
-  const desc = lab.alloc(pack('<II', rx, 16), 4);
-  assert.equal(lab.call(OLYQERD, { d0: 87, d1: 0, a0: desc }, null, null, 200000).d0, 0);
-  const words = unpack('<IIII', lab.sim.read(rx, 16));
-  assert.deepEqual(words, [91, 0, command, 0]);
-  const ack = lab.alloc(new Uint8Array(12), 4);
-  const reply = lab.alloc(pack('<II', ack, 12), 4);
-  assert.equal(lab.call(OLYQEWR, { d0: 91, d1: 0, a0: reply }, null, null, 200000).d0, 0);
+  ack(command);
   commands.push(command);
-  step('wait:200');
 }
 
 run('wait:1500 menu s1 wait:900');

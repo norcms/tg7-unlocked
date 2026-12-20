@@ -1,0 +1,598 @@
+{
+  "sha256": "04dab22888093af4018495bd1259e06eb92d44436eda3a07cf7eef5df16fb005",
+  "scope": "E145 OM-Emu. Native OK handler called directly. Simulated lock status, FCS and strobe replies. S2 queue only.",
+  "checks": [
+    {
+      "name": "fill-af-plain-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0fb323bc96389bdd",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-rejected",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0fb323bc96389bdd",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "0fb323bc96389bdd",
+      "lock": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-still-first-press",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "a1ec34619f0cbee6",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-locked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "b4a89cd550858cb3",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-wrong-type",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "a1ec34619f0cbee6",
+      "lock": [
+        1,
+        2,
+        8192,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "1511b37fbf481f86",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "205c7b9624961d2b",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "707e51540428d0d1",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ],
+      "flashSettings": [
+        5,
+        5,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "707e51540428d0d1",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-release-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "063fc2b21f1eac21",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-late-loss",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "1511b37fbf481f86",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-af-no-rearm-while-held",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "770527e5c5a712d7",
+      "lock": [
+        1,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-unlock-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "498e7dd05a1748a8",
+      "lock": [
+        0,
+        1,
+        8192,
+        1
+      ]
+    },
+    {
+      "name": "fill-af-unlocked-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "1511b37fbf481f86",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-plain-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "559e16d3688dab4a",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-rejected",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "559e16d3688dab4a",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "559e16d3688dab4a",
+      "lock": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-still-first-press",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "6f0b7410c7914dcd",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-locked",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "c9a6a37215b118ea",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-wrong-type",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "6f0b7410c7914dcd",
+      "lock": [
+        1,
+        2,
+        536870912,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-lost",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "8022152a5ae3c20d",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-waiting",
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "88721c462a4e85e6",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-requested",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [
+        33554689,
+        33620225
+      ],
+      "frame": "ad6f17d80b009764",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ],
+      "flashSettings": [
+        5,
+        5,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-no-repeat",
+      "values": [
+        1,
+        1,
+        0,
+        4,
+        1,
+        1
+      ],
+      "s2": [],
+      "frame": "ad6f17d80b009764",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-release-cancel",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "s2": [],
+      "frame": "9ce371c718a6cd4e",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-late-loss",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "8022152a5ae3c20d",
+      "lock": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fill-super-af-no-rearm-while-held",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "b98d81fe887a6c17",
+      "lock": [
+        1,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-unlock-pending",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "b3afa3ae195f64a2",
+      "lock": [
+        0,
+        1,
+        536870912,
+        1
+      ]
+    },
+    {
+      "name": "fill-super-af-unlocked-half",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s2": [],
+      "frame": "8022152a5ae3c20d",
+      "lock": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
