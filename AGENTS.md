@@ -7,7 +7,8 @@
 
 ## 文件分工
 
-- [README.md](README.md) 以 [Manta V1 高清原圖](artwork/tg7-norris/norris-ver-manta.png) 作頁首橫幅，維持原比例。正文只放簡介、兩個現行版本的下載連結與關機圖，以及簡短圖文安裝步驟。
+- [README.md](README.md) 以 [Manta V1 高清原圖](artwork/tg7-norris/norris-ver-manta.png) 作頁首橫幅，維持原比例。正文只放簡介、兩個現行版本的下載連結與關機圖、簡短圖文安裝步驟及版本更新記錄。
+- 每次發佈新版 Norris 韌體，都要同步更新 README 下載區的版號，並在[版本更新記錄](README.md#版本更新記錄)表格最上方新增一行，簡述新功能及修正。OM 和 Manta V1 共用一行。保留歷來有版號的記錄，由新至舊排列，略過未編號版本。同版重建或只改文件時不新增記錄。
 - 假設讀者熟悉相機基本操作，不必教插卡、鎖艙蓋或辨認快門按鈕。保留檔案位置、更新按鍵次序、斷電風險、燈號例外及安裝後確認方式。指紋、雜湊及終端機指令只放在維護文件。
 - 在本檔維護版本規則、建置與測試方式、操作細節、已知限制、舊版索引和還原資料。深入分析保留在 [TG7-M-mode.md](TG7-M-mode.md)、[Manta 圖片實驗](artwork/tg7-norris/boot/README.md)及[關機畫面建置記錄](artwork/tg7-norris/shutdown/README.md)。
 - 教學用圖存放在 [docs/install](docs/install/)。檔案路徑、按鍵及燈號圖由模型參考 OM SYSTEM 日本官網的 [TG‑7 外觀頁](https://jp.omsystem.com/product/compact/tg7/design.html)製作。更換圖片時逐一核對[正面 LED ③](https://jp.omsystem.com/product/tg7/design_01.jpg)、[機頂 ON/OFF ③](https://jp.omsystem.com/product/tg7/design_02.jpg)及[機背 OK ⑦](https://jp.omsystem.com/product/tg7/design_03.jpg)。以實際 BIN 檔名為準，不從生成圖片抄錄路徑。
@@ -18,7 +19,7 @@
 [發佈清單](norris.json)是自訂版號和兩款完整 BIN SHA‑256 的依據。OM 與 Manta V1 共用相同的 M 模式、方向箭嘴、快門和閃燈控制。OM 的兩行字樣及 Manta V1 的插畫由各自的素材產生。關機圖片 22、23、24 分別對應內置螢幕和其他輸出。存檔時保留既有圖片位置、容量和原廠版本欄位。
 
 1. 使用 Python 3 和 Node.js。進行韌體更新時才用 `--next`，兩款一同進位。重建同一版使用以下指令。若只改文件，直接驗證現有 ZIP，不要改動清單或版號。
-2. 核對兩個 ZIP 均只有 `DCOLYMP/` 和 `DCOLYMP/E1459999.BIN`。比對解壓後 BIN 的完整 SHA‑256 與清單，下載連結及關機預覽檔名須含對應 BIN 指紋的首 12 位。檢查五個 OE 區段校驗、原廠版本及兩款功能一致性。
+2. 核對 README 下載區及更新記錄首行的版號均與 `norris.json` 一致。核對兩個 ZIP 均只有 `DCOLYMP/` 和 `DCOLYMP/E1459999.BIN`。比對解壓後 BIN 的完整 SHA‑256 與清單，下載連結及關機預覽檔名須含對應 BIN 指紋的首 12 位。檢查五個 OE 區段校驗、原廠版本及兩款功能一致性。
 3. 逐一檢視 [analysis/shutdown](analysis/shutdown/) 的六張圖，尤其是小螢幕上的文字、版本號及 Manta 圖片邊緣。更新兩款現行連結時也要同步維護[圖位索引](artwork/tg7-norris/shutdown/README.md)。
 4. 用已備妥 E145 原廠資料的 [OM‑Emu 8783d53](https://github.com/flatpanda/om-emu/tree/8783d53cc9b152bc587db4c8caedc8da89a35c22) 分別測試兩款。下列腳本以清單找出當前 ZIP，`OM` 指向模擬器專案根目錄。使用臨時目錄存放測試輸出，勿讓同名 BIN 互相覆蓋。
 
