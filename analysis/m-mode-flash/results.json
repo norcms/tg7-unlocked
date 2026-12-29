@@ -1,0 +1,739 @@
+{
+  "model": "TG-7 E145",
+  "emulator": "OM-Emu 8783d53",
+  "release": {
+    "version": "1.0.11",
+    "bin_sha256": {
+      "om": "f0903d6615bfac8ce743cd81fe629e332c44f848c10e84155af0be56921eff3c",
+      "manta": "93074041271eb1dcbe37b763235c24bffe68aa9192e13fd64e41e2c553da2833"
+    }
+  },
+  "decoded_0100_sha256": "05bad496f402daa8f5d7914d17928b87f9fc0c4b09e133403403e14b7fbf4f40",
+  "physical_exposure_measured": false,
+  "external_strobe_simulated": false,
+  "settings_trace": [
+    {
+      "edition": "om",
+      "body_flash": "manual_1_64",
+      "events": [
+        {
+          "key": "s1",
+          "speed": 200,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 1962,
+          "power": 640,
+          "tvWrites": [
+            1962,
+            1962
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s2",
+          "speed": 200,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 1962,
+          "power": 640,
+          "tvWrites": [
+            1962,
+            1962
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s1",
+          "speed": 2000,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 2816,
+          "power": 640,
+          "tvWrites": [
+            2816,
+            2816
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s2",
+          "speed": 2000,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 2816,
+          "power": 640,
+          "tvWrites": [
+            2816,
+            2816
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        }
+      ]
+    },
+    {
+      "edition": "manta",
+      "body_flash": "manual_full",
+      "events": [
+        {
+          "key": "s1",
+          "speed": 200,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 1962,
+          "power": 10,
+          "tvWrites": [
+            1962,
+            1962
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s2",
+          "speed": 200,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 1962,
+          "power": 10,
+          "tvWrites": [
+            1962,
+            1962
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s1",
+          "speed": 2000,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 2816,
+          "power": 10,
+          "tvWrites": [
+            2816,
+            2816
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s2",
+          "speed": 2000,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 28,
+            "effective": 28,
+            "enabled": 1,
+            "request": 1
+          },
+          "av": 768,
+          "shutter": 2816,
+          "power": 10,
+          "tvWrites": [
+            2816,
+            2816
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            1,
+            1
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        }
+      ]
+    },
+    {
+      "edition": "manta",
+      "body_flash": "off",
+      "events": [
+        {
+          "key": "s1",
+          "speed": 200,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 10,
+            "effective": 10,
+            "enabled": 0,
+            "request": 0
+          },
+          "av": 768,
+          "shutter": 1962,
+          "power": 10,
+          "tvWrites": [
+            1962,
+            1962
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            0,
+            0
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s2",
+          "speed": 200,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 10,
+            "effective": 10,
+            "enabled": 0,
+            "request": 0
+          },
+          "av": 768,
+          "shutter": 1962,
+          "power": 10,
+          "tvWrites": [
+            1962,
+            1962
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            0,
+            0
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s1",
+          "speed": 2000,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 10,
+            "effective": 10,
+            "enabled": 0,
+            "request": 0
+          },
+          "av": 768,
+          "shutter": 2816,
+          "power": 10,
+          "tvWrites": [
+            2816,
+            2816
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            0,
+            0
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        },
+        {
+          "key": "s2",
+          "speed": 2000,
+          "settings": {
+            "mode": 6,
+            "iso": 200,
+            "shared": 10,
+            "effective": 10,
+            "enabled": 0,
+            "request": 0
+          },
+          "av": 768,
+          "shutter": 2816,
+          "power": 10,
+          "tvWrites": [
+            2816,
+            2816
+          ],
+          "svWrites": [
+            1536,
+            1536
+          ],
+          "avWrites": [
+            750,
+            750
+          ],
+          "flashRead": [
+            0,
+            0
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "gain": 0,
+          "rewrite": 0,
+          "timing": 0
+        }
+      ]
+    }
+  ],
+  "isolated_timing": [
+    {
+      "tv": 1962,
+      "ready": [
+        1962,
+        1536,
+        750
+      ],
+      "timeValue": 4930,
+      "rows": [
+        [
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          },
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          }
+        ],
+        [
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          },
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          }
+        ],
+        [
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          },
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          }
+        ],
+        [
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          },
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          }
+        ],
+        [
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          },
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          }
+        ],
+        [
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          },
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 4930
+          }
+        ],
+        [
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 14930
+          },
+          {
+            "clamped": 1962,
+            "us": 4930,
+            "commandValue": 14930
+          }
+        ]
+      ]
+    },
+    {
+      "tv": 2816,
+      "ready": [
+        2816,
+        1536,
+        750
+      ],
+      "timeValue": 488,
+      "rows": [
+        [
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          },
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          }
+        ],
+        [
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          },
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          }
+        ],
+        [
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          },
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          }
+        ],
+        [
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          },
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          }
+        ],
+        [
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          },
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          }
+        ],
+        [
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          },
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 488
+          }
+        ],
+        [
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 10488
+          },
+          {
+            "clamped": 2816,
+            "us": 488,
+            "commandValue": 10488
+          }
+        ]
+      ]
+    }
+  ],
+  "isolated_fixed_iso_limits": {
+    "count": 180,
+    "examples": [
+      {
+        "tv": 1962,
+        "sv": 1536,
+        "av": 768,
+        "bv": 1280,
+        "proposedGain": 256,
+        "timeValue": 4930,
+        "detail": [
+          {
+            "kind": "int",
+            "cap": 1536,
+            "res": [
+              1962,
+              1536
+            ]
+          },
+          {
+            "kind": "ext",
+            "cap": 1536,
+            "res": [
+              1962,
+              1536
+            ]
+          }
+        ]
+      },
+      {
+        "tv": 2816,
+        "sv": 1536,
+        "av": 768,
+        "bv": 1280,
+        "proposedGain": 256,
+        "timeValue": 488,
+        "detail": [
+          {
+            "kind": "int",
+            "cap": 1536,
+            "res": [
+              2816,
+              1536
+            ]
+          },
+          {
+            "kind": "ext",
+            "cap": 1536,
+            "res": [
+              2816,
+              1536
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

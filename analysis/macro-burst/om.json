@@ -1,0 +1,750 @@
+{
+  "edition": "om",
+  "sha256": "f0903d6615bfac8ce743cd81fe629e332c44f848c10e84155af0be56921eff3c",
+  "model": "E145",
+  "release": "1.0.11",
+  "emulator": "8783d53",
+  "scope": "RAM-only menu prototype. Button trace and isolated firmware calls. No physical exposure, lens movement, flash or recorded frame count measured.",
+  "camera": {
+    "mode": "M",
+    "iso": 200,
+    "fNumber": 2.8,
+    "shutter": "1/250"
+  },
+  "cases": [
+    {
+      "label": "initial",
+      "count": 0,
+      "selected": 30,
+      "span": 5,
+      "power": "off",
+      "focus": 0,
+      "sequence": {
+        "attrs": 4096,
+        "limit": 1,
+        "limitBranchAt": []
+      },
+      "focusFields": [
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      "request": null,
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "original",
+      "count": 10,
+      "selected": 10,
+      "span": 5,
+      "power": "off",
+      "focus": 0,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 10,
+        "limitBranchAt": [
+          10
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        0,
+        0,
+        10
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 140,
+        "next": 130,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            0,
+            0
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "original-macro",
+      "count": 10,
+      "selected": 10,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 10,
+        "limitBranchAt": [
+          10
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        10
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 140,
+        "next": 130,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "five",
+      "count": 5,
+      "selected": 5,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 5,
+        "limitBranchAt": [
+          5
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        5
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 110,
+        "next": 100,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "three-standard",
+      "count": 3,
+      "selected": 3,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 3,
+        "limitBranchAt": [
+          3
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        3
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 100,
+        "next": 90,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "three-narrow",
+      "count": 3,
+      "selected": 3,
+      "span": 1,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 3,
+        "limitBranchAt": [
+          3
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        3
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 5,
+        "first": 100,
+        "next": 95,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "five-narrow",
+      "count": 5,
+      "selected": 5,
+      "span": 1,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 5,
+        "limitBranchAt": [
+          5
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        5
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 5,
+        "first": 105,
+        "next": 100,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "five-wide",
+      "count": 5,
+      "selected": 5,
+      "span": 10,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 5,
+        "limitBranchAt": [
+          5
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        5
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 15,
+        "first": 115,
+        "next": 100,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "five-standard",
+      "count": 5,
+      "selected": 5,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 5,
+        "limitBranchAt": [
+          5
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        5
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 110,
+        "next": 100,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "retained-10",
+      "count": 10,
+      "selected": 10,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 10,
+        "limitBranchAt": [
+          10
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        10
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 140,
+        "next": 130,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "retained-20",
+      "count": 20,
+      "selected": 20,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 20,
+        "limitBranchAt": [
+          20
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        20
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 190,
+        "next": 180,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "retained-30",
+      "count": 30,
+      "selected": 30,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 36865,
+        "limit": 30,
+        "limitBranchAt": [
+          30
+        ]
+      },
+      "focusFields": [
+        1,
+        6,
+        3,
+        0,
+        30
+      ],
+      "request": 1539,
+      "commands": [
+        23,
+        24,
+        25
+      ],
+      "lens": {
+        "inc": 10,
+        "first": 200,
+        "next": 190,
+        "reset": 100
+      },
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    },
+    {
+      "label": "disabled",
+      "count": 0,
+      "selected": 30,
+      "span": 5,
+      "power": "1/64",
+      "focus": 11,
+      "sequence": {
+        "attrs": 4096,
+        "limit": 1,
+        "limitBranchAt": []
+      },
+      "focusFields": [
+        0,
+        6,
+        3,
+        0,
+        0
+      ],
+      "request": null,
+      "keys": {
+        "s1": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        },
+        "s2": {
+          "tv": [
+            2048,
+            2048
+          ],
+          "flash": [
+            1,
+            1
+          ],
+          "downstream": 0
+        }
+      }
+    }
+  ],
+  "screens": {
+    "original": "df12bf17d92422e925acb2ba01a8a445cc5c385d8d86164e10574fdd422ed843",
+    "choices": "8507fd096269cf9ad145150a551f0523f790ce60d8b9fa3a5aba80996cafb77f",
+    "summary": "1c5be74b5c21bc9d9217d54219a50f4be4d51f7fc1e5177f6ac4c9a8e09d5341",
+    "live": "fea7c4847b6afb28e2d89f0b04e707f985c15af5b3f94183a22c32403dd7bd0d"
+  }
+}

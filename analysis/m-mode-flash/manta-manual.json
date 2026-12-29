@@ -1,0 +1,519 @@
+{
+  "sha256": "93074041271eb1dcbe37b763235c24bffe68aa9192e13fd64e41e2c553da2833",
+  "flash": "manual",
+  "iso": 200,
+  "fNumber": 2.8,
+  "bodyPower": "1/64",
+  "scope": "OM-Emu E145. Isolated replay of capture, flash and shutter driver fragments. No physical sync, timing or exposure measurement.",
+  "cases": [
+    {
+      "speed": 125,
+      "tv": 1792,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 1792,
+        "packetTv": 1792,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 7812,
+        "field136": 5812,
+        "command": 5812,
+        "count": 5811,
+        "ticks": 23244
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 7812,
+        "field136": 7812,
+        "command": 7812,
+        "count": 7811,
+        "ticks": 31244
+      }
+    },
+    {
+      "speed": 160,
+      "tv": 1877,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 1877,
+        "packetTv": 1877,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 6206,
+        "field136": 4206,
+        "command": 4206,
+        "count": 4205,
+        "ticks": 16820
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 6206,
+        "field136": 6206,
+        "command": 6206,
+        "count": 6205,
+        "ticks": 24820
+      }
+    },
+    {
+      "speed": 200,
+      "tv": 1962,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 1962,
+        "packetTv": 1962,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 4930,
+        "field136": 2930,
+        "command": 2930,
+        "count": 2929,
+        "ticks": 11716
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 4930,
+        "field136": 4930,
+        "command": 4930,
+        "count": 4929,
+        "ticks": 19716
+      },
+      "abort": {
+        "flags": 204864,
+        "eventSlot": 14,
+        "field128": 4930,
+        "field136": 2930,
+        "command": 5000,
+        "count": 4999,
+        "ticks": 19996
+      },
+      "type4": {
+        "flags": 139329,
+        "eventSlot": null,
+        "field128": 1003259,
+        "field136": 2930,
+        "command": 2930,
+        "count": 2929,
+        "ticks": 11716
+      },
+      "profiles": [
+        2930,
+        2930,
+        2930,
+        2930,
+        2930,
+        2930,
+        12930
+      ]
+    },
+    {
+      "speed": 250,
+      "tv": 2048,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2048,
+        "packetTv": 2048,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 3906,
+        "field136": 1906,
+        "command": 1906,
+        "count": 1905,
+        "ticks": 7620
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 3906,
+        "field136": 3906,
+        "command": 3906,
+        "count": 3905,
+        "ticks": 15620
+      }
+    },
+    {
+      "speed": 320,
+      "tv": 2133,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2133,
+        "packetTv": 2133,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 3103,
+        "field136": 1103,
+        "command": 1103,
+        "count": 1102,
+        "ticks": 4408
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 3103,
+        "field136": 3103,
+        "command": 3103,
+        "count": 3102,
+        "ticks": 12408
+      }
+    },
+    {
+      "speed": 400,
+      "tv": 2218,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2218,
+        "packetTv": 2218,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 2465,
+        "field136": 465,
+        "command": 465,
+        "count": 464,
+        "ticks": 1856
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 2465,
+        "field136": 2465,
+        "command": 2465,
+        "count": 2464,
+        "ticks": 9856
+      }
+    },
+    {
+      "speed": 500,
+      "tv": 2304,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2304,
+        "packetTv": 2304,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 1953,
+        "field136": -47,
+        "command": -47,
+        "count": 46,
+        "ticks": 184
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 1953,
+        "field136": 1953,
+        "command": 1953,
+        "count": 1952,
+        "ticks": 7808
+      }
+    },
+    {
+      "speed": 640,
+      "tv": 2389,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2389,
+        "packetTv": 2389,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 1551,
+        "field136": -449,
+        "command": -449,
+        "count": 448,
+        "ticks": 1792
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 1551,
+        "field136": 1551,
+        "command": 1551,
+        "count": 1550,
+        "ticks": 6200
+      }
+    },
+    {
+      "speed": 800,
+      "tv": 2474,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2474,
+        "packetTv": 2474,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 1232,
+        "field136": -768,
+        "command": -768,
+        "count": 767,
+        "ticks": 3068
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 1232,
+        "field136": 1232,
+        "command": 1232,
+        "count": 1231,
+        "ticks": 4924
+      }
+    },
+    {
+      "speed": 1000,
+      "tv": 2560,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2560,
+        "packetTv": 2560,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 976,
+        "field136": -1024,
+        "command": -1024,
+        "count": 1023,
+        "ticks": 4092
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 976,
+        "field136": 976,
+        "command": 976,
+        "count": 975,
+        "ticks": 3900
+      }
+    },
+    {
+      "speed": 1250,
+      "tv": 2645,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2645,
+        "packetTv": 2645,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 775,
+        "field136": -1225,
+        "command": -1225,
+        "count": 1224,
+        "ticks": 4896
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 775,
+        "field136": 775,
+        "command": 775,
+        "count": 774,
+        "ticks": 3096
+      }
+    },
+    {
+      "speed": 1600,
+      "tv": 2730,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2730,
+        "packetTv": 2730,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 616,
+        "field136": -1384,
+        "command": -1384,
+        "count": 1383,
+        "ticks": 5532
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 616,
+        "field136": 616,
+        "command": 616,
+        "count": 615,
+        "ticks": 2460
+      }
+    },
+    {
+      "speed": 2000,
+      "tv": 2816,
+      "stb": {
+        "enabled": 1,
+        "maxTv": 2816,
+        "minTv": -1536,
+        "outputTv": 2816,
+        "packetTv": 2816,
+        "sequence": [
+          1,
+          1,
+          0
+        ]
+      },
+      "delay": 2000,
+      "regular": {
+        "flags": 139328,
+        "eventSlot": 14,
+        "field128": 488,
+        "field136": -1512,
+        "command": -1512,
+        "count": 1511,
+        "ticks": 6044
+      },
+      "noDelay": {
+        "flags": 139392,
+        "eventSlot": 12,
+        "field128": 488,
+        "field136": 488,
+        "command": 488,
+        "count": 487,
+        "ticks": 1948
+      },
+      "abort": {
+        "flags": 204864,
+        "eventSlot": 14,
+        "field128": 488,
+        "field136": -1512,
+        "command": 5000,
+        "count": 4999,
+        "ticks": 19996
+      },
+      "type4": {
+        "flags": 139329,
+        "eventSlot": null,
+        "field128": 1003259,
+        "field136": -1512,
+        "command": -1512,
+        "count": 1511,
+        "ticks": 6044
+      },
+      "profiles": [
+        -1512,
+        -1512,
+        -1512,
+        -1512,
+        -1512,
+        -1512,
+        8488
+      ]
+    }
+  ]
+}
